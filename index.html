@@ -4,494 +4,663 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rendezvous</title>
+  <title>Rendezvous — UI/UX Designer & Developer</title>
+  <meta name="description"
+    content="Rendezvous — UI/UX Designer & Developer based in Cagayan de Oro, Philippines. Crafting beautiful, user-centric digital experiences.">
+  <meta property="og:title" content="Rendezvous — UI/UX Designer & Developer">
+  <meta property="og:description"
+    content="UI/UX Designer & Developer based in Cagayan de Oro. Specializing in design systems, full-stack development, and user research.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/favicon2.ico" type="image/x-icon">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@300..600&family=Source+Serif+4:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Styles -->
   <link rel="stylesheet" href="styles.css">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Rendezvous",
+      "jobTitle": "UI/UX Designer & Developer",
+      "url": "",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Cagayan de Oro",
+        "addressCountry": "PH"
+      },
+      "sameAs": [
+        "https://github.com/rrendezvous",
+        "https://dribbble.com/shiroirokuro",
+        "https://www.behance.net/zerothezero",
+        "https://ph.linkedin.com/in/joeremyong2003"
+      ]
+    }
+  </script>
 </head>
 
 <body>
 
-  <div id="overlay" class="overlay" onclick="closeSidebar()" title="Close menu" aria-hidden="true"></div>
-  <aside id="sidebar" class="sidebar" role="navigation" aria-label="Mobile Navigation" aria-hidden="true">
-    <button class="sidebar-close" onclick="closeSidebar()" aria-label="Close Menu" title="Close Menu">
-      <i class="fa-solid fa-xmark"></i>
-    </button>
-    <div>
-      <div class="profile">
-        <img src="images/rendi3.jpg" alt="Rendezvous">
-        <h2>Rendezvous</h2>
-        <p>Creative Technologist</p>
-      </div>
+  <!-- ── Page-wide Halftone Background ── -->
+  <div class="page-halftone-bg" aria-hidden="true">
+    <div class="ht-tr halftone-dense mask-tr"></div>
+    <div class="ht-bl halftone mask-bl"></div>
+  </div>
 
-      <nav class="mobile-nav">
-        <a id="home-mobile" href="#home" onclick="showSection('home');"><i class="fa-solid fa-house-chimney"></i>
-          Home</a>
-        <a id="about-mobile" href="#about" onclick="showSection('about');"><i class="fa-solid fa-address-card"></i>
-          About</a>
-        <a id="webdesign-mobile" href="#webdesign" onclick="showSection('webdesign');"><i
-            class="fa-solid fa-briefcase"></i> Projects</a>
-        <a id="service-mobile" href="#service" onclick="showSection('service');"><i class="fa-solid fa-gears"></i>
-          Services</a>
-        <a id="contact-mobile" href="#contact" onclick="showSection('contact');"><i class="fa-solid fa-envelope"></i>
-          Contact</a>
-      </nav>
+  <!-- ══════════════════════════════════════════════════════════
+       FIXED SIDEBAR (desktop ≥ 1024px)
+       ══════════════════════════════════════════════════════════ -->
+  <aside class="sidebar-nav" role="navigation" aria-label="Main Navigation">
+    <a href="#hero" class="sidebar-logo">Rendezvous</a>
+
+    <!-- Theme toggle -->
+    <div class="theme-switch" role="radiogroup" aria-label="Theme preference" style="margin-top:1.25rem">
+      <button class="theme-opt" data-theme="system" aria-label="System theme" title="System">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2" />
+          <line x1="8" y1="21" x2="16" y2="21" />
+          <line x1="12" y1="17" x2="12" y2="21" />
+        </svg>
+      </button>
+      <button class="theme-opt" data-theme="light" aria-label="Light theme" title="Light">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5" />
+          <path
+            d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+        </svg>
+      </button>
+      <button class="theme-opt" data-theme="dark" aria-label="Dark theme" title="Dark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
     </div>
 
-    <div class="bottom-icons">
-      <a href="https://www.facebook.com/joeremychristie.ong" target="_blank" rel="noopener noreferrer"
-        aria-label="Facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-      <a href="https://www.instagram.com/rrendzvou" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-        title="Instagram"><i class="fab fa-instagram"></i></a>
-      <a href="https://tryhackme.com/p/seisshun" target="_blank" rel="noopener noreferrer" aria-label="TryHackMe"
-        title="TryHackMe"><i class="fas fa-user-secret"></i></a>
-      <a href="https://ph.linkedin.com/in/joeremyong2003" target="_blank" rel="noopener noreferrer"
-        aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    <nav class="sidebar-links">
+      <a href="#about" data-section="about">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+        About
+      </a>
+      <a href="#projects" data-section="projects">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <rect x="2" y="7" width="20" height="14" rx="2" />
+          <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+        </svg>
+        Projects
+      </a>
+      <a href="#services" data-section="services">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3" />
+          <path
+            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+        Services
+      </a>
+      <a href="#experience" data-section="experience">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+        </svg>
+        Experience
+      </a>
+      <a href="#contact" data-section="contact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+          <polyline points="22,6 12,13 2,6" />
+        </svg>
+        Contact
+      </a>
+
+      <div class="sidebar-divider"></div>
+
+      <a href="https://github.com/rrendezvous" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+        </svg>
+        GitHub
+      </a>
+      <a href="https://dribbble.com/shiroirokuro" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M12 0C5.375 0 0 5.375 0 12s5.375 12 12 12 12-5.375 12-12S18.625 0 12 0zm7.938 5.688a10.2 10.2 0 0 1 2.312 6.375c-.337-.063-3.713-.75-7.125-.325-.063-.15-.125-.312-.2-.475-.187-.45-.4-.9-.6-1.337 3.775-1.538 5.488-3.75 5.613-3.938v-.3zM12 1.75c2.75 0 5.262 1.063 7.15 2.8-.112.175-1.663 2.25-5.325 3.6C11.838 4.563 9.588 2.05 9.275 1.75c.888-.263 1.8-.4 2.725-.4v.4zM7.362 2.475c.3.275 2.525 2.775 4.563 6.337-5.763 1.537-10.85 1.512-11.4 1.512A10.27 10.27 0 0 1 7.362 2.475zM1.75 12.038v-.375c.537.012 6.462.075 12.575-1.762.35.688.688 1.387 1 2.1-.15.038-.3.088-.45.138-6.363 2.05-9.75 7.65-9.888 7.888A10.22 10.22 0 0 1 1.75 12.038zM12 22.25a10.22 10.22 0 0 1-6.325-2.188c.1-.225 2.625-5.088 9.575-7.425.025-.013.05-.013.075-.025a35.5 35.5 0 0 1 2.613 9.238A10.2 10.2 0 0 1 12 22.25zm7.65-2.85a34.8 34.8 0 0 0-2.4-8.713c3.188-.512 5.975.325 6.325.425a10.26 10.26 0 0 1-3.925 8.288z" />
+        </svg>
+        Dribbble
+      </a>
+      <a href="https://ph.linkedin.com/in/joeremyong2003" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+        </svg>
+        LinkedIn
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-email-label">Get in touch</div>
+      <a href="mailto:joeremychrst@gmail.com" class="sidebar-email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+          <polyline points="22,6 12,13 2,6" />
+        </svg>
+        joeremychrst@gmail.com
+      </a>
     </div>
   </aside>
 
-  <header class="desktop-header" id="header" role="banner">
-    <a href="#home" class="logo-container" onclick="showSection('home'); return false;" title="Go to Home" tabindex="0">
-      <img src="images/rendi3.jpg" alt="Rendezvous">
-      <h2>Rendezvous</h2>
-    </a>
-
-    <nav class="desktop-nav" role="navigation" aria-label="Main Navigation">
-      <a id="home-link" href="#home" onclick="showSection('home'); return false;">Home</a>
-      <a id="about-link" href="#about" onclick="showSection('about'); return false;">About</a>
-      <a id="webdesign-link" href="#webdesign" onclick="showSection('webdesign'); return false;">Projects</a>
-      <a id="service-link" href="#service" onclick="showSection('service'); return false;">Services</a>
-      <a id="contact-link" href="#contact" onclick="showSection('contact'); return false;">Contact</a>
-    </nav>
-
-    <div class="social-icons">
-      <a href="https://www.facebook.com/joeremychristie.ong" target="_blank" rel="noopener noreferrer"
-        aria-label="Facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-      <a href="https://www.instagram.com/rrendzvou" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-        title="Instagram"><i class="fab fa-instagram"></i></a>
-      <a href="https://tryhackme.com/p/seisshun" target="_blank" rel="noopener noreferrer" aria-label="TryHackMe"
-        title="TryHackMe"><i class="fas fa-user-secret"></i></a>
-      <a href="https://ph.linkedin.com/in/joeremyong2003" target="_blank" rel="noopener noreferrer"
-        aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+  <!-- ══════════════════════════════════════════════════════════
+       MOBILE STICKY TOP BAR
+       ══════════════════════════════════════════════════════════ -->
+  <header class="mobile-header" role="banner">
+    <div class="mobile-header-inner">
+      <a href="#hero" class="mobile-logo">Rendezvous</a>
+      <button class="mobile-menu-btn" id="mobile-menu-open" aria-label="Open navigation"
+        aria-controls="mobile-nav-overlay">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
     </div>
-
-    <button class="toggle-btn" onclick="openSidebar()" aria-label="Open Menu" title="Open Menu" aria-controls="sidebar"
-      aria-expanded="false">
-      <i class="fa-solid fa-bars"></i>
-    </button>
   </header>
 
-  <main class="main" id="main-content" role="main">
+  <!-- ── Mobile Full-Screen Nav Overlay ── -->
+  <div class="mobile-nav-overlay" id="mobile-nav-overlay" role="dialog" aria-label="Navigation menu">
+    <div class="mobile-nav-top">
+      <span class="mobile-logo">Rendezvous</span>
+      <button class="mobile-nav-close" id="mobile-menu-close" aria-label="Close navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+    <div class="mobile-nav-body">
+      <nav class="mobile-nav-group">
+        <a href="#about" class="mobile-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          About
+        </a>
+        <a href="#projects" class="mobile-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2" />
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+          </svg>
+          Projects
+        </a>
+        <a href="#services" class="mobile-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          Services
+        </a>
+        <a href="#experience" class="mobile-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+          </svg>
+          Experience
+        </a>
+        <a href="#contact" class="mobile-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+          Contact
+        </a>
 
-    <section id="home" class="section container" role="region" aria-labelledby="home-heading">
+        <div class="mobile-nav-divider"></div>
 
-      <!-- Canvas Background Layer -->
-      <div class="hero-canvas-bg" aria-hidden="true">
-        <div class="canvas-dot-grid"></div>
-        <div class="canvas-vignette"></div>
-        <!-- Soft glow behind image side -->
-        <div class="canvas-glow"></div>
-        <!-- Thin accent lines -->
-        <div class="canvas-line canvas-line--h"></div>
-      </div>
-
-      <div class="hero">
-
-        <div class="hero-content">
-          <!-- Role badge -->
-          <div class="hero-badge">
-            <span class="badge-dot"></span>
-            <span>UI/UX Designer &amp; Developer</span>
-          </div>
-          <div class="typewriter-container">
-            <h1 id="home-heading" class="typewriter">Hi, I'm <span>Rendezvous</span></h1>
-            <div class="home-underline"></div>
-          </div>
-          <p>A passionate web designer based in Cagayan de Oro, dedicated to creating beautiful and user-centric digital
-            experiences.</p>
-          <div class="hero-btns">
-            <a href="#webdesign" onclick="showSection('webdesign'); return false;" class="btn"><i
-                class="fa-solid fa-palette"></i> View Works</a>
-            <a href="#contact" onclick="showSection('contact'); return false;" class="btn btn-outline"><i
-                class="fa-solid fa-paper-plane"></i> Contact Me</a>
-          </div>
-        </div>
-
-        <!-- Image column -->
-        <div class="hero-photo-col">
-          <!-- Floating achievement chips -->
-          <div class="hero-chip hero-chip--award">
-            <i class="fas fa-award"></i>
-            <div class="chip-text">
-              <span class="chip-title">Champion</span>
-              <span class="chip-sub">U-IGNITE 2025</span>
-            </div>
-          </div>
-          <div class="hero-chip hero-chip--stack">
-            <i class="fab fa-figma"></i>
-            <div class="chip-text">
-              <span class="chip-title">Figma &amp; React</span>
-              <span class="chip-sub">Design + Code</span>
-            </div>
-          </div>
-
-          <!-- Profile image -->
-          <div class="hero-photo-frame">
-            <img src="images/rendi3.jpg" alt="Rendezvous Profile">
-            <!-- Decorative corner brackets -->
-            <span class="frame-corner frame-corner--tl" aria-hidden="true"></span>
-            <span class="frame-corner frame-corner--tr" aria-hidden="true"></span>
-            <span class="frame-corner frame-corner--bl" aria-hidden="true"></span>
-            <span class="frame-corner frame-corner--br" aria-hidden="true"></span>
-          </div>
-        </div>
-
-      </div>
-
-    </section>
-
-
-
-    <section id="about" class="section container" role="region" aria-labelledby="about-heading">
-      <div class="reveal">
-        <h1 id="about-heading">About Me</h1>
-      </div>
-
-      <div class="about-container reveal">
-        <div class="about-top-wrapper">
-          <div class="about-visual-grid reveal">
-            <div class="about-image dominant reveal">
-              <img src="images/ren-about.jpg" alt="Rendezvous Profile" loading="lazy">
-            </div>
-          </div>
-          <div class="about-content reveal reveal-delay-1">
-            <div class="narrative-text">
-              <h3>Rendezvous</h3>
-              <p>I bridge the gap between human needs and technical logic. I am an IT student and UI/UX designer who
-                focuses on understanding users, collaborating with stakeholders, and designing practical, buildable
-                solutions.</p>
-              <p>With a background in frontend development and databases, I ensure that my designs are always grounded
-                in technical feasibility. I was honored to be part of a U-IGNITE Summit 2025 winning team as the System
-                Analyst and UI/UX Designer.</p>
-              <div class="skills-showcase reveal reveal-delay-2">
-                <div class="skill-group reveal">
-                  <span class="skill-tag"><i class="fab fa-figma"></i> UI/UX Design</span>
-                  <span class="skill-tag"><i class="fas fa-cubes"></i> Design Systems</span>
-                  <span class="skill-tag"><i class="fas fa-microscope"></i> User Research</span>
-                </div>
-
-                <div class="skill-group">
-                  <span class="skill-tag"><i class="fab fa-react"></i> React & React Native</span>
-                  <span class="skill-tag"><i class="fas fa-mobile-alt"></i> Flutter</span>
-                  <span class="skill-tag"><i class="fas fa-code"></i> HTML/CSS/JS</span>
-                </div>
-
-                <div class="skill-group">
-                  <span class="skill-tag"><i class="fab fa-laravel"></i> Laravel & PHP</span>
-                  <span class="skill-tag"><i class="fas fa-server"></i> MySQL & MongoDB</span>
-                  <!-- <span class="skill-tag"><i class="fas fa-project-diagram"></i> Info Architecture</span> -->
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="interests-section">
-          <div class="beyond-header">
-            <h3 class="interests-title highlight-yellow">Beyond the Screen</h3>
-            <div class="glow-divider"></div>
-          </div>
-
-          <div class="subtle-bento-grid">
-            <div class="bento-card achievement-highlight">
-              <div class="card-inner">
-                <h4 class="highlight-yellow"><i class="fas fa-award"></i> Competitive Journey</h4>
-                <p>Notably secured Champion at the <strong class="glow-text">USTP Future Summit: U-IGNITE 2025</strong>
-                  as the
-                  <strong class="glow-text">System Analyst & UI/UX Designer</strong>.
-                </p>
-                <div class="mini-gallery">
-                  <div class="gallery-frame"><img src="images/peso.jpg" alt="Award Verification"></div>
-                  <div class="gallery-frame"><img src="images/group.jpg" alt="Team Photo"></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="bento-card hobby-card">
-              <div class="card-inner">
-                <div class="hobby-header">
-                  <i class="fas fa-shield-halved"></i>
-                  <h5 class="highlight-yellow">Cybersecurity</h5>
-                </div>
-                <p>Practicing defense techniques on TryHackMe to build secure environments.</p>
-                <div class="cyber-badge">
-                  <img src="images/tryhackme.png" alt="TryHackMe Badge" loading="lazy">
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="webdesign" class="section container" role="region" aria-labelledby="webdesign-heading">
-      <div class="reveal">
-        <h1 id="webdesign-heading">Web Design Showcase</h1>
-        <p>Crafting user-friendly and visually appealing digital experiences. Here are some examples:</p>
-      </div>
-      <div class="projects-grid reveal">
-        <div class="project-card">
-          <div class="project-img">
-            <img src="images/arctic.png" alt="Screenshot of Arctic Shakes" loading="lazy">
-          </div>
-          <div class="project-content reveal reveal-delay-1">
-            <h3>Arctic Shakes</h3>
-            <p>A promotional e-commerce website for a cold beverages brand focused on refreshing milkshakes. It combines
-              vibrant visual content, product descriptions, and contact features to create an engaging user experience.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag">HTML</span>
-              <span class="project-tag">PHP</span>
-              <span class="project-tag">CSS</span>
-              <span class="project-tag">JavaScript</span>
-              <span class="project-tag">MySQL</span>
-              <span class="project-tag">Bootstrap / AOS / jQuery</span>
-            </div>
-            <div class="project-links">
-              <a href="webdesign1.html" class="view-details"><i class="fas fa-external-link-alt"></i> View Details</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <div class="project-img">
-            <img src="images/wiz.png" alt="Screenshot of Wizards" loading="lazy">
-          </div>
-          <div class="project-content reveal reveal-delay-2">
-            <h3>Wizards</h3>
-            <p>A dedicated website for the senior high school students of Capitol University, providing a platform where
-              students can access important information related to academics, extracurricular activities, and campus
-              events.</p>
-            <div class="project-tags">
-              <span class="project-tag">HTML</span>
-              <span class="project-tag">PHP</span>
-              <span class="project-tag">CSS</span>
-              <span class="project-tag">JavaScript</span>
-              <span class="project-tag">Bootstrap / AOS / jQuery</span>
-            </div>
-            <div class="project-links">
-              <a href="webdesign2.html" class="view-details"><i class="fas fa-external-link-alt"></i> View Details</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <div class="project-img">
-            <img src="images/figma.png" alt="Screenshot of Laundry Management System" loading="lazy">
-          </div>
-          <div class="project-content reveal reveal-delay-3">
-            <h3>Laundry Shop Management System</h3>
-            <p>A streamlined system designed for laundry businesses, featuring order tracking, customer notifications,
-              user accounts, and automated payment management. The prototype showcases intuitive interfaces for both
-              staff and customers to manage and monitor laundry orders efficiently.</p>
-            <div class="project-tags">
-              <span class="project-tag">Figma</span>
-              <span class="project-tag">UI/UX Design</span>
-              <span class="project-tag">Prototype</span>
-            </div>
-            <div class="project-links">
-              <a href="webdesign3.html" class="view-details"><i class="fas fa-external-link-alt"></i> View Details</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="service" class="section container" role="region" aria-labelledby="service-heading">
-      <div class="reveal text-center">
-        <h1 id="service-heading">Strategic Services</h1>
-        <p class="section-intro">Bridging the gap between complex system logic and high-fidelity interfaces to engineer
-          scalable digital solutions.</p>
-      </div>
-
-      <div class="services-container reveal reveal-delay-1">
-        <div class="service-card reveal">
-          <div class="service-icon"><i class="fas fa-compass"></i></div>
-          <h3>Product Design Strategy</h3>
-          <p class="service-description">Beyond just "looking good." I build <strong>Design Systems</strong> and
-            optimize <strong>User Flows</strong> based on research and technical feasibility.</p>
-
-          <div class="tech-badges">
-            <span class="tech-badge">Figma</span>
-            <span class="tech-badge">User Research</span>
-            <span class="tech-badge">Design Systems</span>
-          </div>
-
-          <ul class="features-list">
-            <li>End-to-end UX Audit & Strategy</li>
-            <li>Interactive High-Fidelity Prototypes</li>
-            <li>Information Architecture Mapping</li>
-          </ul>
-
-          <div class="service-pricing">
-            <div class="price-label">Starting Investment</div>
-            <div class="price-value">Project Based</div>
-          </div>
-          <a href="#contact" onclick="showSection('contact'); return false;" class="btn">Inquire for Strategy</a>
-        </div>
-
-        <div class="service-card reveal reveal-delay-1">
-          <div class="service-icon"><i class="fas fa-code-branch"></i></div>
-          <h3>Full-Stack Interface Dev</h3>
-          <p class="service-description">Production-ready code that bridges the gap between design and logic.
-            Specializing in high-performance web and mobile apps.</p>
-
-          <div class="tech-badges">
-            <span class="tech-badge">Laravel</span>
-            <span class="tech-badge">React Native</span>
-            <span class="tech-badge">MySQL</span>
-            <span class="tech-badge">PHP</span>
-          </div>
-
-          <ul class="features-list">
-            <li>Laravel Backend Integration</li>
-            <li>React Native Mobile Development</li>
-            <li>API & Database Architecture</li>
-          </ul>
-
-          <div class="service-pricing">
-            <div class="price-label">Starting Investment</div>
-            <div class="price-value">Project Based</div>
-          </div>
-          <a href="#contact" onclick="showSection('contact'); return false;" class="btn">Inquire for Tech</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="section" role="region" aria-labelledby="contact-heading">
-      <div class="container reveal">
-        <div class="section-header reveal reveal-delay-1">
-          <h2 id="contact-heading">Let's Connect</h2>
-          <div class="header-underline"></div>
-          <p class="section-intro">Let’s connect and create something <br> people love to use.</p>
-        </div>
-
-        <div class="contact-container reveal reveal-delay-2">
-          <div class="contact-info">
-            <div class="info-card">
-              <p class="info-intro reveal">I'm currently available for freelance projects and always open to discussing
-                new ideas. Reach out using the form or contact me directly through these channels:</p>
-
-              <div class="contact-item">
-                <div class="contact-icon">
-                  <i class="fas fa-envelope"></i>
-                </div>
-                <div class="contact-text">
-                  <h4>Email</h4>
-                  <p><a href="mailto:joeremychrst@gmail.com" title="Send an email">joeremychrst@gmail.com</a></p>
-                </div>
-              </div>
-
-              <div class="contact-item">
-                <div class="contact-icon">
-                  <i class="fas fa-phone-alt"></i>
-                </div>
-                <div class="contact-text">
-                  <h4>Phone</h4>
-                  <p><a href="tel:+639177704782" title="Call me">+63 917 770 4782</a></p>
-                </div>
-              </div>
-
-              <div class="contact-item">
-                <div class="contact-icon">
-                  <i class="fas fa-map-marker-alt"></i>
-                </div>
-                <div class="contact-text">
-                  <h4>Location</h4>
-                  <p>Cagayan de Oro, Philippines</p>
-                </div>
-              </div>
-
-              <div class="social-links">
-                <a href="https://github.com/rrendezvous" class="social-icon" aria-label="GitHub" title="GitHub"
-                  target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
-                <a href="https://dribbble.com/shiroirokuro" class="social-icon" aria-label="Dribbble" title="Dribbble"
-                  target="_blank" rel="noopener noreferrer"><i class="fab fa-dribbble"></i></a>
-                <a href="https://www.behance.net/zerothezero" class="social-icon" aria-label="Behance" title="Behance"
-                  target="_blank" rel="noopener noreferrer"><i class="fab fa-behance"></i></a>
-                <a href="https://x.com/ymereoj" class="social-icon" aria-label="Twitter" title="Twitter" target="_blank"
-                  rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="contact-form reveal reveal-delay-2">
-            <div class="form-container">
-              <h3 class="form-title">Send me a message</h3>
-
-              <form action="https://formspree.io/f/xeekwplz" method="POST" id="contactForm">
-                <div class="input-row">
-                  <div class="input-group">
-                    <label for="name">Your Name</label>
-                    <div class="input-wrapper">
-                      <i class="fas fa-user input-icon"></i>
-                      <input type="text" id="name" name="name" placeholder="Juan Dela Cruz" required minlength="2">
-                    </div>
-                  </div>
-
-                  <div class="input-group">
-                    <label for="email">Your Email</label>
-                    <div class="input-wrapper">
-                      <i class="fas fa-at input-icon"></i>
-                      <input type="email" id="email" name="email" placeholder="juan.d.cruz@email.com" required>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="input-group">
-                  <label for="subject">Subject</label>
-                  <div class="input-wrapper">
-                    <i class="fas fa-heading input-icon"></i>
-                    <input type="text" id="subject" name="subject" placeholder="Project Inquiry" required>
-                  </div>
-                </div>
-
-                <div class="input-group">
-                  <label for="message">Your Message</label>
-                  <div class="input-wrapper">
-                    <i class="fas fa-comment-alt input-icon textarea-icon"></i>
-                    <textarea id="message" name="message" placeholder="Tell me about your project or question..."
-                      required minlength="10" rows="5"></textarea>
-                  </div>
-                </div>
-
-                <div class="form-footer">
-                  <div class="form-submit-container">
-                    <button type="submit" class="submit-btn">
-                      <span>Send Message</span>
-                      <i class="fas fa-paper-plane"></i>
-                    </button>
-                    <div id="form-status" aria-live="polite"></div>
-                  </div>
-                </div>
-              </form>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="footer-content">
-      <div class="copyright">
-        &copy; <span id="current-year">2025</span> Rendezvous. All Rights Reserved.
+        <a href="https://github.com/rrendezvous" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-github"></i> GitHub
+        </a>
+        <a href="https://dribbble.com/shiroirokuro" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-dribbble"></i> Dribbble
+        </a>
+        <a href="https://ph.linkedin.com/in/joeremyong2003" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-linkedin-in"></i> LinkedIn
+        </a>
+      </nav>
+    </div>
+    <div class="mobile-nav-bottom">
+      <div class="theme-switch" role="radiogroup" aria-label="Theme preference">
+        <button class="theme-opt" data-theme="system" aria-label="System theme" title="System">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" />
+            <line x1="8" y1="21" x2="16" y2="21" />
+            <line x1="12" y1="17" x2="12" y2="21" />
+          </svg>
+        </button>
+        <button class="theme-opt" data-theme="light" aria-label="Light theme" title="Light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" />
+            <path
+              d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+        </button>
+        <button class="theme-opt" data-theme="dark" aria-label="Dark theme" title="Dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
       </div>
     </div>
-  </footer>
+  </div>
 
+  <!-- ══════════════════════════════════════════════════════════
+       MAIN CONTENT
+       ══════════════════════════════════════════════════════════ -->
+  <div class="main-content" id="main-content">
+    <div class="content-column">
+
+      <!-- ── Hero ── -->
+      <section id="hero" class="hero-section" aria-label="Introduction">
+        <div class="hero-grid">
+
+          <!-- Photo -->
+          <div class="hero-photo-wrap reveal">
+            <div class="hero-photo-container">
+              <img src="images/rendi3.jpg" alt="Rendezvous — UI/UX Designer & Developer" loading="eager">
+              <!-- Halftone dissolve overlay -->
+              <div class="hero-photo-halftone halftone-dense mask-up" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Text -->
+          <div>
+            <h1 class="hero-name reveal d1">Rendezvous</h1>
+            <p class="hero-bio reveal d2">
+              A passionate <strong>UI/UX Designer &amp; Developer</strong> based in Cagayan de Oro, Philippines.
+              I bridge the gap between human needs and technical logic — crafting beautiful, user-centric digital
+              experiences.
+            </p>
+            <p class="hero-bio reveal d3">
+              Honored to be part of a <strong>U-IGNITE Summit 2025</strong> winning team as the System Analyst &amp;
+              UI/UX Designer.
+            </p>
+
+            <div class="hero-links reveal d4">
+              <a href="https://github.com/rrendezvous" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <span>·</span>
+              <a href="https://dribbble.com/shiroirokuro" target="_blank" rel="noopener noreferrer">Dribbble ↗</a>
+              <span>·</span>
+              <a href="https://www.behance.net/zerothezero" target="_blank" rel="noopener noreferrer">Behance ↗</a>
+              <span>·</span>
+              <a href="https://ph.linkedin.com/in/joeremyong2003" target="_blank"
+                rel="noopener noreferrer">LinkedIn ↗</a>
+              <span>·</span>
+              <a href="https://x.com/ymereoj" target="_blank" rel="noopener noreferrer">X ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar reveal d5">
+          <div class="stat-item">
+            <span class="stat-value">Champion</span>
+            <span class="stat-label">U-IGNITE 2025</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">3+</span>
+            <span class="stat-label">Projects Shipped</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">2+</span>
+            <span class="stat-label">Years Building</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">CDO</span>
+            <span class="stat-label">Philippines 🇵🇭</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Halftone Divider -->
+      <div class="halftone-divider halftone-fine mask-fade-x" aria-hidden="true"></div>
+
+      <!-- ── 01 — About ── -->
+      <section id="about" class="section-block">
+        <div class="section-header reveal">
+          <h2 class="section-num">01 — about</h2>
+        </div>
+
+        <div class="reveal d1">
+          <p class="about-text">
+            I'm a senior IT student, UI/UX Designer, and Frontend Developer who focuses on understanding users, collaborating with stakeholders,
+            and designing practical, buildable solutions. I thrive on bridging the gap between design and code to create interfaces that are always grounded in technical feasibility.
+          </p>
+          <p class="about-text">
+            Whether it's architecting wireframes in <strong>Figma</strong>, conducting <strong>user research</strong>, or
+            building production-ready experiences with <strong>React</strong>, <strong>Flutter</strong>, and
+            <strong>Laravel</strong>, I'm all about shipping work that solves real problems.
+          </p>
+        </div>
+
+        <div class="skills-pills reveal d2">
+          <span class="skill-pill"><i class="fab fa-figma"></i> Figma</span>
+          <span class="skill-pill"><i class="fas fa-pen-nib"></i> UI/UX Design</span>
+          <span class="skill-pill"><i class="fas fa-cubes"></i> Design Systems</span>
+          <span class="skill-pill"><i class="fas fa-microscope"></i> User Research</span>
+          <span class="skill-pill"><i class="fab fa-react"></i> React / React Native</span>
+          <span class="skill-pill"><i class="fas fa-mobile-alt"></i> Flutter</span>
+          <span class="skill-pill"><i class="fas fa-code"></i> HTML / CSS / JS</span>
+          <span class="skill-pill"><i class="fab fa-laravel"></i> Laravel &amp; PHP</span>
+          <span class="skill-pill"><i class="fas fa-server"></i> MySQL &amp; MongoDB</span>
+          <span class="skill-pill"><i class="fas fa-shield-halved"></i> Cybersecurity</span>
+        </div>
+
+        <!-- Beyond the Screen -->
+        <div style="margin-top:2.5rem">
+          <h3 class="stack-label reveal d3">Beyond the Screen</h3>
+          <div class="bento-grid reveal d3">
+            <div class="bento-card">
+              <div class="bento-card-title">
+                <i class="fas fa-award" style="color:rgb(var(--accent))"></i> Competitive Journey
+              </div>
+              <p>Secured <strong>Champion</strong> at the <strong>USTP Future Summit: U-IGNITE 2025</strong> as the
+                System Analyst &amp; UI/UX Designer.</p>
+              <div class="bento-gallery">
+                <img src="images/peso.jpg" alt="Award Verification" loading="lazy">
+                <img src="images/group.jpg" alt="Team Photo" loading="lazy">
+              </div>
+            </div>
+            <div class="bento-card">
+              <div class="bento-card-title">
+                <i class="fas fa-shield-halved" style="color:rgb(var(--accent))"></i> Cybersecurity
+              </div>
+              <p>Practicing defense techniques on TryHackMe, building knowledge in secure environments and ethical
+                hacking.</p>
+              <div style="margin-top:0.75rem">
+                <img src="images/tryhackme.png" alt="TryHackMe Badge" loading="lazy" class="bento-badge-img">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 02 — Projects ── -->
+      <section id="projects" class="section-block">
+        <div class="section-header reveal">
+          <h2 class="section-num">02 — projects</h2>
+        </div>
+
+        <!-- Card Deck -->
+        <div class="deck reveal d1" data-deck>
+
+          <!-- Card 1: Arctic Shakes (center) -->
+          <article class="deck-card is-center" role="button" tabindex="0" aria-label="Show Arctic Shakes"
+            onclick="activateCard(this)"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();activateCard(this);}">
+            <div class="card-tags">
+              <span class="card-tag card-tag-primary">Web App</span>
+              <span class="card-tag">E-Commerce</span>
+              <span class="card-tag">PHP / MySQL</span>
+            </div>
+            <div class="card-title-row">
+              <div class="card-icon">🧊</div>
+              <h3 class="card-title">Arctic Shakes</h3>
+            </div>
+            <p class="card-desc">A promotional e-commerce website for a cold beverages brand focused on refreshing
+              milkshakes. Vibrant visual content with product descriptions and contact features.</p>
+            <a href="webdesign1.html" class="card-link">View project →</a>
+          </article>
+
+          <!-- Card 2: Wizards (left) -->
+          <article class="deck-card is-left" role="button" tabindex="0" aria-label="Show Wizards"
+            onclick="activateCard(this)"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();activateCard(this);}">
+            <div class="card-tags">
+              <span class="card-tag card-tag-primary">Web Platform</span>
+              <span class="card-tag">Laravel</span>
+            </div>
+            <div class="card-title-row">
+              <div class="card-icon">🧙</div>
+              <h3 class="card-title">Wizards</h3>
+            </div>
+            <p class="card-desc">A dedicated platform for senior high school students providing access to academic
+              information, activities, and campus events.</p>
+            <a href="webdesign2.html" class="card-link">View project →</a>
+          </article>
+
+          <!-- Card 3: Laundry System (right) -->
+          <article class="deck-card is-right" role="button" tabindex="0" aria-label="Show Laundry Shop System"
+            onclick="activateCard(this)"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();activateCard(this);}">
+            <div class="card-tags">
+              <span class="card-tag card-tag-primary">UI/UX Design</span>
+              <span class="card-tag">Figma</span>
+              <span class="card-tag">Prototype</span>
+            </div>
+            <div class="card-title-row">
+              <div class="card-icon">👔</div>
+              <h3 class="card-title">Laundry Shop System</h3>
+            </div>
+            <p class="card-desc">High-fidelity mobile and web app design for a modern laundry service, simplifying order
+              management, tracking, and payments.</p>
+            <a href="webdesign3.html" class="card-link">View project →</a>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ── 03 — Services ── -->
+      <section id="services" class="section-block">
+        <div class="section-header reveal">
+          <h2 class="section-num">03 — services</h2>
+        </div>
+
+        <div class="list-divided reveal d1">
+          <div class="list-row">
+            <span class="list-year">2025</span>
+            <span class="list-title">Product Design Strategy</span>
+            <span class="list-sub">Figma · User Research · Design Systems</span>
+          </div>
+          <div class="list-row">
+            <span class="list-year">2025</span>
+            <span class="list-title">Full-Stack Interface Dev</span>
+            <span class="list-sub">Laravel · React Native · PHP</span>
+          </div>
+          <div class="list-row">
+            <span class="list-year">2024</span>
+            <span class="list-title">End-to-end UX Audit</span>
+            <span class="list-sub">Interactive Prototypes · IA Mapping</span>
+          </div>
+          <div class="list-row">
+            <span class="list-year">2024</span>
+            <span class="list-title">API & Database Architecture</span>
+            <span class="list-sub">MySQL · MongoDB · REST APIs</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 04 — Experience ── -->
+      <section id="experience" class="section-block">
+        <div class="section-header reveal">
+          <h2 class="section-num">04 — experience &amp; skills</h2>
+        </div>
+
+        <div class="list-divided reveal d1">
+          <div class="list-row">
+            <span class="list-year">2025</span>
+            <span class="list-title">Champion · U-IGNITE Summit</span>
+            <span class="list-sub">System Analyst & UI/UX Designer</span>
+          </div>
+          <div class="list-row">
+            <span class="list-year">2024</span>
+            <span class="list-title">IT Student · Web Developer</span>
+            <span class="list-sub">Full-Stack Projects</span>
+          </div>
+          <div class="list-row">
+            <span class="list-year">2023</span>
+            <span class="list-title">UI/UX Designer</span>
+            <span class="list-sub">Freelance · Figma & Prototyping</span>
+          </div>
+        </div>
+
+        <!-- Tech Stack -->
+        <div class="stack-section reveal d2">
+          <h3 class="stack-label">Stack</h3>
+          <div class="stack-pills">
+            <span class="stack-pill">Figma</span>
+            <span class="stack-pill">React</span>
+            <span class="stack-pill">React Native</span>
+            <span class="stack-pill">Flutter</span>
+            <span class="stack-pill">HTML/CSS/JS</span>
+            <span class="stack-pill">PHP</span>
+            <span class="stack-pill">Laravel</span>
+            <span class="stack-pill">MySQL</span>
+            <span class="stack-pill">MongoDB</span>
+            <span class="stack-pill">Bootstrap</span>
+            <span class="stack-pill">Git</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Halftone Divider -->
+      <div class="halftone-divider halftone-fine mask-fade-x" aria-hidden="true"></div>
+
+      <!-- ── 05 — Contact ── -->
+      <section id="contact" class="section-block">
+        <div class="section-header reveal">
+          <h2 class="section-num">05 — contact</h2>
+        </div>
+
+        <div class="contact-grid">
+
+          <!-- Info Side -->
+          <div class="contact-info-card reveal d1">
+            <p class="about-text">I'm currently available for freelance projects and always open to discussing new
+              ideas. Reach out using the form or contact me directly.</p>
+
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <div class="contact-label">Email</div>
+                <div class="contact-value"><a href="mailto:joeremychrst@gmail.com">joeremychrst@gmail.com</a></div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+              <div>
+                <div class="contact-label">Phone</div>
+                <div class="contact-value"><a href="tel:+639177704782">+63 917 770 4782</a></div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div>
+                <div class="contact-label">Location</div>
+                <div class="contact-value">Cagayan de Oro, Philippines</div>
+              </div>
+            </div>
+
+            <div class="social-row">
+              <a href="https://github.com/rrendezvous" target="_blank" rel="noopener noreferrer" class="social-icon-btn"
+                aria-label="GitHub"><i class="fab fa-github"></i></a>
+              <a href="https://dribbble.com/shiroirokuro" target="_blank" rel="noopener noreferrer"
+                class="social-icon-btn" aria-label="Dribbble"><i class="fab fa-dribbble"></i></a>
+              <a href="https://www.behance.net/zerothezero" target="_blank" rel="noopener noreferrer"
+                class="social-icon-btn" aria-label="Behance"><i class="fab fa-behance"></i></a>
+              <a href="https://x.com/ymereoj" target="_blank" rel="noopener noreferrer" class="social-icon-btn"
+                aria-label="X / Twitter"><i class="fab fa-twitter"></i></a>
+              <a href="https://www.facebook.com/joeremychristie.ong" target="_blank" rel="noopener noreferrer"
+                class="social-icon-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="https://www.instagram.com/rrendzvou" target="_blank" rel="noopener noreferrer"
+                class="social-icon-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+
+          <!-- Form Side -->
+          <div class="contact-form-card reveal d2">
+            <h3 class="form-title">Send a message</h3>
+            <form action="https://formspree.io/f/xeekwplz" method="POST" id="contactForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name" class="form-label">Name</label>
+                  <input type="text" id="name" name="name" class="form-input" placeholder="Juan Dela Cruz" required
+                    minlength="2">
+                </div>
+                <div class="form-group">
+                  <label for="email" class="form-label">Email</label>
+                  <input type="email" id="email" name="email" class="form-input" placeholder="juan@email.com" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="subject" class="form-label">Subject</label>
+                <input type="text" id="subject" name="subject" class="form-input" placeholder="Project Inquiry"
+                  required>
+              </div>
+              <div class="form-group">
+                <label for="message" class="form-label">Message</label>
+                <textarea id="message" name="message" class="form-textarea"
+                  placeholder="Tell me about your project..." required minlength="10" rows="4"></textarea>
+              </div>
+              <button type="submit" class="submit-btn">
+                Send Message
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </button>
+              <div id="form-status" aria-live="polite"></div>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── Footer ── -->
+      <footer class="site-footer">
+        &copy; <span id="current-year">2025</span> Rendezvous. All Rights Reserved.
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- Back to Top -->
   <button id="back-to-top" title="Back to Top" aria-label="Scroll back to top">
-    <i class="fa-solid fa-arrow-up"></i>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15" />
+    </svg>
   </button>
 
   <script src="script.js"></script>

@@ -4,130 +4,139 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Laundry Shop | Rendezvous</title>
+  <title>Laundry Shop System — Rendezvous</title>
+  <meta name="description" content="Laundry Shop Management System — A high-fidelity mobile and web app design. Project by Rendezvous.">
   <link rel="icon" href="images/favicon2.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@300..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="stylesdetails.css">
 </head>
 
 <body>
-  <header class="header">
-    <div class="container">
-      <div class="header-content">
-        <a href="index.html" class="logo">
-          <img src="images/rendi3.jpg" alt="Rendezvous">
-          <h2>Rendezvous</h2>
-        </a>
-        <a href="index.html#webdesign" class="back-btn" title="Back to Portfolio">
-          <i class="fas fa-arrow-left"></i>
+
+  <!-- Header -->
+  <header class="detail-header">
+    <div class="detail-header-inner">
+      <a href="index.html" class="detail-logo">
+        <img src="images/rendi3.jpg" alt="Rendezvous">
+        Rendezvous
+      </a>
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <div class="theme-switch" role="radiogroup" aria-label="Theme preference">
+          <button class="theme-opt" data-theme="system" aria-label="System theme" title="System">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </button>
+          <button class="theme-opt" data-theme="light" aria-label="Light theme" title="Light">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          </button>
+          <button class="theme-opt" data-theme="dark" aria-label="Dark theme" title="Dark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+        <a href="index.html#projects" class="back-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Back
         </a>
       </div>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="container">
-      <div class="hero-content">
-        <h1>Laundry Shop Management System</h1>
-        <p>A high-fidelity mobile and web application design for a modern laundry service provider. This project focuses
-          on simplifying the chore of laundry through a clean, user-centric interface that manages orders, tracking, and
-          payments seamlessly.</p>
+  <main class="detail-content">
 
-        <div class="project-tags">
-          <span class="project-tag">Figma</span>
-          <span class="project-tag">UI/UX Design</span>
-          <span class="project-tag">Prototyping</span>
-          <span class="project-tag">Mobile-First</span>
+    <!-- Hero -->
+    <section class="detail-hero">
+      <h1>Laundry Shop System</h1>
+      <p>A high-fidelity mobile and web application design for a modern laundry service provider. This project focuses on simplifying the chore of laundry through a clean, user-centric interface that manages orders, tracking, and payments seamlessly.</p>
+      <div class="detail-tags">
+        <span class="detail-tag">Figma</span>
+        <span class="detail-tag">UI/UX Design</span>
+        <span class="detail-tag">Prototyping</span>
+        <span class="detail-tag">Mobile-First</span>
+      </div>
+    </section>
+
+    <!-- Project Gallery -->
+    <section class="detail-section">
+      <h2 class="detail-section-title">Project Highlights</h2>
+
+      <div class="detail-gallery">
+
+        <!-- Main screenshot -->
+        <div class="gallery-item gallery-item--lg">
+          <span class="gallery-label">01. Service Dashboard</span>
+          <div class="gallery-img-wrap" style="background:rgb(var(--g50))">
+            <img src="images/fig.png" alt="Laundry Shop — Dashboard">
+          </div>
+        </div>
+
+        <!-- Feature: Live Tracking -->
+        <div class="feature-card">
+          <div class="feature-header">
+            <div class="feature-icon"><i class="fas fa-clock"></i></div>
+            <div class="feature-title">
+              <h3>Live Tracking</h3>
+              <div class="feature-subtitle">Status Updates</div>
+            </div>
+          </div>
+          <p class="feature-description">Real-time visibility into the laundry process—from pickup and washing to folding and final delivery.</p>
+        </div>
+
+        <!-- Feature: Custom Care -->
+        <div class="feature-card">
+          <div class="feature-header">
+            <div class="feature-icon"><i class="fas fa-tshirt"></i></div>
+            <div class="feature-title">
+              <h3>Custom Care</h3>
+              <div class="feature-subtitle">Service Options</div>
+            </div>
+          </div>
+          <p class="feature-description">Allowing users to specify detergent types, water temperature, and folding preferences for a personalized touch.</p>
+        </div>
+
+        <!-- Order Flow screenshot -->
+        <div class="gallery-item gallery-item--md">
+          <span class="gallery-label">02. Order Flow</span>
+          <div class="gallery-img-wrap">
+            <img src="images/fig3.png" alt="Laundry Order Flow">
+          </div>
+        </div>
+
+        <!-- Mobile App screenshot -->
+        <div class="gallery-item gallery-item--narrow">
+          <span class="gallery-label">03. Mobile App</span>
+          <div class="gallery-img-wrap gallery-img-wrap--cover">
+            <img src="images/figmobile.png" alt="Laundry Mobile View">
+          </div>
         </div>
 
       </div>
-    </div>
-  </section>
-
-  <main class="main-content">
-    <div class="container">
-
-      <section class="section">
-        <h2>Project Highlights</h2>
-        <div class="project-gallery" style="display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px;">
-
-          <div class="gallery-item"
-            style="grid-column: span 8; position: relative; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
-            <span
-              style="position: absolute; top: 15px; left: 15px; z-index: 2; font-size: 0.75rem; color: var(--primary); background: rgba(15, 15, 15, 0.7); backdrop-filter: blur(10px); padding: 6px 14px; border-radius: 30px; border: 1px solid rgba(59, 130, 246, 0.4); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600;">01.
-              Service Dashboard</span>
-            <div
-              style="background: #f8f9fa; height: 400px; display: flex; align-items: center; justify-content: center;">
-              <img src="images/fig.png" alt="Laundry Shop - Dashboard"
-                style="width: 100%; height: 100%; object-fit: contain;">
-            </div>
-          </div>
-
-          <div class="feature-card"
-            style="grid-column: span 4; margin-bottom: 0; padding: 40px; display: flex; flex-direction: column; justify-content: center; background: var(--card-bg); border-radius: 16px;">
-            <div class="feature-header" style="margin-bottom: 25px;">
-              <div class="feature-icon" style="width: 60px; height: 60px; font-size: 1.8rem;"><i
-                  class="fas fa-clock"></i></div>
-              <div class="feature-title">
-                <h3 style="font-size: 1.4rem;">Live Tracking</h3>
-                <div class="feature-subtitle" style="color: var(--primary);">Status Updates</div>
-              </div>
-            </div>
-            <p class="feature-description" style="font-size: 1rem; color: var(--text-muted); line-height: 1.8;">
-              Real-time visibility into the laundry process—from pickup and washing to folding and final delivery.
-            </p>
-          </div>
-
-          <div class="feature-card"
-            style="grid-column: span 4; margin-bottom: 0; padding: 40px; display: flex; flex-direction: column; justify-content: center; background: var(--card-bg); border-radius: 16px;">
-            <div class="feature-header" style="margin-bottom: 25px;">
-              <div class="feature-icon" style="width: 60px; height: 60px; font-size: 1.8rem;"><i
-                  class="fas fa-tshirt"></i></div>
-              <div class="feature-title">
-                <h3>Custom Care</h3>
-                <div class="feature-subtitle" style="color: var(--primary);">Service Options</div>
-              </div>
-            </div>
-            <p class="feature-description" style="font-size: 1rem; color: var(--text-muted); line-height: 1.8;">
-              Allowing users to specify detergent types, water temperature, and folding preferences for a personalized
-              touch.
-            </p>
-          </div>
-
-          <div class="gallery-item"
-            style="grid-column: span 5; position: relative; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
-            <span
-              style="position: absolute; top: 15px; left: 15px; z-index: 2; font-size: 0.75rem; color: var(--primary); background: rgba(15, 15, 15, 0.7); backdrop-filter: blur(10px); padding: 6px 14px; border-radius: 30px; border: 1px solid rgba(59, 130, 246, 0.4); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600;">02.
-              Order Flow</span>
-            <div
-              style="background: white; height: 320px; display: flex; align-items: center; justify-content: center; padding: 20px;">
-              <img src="images/fig3.png" alt="Laundry Order Flow"
-                style="width: 100%; height: 100%; object-fit: contain; transform: scale(1.1);">
-            </div>
-          </div>
-
-          <div class="gallery-item"
-            style="grid-column: span 3; position: relative; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
-            <span
-              style="position: absolute; top: 15px; left: 15px; z-index: 2; font-size: 0.7rem; color: var(--primary); background: rgba(15, 15, 15, 0.7); backdrop-filter: blur(10px); padding: 6px 14px; border-radius: 30px; border: 1px solid rgba(59, 130, 246, 0.4); text-transform: uppercase; letter-spacing: 1.2px; font-weight: 600;">03.
-              Mobile App</span>
-            <div style="height: 320px; overflow: hidden; background: var(--card-bg);">
-              <img src="images/figmobile.png" alt="Laundry Mobile View"
-                style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-    </div>
+    </section>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <p>&copy; 2026 Rendezvous. All Rights Reserved.</p>
+  <footer class="detail-footer">
+    <div class="detail-content">
+      &copy; <span class="detail-year">2025</span> Rendezvous. All Rights Reserved.
     </div>
   </footer>
+
+  <script>
+    const THEME_KEY = 'rendezvous-theme';
+    const themeButtons = document.querySelectorAll('.theme-opt');
+    function getSystemTheme() { return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+    function applyTheme(mode) {
+      const resolved = mode === 'system' ? getSystemTheme() : mode;
+      document.documentElement.classList.add('theme-anim');
+      document.documentElement.classList.toggle('dark', resolved === 'dark');
+      themeButtons.forEach(btn => btn.classList.toggle('is-active', btn.dataset.theme === mode));
+      setTimeout(() => document.documentElement.classList.remove('theme-anim'), 600);
+    }
+    function setTheme(mode) { localStorage.setItem(THEME_KEY, mode); applyTheme(mode); }
+    applyTheme(localStorage.getItem(THEME_KEY) || 'system');
+    themeButtons.forEach(btn => btn.addEventListener('click', () => setTheme(btn.dataset.theme)));
+    document.querySelectorAll('.detail-year').forEach(el => el.textContent = new Date().getFullYear());
+  </script>
 </body>
 
 </html>
