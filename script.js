@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════
-   Rendezvous — Portfolio Script
+   Rendezvous | Portfolio Script
    Theme switcher · Card deck · Scroll reveals · Mobile nav
    ══════════════════════════════════════════════════════════════ */
 
@@ -217,38 +217,33 @@ function activateCard(clickedCard) {
   if (clickedCard.classList.contains('is-center')) return;
 
   const cards = Array.from(deck.querySelectorAll('.deck-card'));
-  const positions = ['is-left', 'is-center', 'is-right'];
-
-  // Find current positions
   const centerIdx = cards.findIndex(c => c.classList.contains('is-center'));
   const clickedIdx = cards.indexOf(clickedCard);
 
   if (centerIdx === -1 || clickedIdx === -1) return;
 
-  // Determine rotation direction
-  const clickedPos = clickedCard.classList.contains('is-left') ? 'left' : 'right';
-
+  const total = cards.length;
+  
   // Remove all position classes
-  cards.forEach(c => c.classList.remove(...positions));
+  cards.forEach(c => c.classList.remove('is-left', 'is-center', 'is-right', 'is-hidden'));
 
-  if (clickedPos === 'left') {
-    // Left clicked: rotate right (left→center, center→right, right→left)
-    const order = [clickedIdx];
-    const remaining = cards.filter((_, i) => i !== clickedIdx);
-    // Center goes right, right goes left
-    const oldCenter = cards[centerIdx];
-    const other = remaining.find(c => c !== oldCenter);
+  // Calculate new indices (circular array)
+  // The clicked card becomes center.
+  // The card before it (circular) becomes left.
+  // The card after it (circular) becomes right.
+  // All others become hidden.
+  const prevIdx = (clickedIdx - 1 + total) % total;
+  const nextIdx = (clickedIdx + 1) % total;
 
-    clickedCard.classList.add('is-center');
-    oldCenter.classList.add('is-right');
-    if (other) other.classList.add('is-left');
-  } else {
-    // Right clicked: rotate left (right→center, center→left, left→right)
-    const oldCenter = cards[centerIdx];
-    const other = cards.find(c => c !== clickedCard && c !== oldCenter);
-
-    clickedCard.classList.add('is-center');
-    oldCenter.classList.add('is-left');
-    if (other) other.classList.add('is-right');
-  }
+  cards.forEach((c, idx) => {
+    if (idx === clickedIdx) {
+      c.classList.add('is-center');
+    } else if (idx === prevIdx) {
+      c.classList.add('is-left');
+    } else if (idx === nextIdx) {
+      c.classList.add('is-right');
+    } else {
+      c.classList.add('is-hidden');
+    }
+  });
 }

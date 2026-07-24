@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Records System | Rendezvous</title>
+  <meta name="description" content="A comprehensive student record management system with CRUD operations.">
+  <link rel="icon" href="images/favicon2.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@300..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="stylesdetails.css">
+</head>
+<body>
+  <header class="detail-header">
+    <div class="detail-header-inner">
+      <a href="index.html" class="detail-logo">
+        <img src="images/rendi3.jpg" alt="Rendezvous">
+        Rendezvous
+      </a>
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <div class="theme-switch" role="radiogroup" aria-label="Theme preference">
+          <button class="theme-opt" data-theme="system" aria-label="System theme" title="System">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </button>
+          <button class="theme-opt" data-theme="light" aria-label="Light theme" title="Light">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          </button>
+          <button class="theme-opt" data-theme="dark" aria-label="Dark theme" title="Dark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+        <a href="index.html#projects" class="back-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Back
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="detail-content">
+    <section class="detail-hero">
+      <h1>Student Records</h1>
+      <p>A comprehensive student record management system with full CRUD operations, advanced search, and dynamic filtering. Built following a strict three-tier architecture with a RESTful API bridging the front-end to a scalable database layer.</p>
+      <div class="detail-tags reveal">
+        <span class="skill-pill">Full-Stack</span>
+        <span class="skill-pill">Node.js</span>
+        <span class="skill-pill">Express</span>
+        <span class="skill-pill">MySQL</span>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="detail-section-title">Project Highlights</h2>
+      <div class="detail-gallery">
+        <div class="gallery-item gallery-item--lg">
+          <span class="gallery-label">01. Application Interface</span>
+          <div class="gallery-img-wrap" style="background:var(--g100);display:flex;align-items:center;justify-content:center;height:350px;border-radius:1rem">
+            <i class="fas fa-image fa-4x" style="color:var(--g300)"></i>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-header">
+            <div class="feature-icon"><i class="fas fa-server"></i></div>
+            <div class="feature-title">
+              <h3>RESTful Architecture</h3>
+              <div class="feature-subtitle">Robust Backend</div>
+            </div>
+          </div>
+          <p class="feature-description">A secure Express.js REST API providing strict validation and structured JSON responses for seamless data exchange.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-header">
+            <div class="feature-icon"><i class="fas fa-database"></i></div>
+            <div class="feature-title">
+              <h3>Relational Design</h3>
+              <div class="feature-subtitle">MySQL Database</div>
+            </div>
+          </div>
+          <p class="feature-description">Optimized parameterized SQL queries preventing injection and ensuring data integrity across large datasets.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-info-grid reveal d3">
+      <div class="info-block">
+        <div class="info-label">Role</div>
+        <div class="info-val">Full-Stack Developer</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Context</div>
+        <div class="info-val">Academic / Midterm PIT</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Timeline</div>
+        <div class="info-val">2024</div>
+      </div>
+    </section>
+
+    <section class="detail-text reveal">
+      <h2>Project Overview</h2>
+      <p>A comprehensive student record management system engineered with full CRUD (Create, Read, Update, Delete) capabilities. It replaces manual spreadsheet tracking with a dynamic, centralized portal featuring advanced search and filtering mechanics.</p>
+      
+      <h2>The Challenge & Solution</h2>
+      <p>Managing large sets of student data manually leads to lost files and extreme inefficiency. I solved this by building a dedicated dashboard where administrators can quickly search, add, or update student files in milliseconds through a streamlined interface.</p>
+
+      <h2>Technical Architecture</h2>
+      <p>This project was built following a strict three-tier architecture, emphasizing backend stability:</p>
+      <ul>
+        <li><strong>API Layer:</strong> A robust RESTful API built with Node.js and Express, utilizing the `dotenv` and `cors` packages for secure cross-origin requests.</li>
+        <li><strong>Database Layer:</strong> Connected to a MySQL database via the `mysql2` driver, ensuring fast queries and data integrity for student records.</li>
+        <li><strong>Frontend:</strong> A responsive, JavaScript-driven interface that asynchronously fetches data from the Express backend.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="detail-footer">
+    <div class="detail-content">
+      &copy; <span class="detail-year">2026</span> Rendezvous. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    const THEME_KEY = 'rendezvous-theme';
+    const themeButtons = document.querySelectorAll('.theme-opt');
+    function getSystemTheme() { return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+    function applyTheme(mode) {
+      const resolved = mode === 'system' ? getSystemTheme() : mode;
+      document.documentElement.classList.add('theme-anim');
+      document.documentElement.classList.toggle('dark', resolved === 'dark');
+      themeButtons.forEach(btn => btn.classList.toggle('is-active', btn.dataset.theme === mode));
+      setTimeout(() => document.documentElement.classList.remove('theme-anim'), 600);
+    }
+    function setTheme(mode) { localStorage.setItem(THEME_KEY, mode); applyTheme(mode); }
+    applyTheme(localStorage.getItem(THEME_KEY) || 'system');
+    themeButtons.forEach(btn => btn.addEventListener('click', () => setTheme(btn.dataset.theme)));
+    document.querySelectorAll('.detail-year').forEach(el => el.textContent = new Date().getFullYear());
+  </script>
+</body>
+</html>

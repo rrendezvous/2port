@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickKita | Rendezvous</title>
+  <meta name="description" content="A full-stack application integrating Google's Gemini AI.">
+  <link rel="icon" href="images/favicon2.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@300..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="stylesdetails.css">
+</head>
+<body>
+  <header class="detail-header">
+    <div class="detail-header-inner">
+      <a href="index.html" class="detail-logo">
+        <img src="images/rendi3.jpg" alt="Rendezvous">
+        Rendezvous
+      </a>
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <div class="theme-switch" role="radiogroup" aria-label="Theme preference">
+          <button class="theme-opt" data-theme="system" aria-label="System theme" title="System">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </button>
+          <button class="theme-opt" data-theme="light" aria-label="Light theme" title="Light">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          </button>
+          <button class="theme-opt" data-theme="dark" aria-label="Dark theme" title="Dark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+        <a href="index.html#projects" class="back-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Back
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="detail-content">
+    <section class="detail-hero">
+      <h1>QuickKita</h1>
+      <p>A sophisticated full-stack application leveraging the power of Google's Gemini AI to deliver advanced features. Backed by a robust PHP/MySQL infrastructure and powered by a lightning-fast Vite + Node frontend.</p>
+      <div class="detail-tags reveal">
+        <span class="skill-pill">AI Integration</span>
+        <span class="skill-pill">PHP</span>
+        <span class="skill-pill">Vite</span>
+        <span class="skill-pill">MySQL</span>
+        <span class="skill-pill">Gemini</span>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="detail-section-title">Project Highlights</h2>
+      <div class="detail-gallery">
+        <div class="gallery-item gallery-item--lg">
+          <span class="gallery-label">01. Application Dashboard</span>
+          <div class="gallery-img-wrap" style="background:var(--g100);display:flex;align-items:center;justify-content:center;height:350px;border-radius:1rem">
+            <i class="fas fa-image fa-4x" style="color:var(--g300)"></i>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-header">
+            <div class="feature-icon"><i class="fas fa-microchip"></i></div>
+            <div class="feature-title">
+              <h3>Gemini AI Integration</h3>
+              <div class="feature-subtitle">Intelligent Processing</div>
+            </div>
+          </div>
+          <p class="feature-description">Seamlessly connects to the Gemini API to analyze, generate, and process complex tasks efficiently.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-header">
+            <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+            <div class="feature-title">
+              <h3>Vite Performance</h3>
+              <div class="feature-subtitle">Optimized Build</div>
+            </div>
+          </div>
+          <p class="feature-description">Harnesses the speed of Vite for instant server start times and highly optimized frontend asset compilation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-info-grid reveal d3">
+      <div class="info-block">
+        <div class="info-label">Role</div>
+        <div class="info-val">Full-Stack Engineer</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Context</div>
+        <div class="info-val">Integrative Project</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Timeline</div>
+        <div class="info-val">2024</div>
+      </div>
+    </section>
+
+    <section class="detail-text reveal">
+      <h2>Project Overview</h2>
+      <p>QuickKita is a sophisticated full-stack application that leverages Google's Gemini AI API to provide intelligent, advanced features to users. The project successfully bridges traditional backend architectures with modern frontend build tools and artificial intelligence.</p>
+      
+      <h2>The Challenge & Solution</h2>
+      <p>Integrating modern generative AI into a standard web stack is often technically complex. I built a seamless bridge connecting a rapid Vite frontend through a secure PHP backend to the Gemini API, maintaining low latency and high security.</p>
+
+      <h2>Technical Architecture</h2>
+      <p>The system integrates several disparate technologies into a unified stack:</p>
+      <ul>
+        <li><strong>AI Integration:</strong> Direct integration with the Gemini API to process user inputs and generate intelligent responses and features.</li>
+        <li><strong>Backend:</strong> A robust PHP backend handling API routing and secure connections to a MySQL database schema.</li>
+        <li><strong>Frontend:</strong> A lightning-fast, modern frontend bundled and optimized using Vite and Node.js, featuring a heavy JavaScript logic layer.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="detail-footer">
+    <div class="detail-content">
+      &copy; <span class="detail-year">2026</span> Rendezvous. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    const THEME_KEY = 'rendezvous-theme';
+    const themeButtons = document.querySelectorAll('.theme-opt');
+    function getSystemTheme() { return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+    function applyTheme(mode) {
+      const resolved = mode === 'system' ? getSystemTheme() : mode;
+      document.documentElement.classList.add('theme-anim');
+      document.documentElement.classList.toggle('dark', resolved === 'dark');
+      themeButtons.forEach(btn => btn.classList.toggle('is-active', btn.dataset.theme === mode));
+      setTimeout(() => document.documentElement.classList.remove('theme-anim'), 600);
+    }
+    function setTheme(mode) { localStorage.setItem(THEME_KEY, mode); applyTheme(mode); }
+    applyTheme(localStorage.getItem(THEME_KEY) || 'system');
+    themeButtons.forEach(btn => btn.addEventListener('click', () => setTheme(btn.dataset.theme)));
+    document.querySelectorAll('.detail-year').forEach(el => el.textContent = new Date().getFullYear());
+  </script>
+</body>
+</html>

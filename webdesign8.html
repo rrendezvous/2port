@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PESO-Link MisOr | Rendezvous</title>
+  <link rel="icon" href="images/favicon2.ico" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@300..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="stylesdetails.css">
+</head>
+<body>
+  <header class="detail-header">
+    <div class="detail-header-inner">
+      <a href="index.html" class="detail-logo">
+        <img src="images/rendi3.jpg" alt="Rendezvous">
+        Rendezvous
+      </a>
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <div class="theme-switch" role="radiogroup" aria-label="Theme preference">
+          <button class="theme-opt" data-theme="system" aria-label="System theme" title="System">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </button>
+          <button class="theme-opt" data-theme="light" aria-label="Light theme" title="Light">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          </button>
+          <button class="theme-opt" data-theme="dark" aria-label="Dark theme" title="Dark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+        <a href="projects.html" class="back-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Back
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="detail-content" style="padding-top:10rem">
+    <section class="detail-hero">
+      <div class="detail-tags reveal">
+        <span class="skill-pill">Mobile App</span>
+        <span class="skill-pill">React Native</span>
+        <span class="skill-pill">Node.js</span>
+        <span class="skill-pill">MySQL</span>
+      </div>
+      <h1 class="detail-title reveal d1">PESO-Link MisOr</h1>
+      <p class="detail-subtitle reveal d2">An Android-focused capstone mobile application designed for PESO MisOr.</p>
+    </section>
+
+    <section class="detail-info-grid reveal d3">
+      <div class="info-block">
+        <div class="info-label">Role</div>
+        <div class="info-val">Full-Stack Developer</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Context</div>
+        <div class="info-val">Capstone Project</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Timeline</div>
+        <div class="info-val">2024</div>
+      </div>
+    </section>
+    
+    <section class="detail-text reveal">
+      <h2>Project Overview</h2>
+      <p>PESO-Link MisOr is a comprehensive capstone mobile application designed to bridge the gap between job seekers and employers in Misamis Oriental. The primary focus of the system is an Android application built using Expo React Native, connecting to a robust Node.js Express backend and MySQL database.</p>
+      
+      <h2>Technical Architecture</h2>
+      <p>The system was architected with scalability and mobile-first principles in mind:</p>
+      <ul>
+        <li><strong>Frontend:</strong> Built with React Native (Expo) targeting Android devices to ensure native performance and accessibility for users.</li>
+        <li><strong>Backend:</strong> Powered by Node.js and Express, exposing RESTful APIs to handle application logic, user authentication, and data retrieval.</li>
+        <li><strong>Database:</strong> A relational MySQL database stores user records, application statuses, and job postings efficiently.</li>
+      </ul>
+      <p>This architecture ensures a seamless and responsive experience while providing a reliable infrastructure for the Public Employment Service Office (PESO).</p>
+    </section>
+  </main>
+
+  <footer class="detail-footer">
+    <div class="detail-content">
+      &copy; <span class="detail-year">2026</span> Rendezvous. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    const THEME_KEY = 'rendezvous-theme';
+    const themeButtons = document.querySelectorAll('.theme-opt');
+    function getSystemTheme() { return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+    function applyTheme(mode) {
+      const resolved = mode === 'system' ? getSystemTheme() : mode;
+      document.documentElement.classList.add('theme-anim');
+      document.documentElement.classList.toggle('dark', resolved === 'dark');
+      themeButtons.forEach(btn => btn.classList.toggle('is-active', btn.dataset.theme === mode));
+      setTimeout(() => document.documentElement.classList.remove('theme-anim'), 600);
+    }
+    function setTheme(mode) { localStorage.setItem(THEME_KEY, mode); applyTheme(mode); }
+    applyTheme(localStorage.getItem(THEME_KEY) || 'system');
+    themeButtons.forEach(btn => btn.addEventListener('click', () => setTheme(btn.dataset.theme)));
+    document.querySelectorAll('.detail-year').forEach(el => el.textContent = new Date().getFullYear());
+  </script>
+</body>
+</html>

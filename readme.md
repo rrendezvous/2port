@@ -1,6 +1,6 @@
 # 🎨 Rendezvous - Personal Web Portfolio
 
-Welcome to my personal web portfolio — a showcase of my creative skills, web design projects, and UI/UX services. Whether you're here to explore my work or collaborate on something new, you're in the right place.
+Welcome to my personal web portfolio | a showcase of my creative skills, web design projects, and UI/UX services. Whether you're here to explore my work or collaborate on something new, you're in the right place.
 
 ## 🚀 Live Preview
 This site is live at: https://dzvou.site/
@@ -32,14 +32,14 @@ Github: https://github.com/rrendezvous/webb
 - Font Awesome 6
 
 ## 🙋‍♀️ About Me
-Hi, I'm **Rendezvous** — a web designer from **Cagayan de Oro, Philippines**. I specialize in crafting elegant, user-centric websites with a passion for great UI/UX.
+Hi, I'm **Rendezvous** | a web designer specializing in scalable web applications. I specialize in crafting elegant, user-centric websites with a passion for great UI/UX.
 
 ## 📫 Contact
 - **Email**: joeremychrst@gmail.com
 - **Phone**: +63 917 770 4782
-- **Location**: Cagayan de Oro, Philippines  
+- **Location**: Remote / Worldwide
 - **Links**: [Facebook](https://www.facebook.com/joeremychristie.ong) | [Instagram](https://www.instagram.com/rrendzvou) | [LinkedIn](https://ph.linkedin.com/in/joeremyong2003) | [TryHackMe](https://tryhackme.com/p/seisshun) 
 
 ---
 
-© 2025 Rendezvous. All rights reserved.
+© 2026 Rendezvous. All rights reserved.

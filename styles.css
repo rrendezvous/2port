@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════
-   Rendezvous — Portfolio Design System
+   Rendezvous | Portfolio Design System
    Warm monochrome · Halftone textures · Bryl Lim inspired
    ══════════════════════════════════════════════════════════════ */
 
@@ -30,7 +30,7 @@
   --sel-bg: #1a1a1a;
   --sel-fg: #fafaf7;
 
-  --sidebar-w: 14rem;
+  --sidebar-w: 16rem;
   color-scheme: light;
 }
 
@@ -237,7 +237,7 @@ html.dark .halftone-white {
   align-items: center;
   gap: 0.5rem;
   font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 13px;
+  font-size: 12px;
   color: rgb(var(--ink));
   transition: color .2s;
 }
@@ -251,6 +251,7 @@ html.dark .halftone-white {
 /* ── Theme Switcher ─────────────────────────────────────────── */
 .theme-switch {
   display: inline-flex;
+  width: fit-content;
   align-items: center;
   gap: 1px;
   padding: 2px;
@@ -645,6 +646,12 @@ html.dark .halftone-white {
   z-index: 20;
   box-shadow: 0 16px 32px -18px rgba(26,26,26,0.2);
   cursor: pointer;
+}
+.deck-card.is-hidden {
+  transform: translateY(14px) scale(.8);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
 }
 
 /* Dim back cards */
@@ -1119,3 +1126,95 @@ html.dark .halftone-white {
 .font-mono { font-family: 'Geist Mono', ui-monospace, monospace; }
 .text-ink { color: rgb(var(--ink)); }
 .text-muted { color: rgb(var(--g500)); }
+
+/* ── Projects Grid Page ─────────────────────────────────────── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+@media (min-width: 768px) {
+  .projects-grid {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2.5rem;
+  }
+}
+.grid-card {
+  display: flex;
+  flex-direction: column;
+  background: rgb(var(--bg));
+  border: 1px solid rgb(var(--g200));
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  text-decoration: none;
+  color: inherit;
+  outline: none;
+}
+.grid-card:hover, .grid-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -10px rgba(26,26,26,0.15);
+  border-color: rgb(var(--g300));
+}
+.grid-card-img {
+  width: 100%;
+  aspect-ratio: 16/10;
+  background: rgb(var(--g100));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid rgb(var(--g200));
+  position: relative;
+  overflow: hidden;
+}
+.grid-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+.grid-card:hover .grid-card-img img {
+  transform: scale(1.03);
+}
+.grid-card-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.grid-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.grid-card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: rgb(var(--ink));
+  margin-bottom: 0.5rem;
+}
+.grid-card-desc {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: rgb(var(--g600));
+  margin-bottom: 1.5rem;
+  flex: 1;
+}
+.grid-card-footer {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgb(var(--accent));
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.grid-card-footer i {
+  transition: transform .3s ease;
+}
+.grid-card:hover .grid-card-footer i {
+  transform: translateX(4px);
+}
