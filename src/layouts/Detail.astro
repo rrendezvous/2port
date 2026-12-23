@@ -1,0 +1,33 @@
+---
+import Base from './Base.astro';
+import ThemeSwitch from '../components/ThemeSwitch.astro';
+
+const { title, description, path, fontAwesome, mainStyles, back = '/#projects', footerStyle } = Astro.props;
+---
+<Base title={title} description={description} path={path} fontAwesome={fontAwesome} mainStyles={mainStyles} details>
+  <header class="detail-header">
+    <div class="detail-header-inner">
+      <a href="/" class="detail-logo">
+        <img src="/assets/images/rendi3.webp" alt="Rendezvous" width="600" height="600">
+        Rendezvous
+      </a>
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <ThemeSwitch />
+        <a href={back} class="back-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Back
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <slot />
+
+  <footer class="detail-footer" style={footerStyle}>
+    <div class="detail-content">
+      &copy; <span class="detail-year">2026</span> Rendezvous. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script is:inline src="/assets/js/theme.js"></script>
+</Base>

@@ -1,0 +1,74 @@
+---
+import Detail from '../../layouts/Detail.astro';
+---
+<Detail
+  title="Pre-Hispanic Filipinos | Rendezvous"
+  description="Pre-Hispanic Filipinos: an informational website built with HTML, CSS and JavaScript."
+  path="projects/pre-hispanic-filipinos.html"
+  back="/#projects"
+  fontAwesome={true}
+  mainStyles={false}
+>
+  <main class="detail-content">
+    <section class="detail-hero">
+      <h1>Pre-Hispanic Filipinos</h1>
+      <p>An informational website about Pre-Hispanic Filipino history.</p>
+      <div class="detail-tags reveal">
+        <span class="skill-pill">HTML</span>
+        <span class="skill-pill">CSS</span>
+        <span class="skill-pill">JavaScript</span>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="detail-section-title">Project Highlights</h2>
+      <div class="detail-gallery">
+        <!-- Placeholder for screenshot -->
+        <div class="gallery-item gallery-item--lg">
+          <span class="gallery-label">01. Main Interface</span>
+          <div class="gallery-img-wrap" style="background:var(--g100);display:flex;align-items:center;justify-content:center;height:350px;border-radius:1rem">
+            <i class="fas fa-image fa-4x" style="color:var(--g300)"></i>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-header">
+            <div class="feature-icon"><i class="fas fa-book"></i></div>
+            <div class="feature-title">
+              <h3>Educational Content</h3>
+              <div class="feature-subtitle">History</div>
+            </div>
+          </div>
+          <p class="feature-description">Presents information about Pre-Hispanic Filipinos.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-header">
+            <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+            <div class="feature-title">
+              <h3>Layout</h3>
+              <div class="feature-subtitle">HTML and CSS</div>
+            </div>
+          </div>
+          <p class="feature-description">Built without a framework.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-info-grid reveal d3">
+      <div class="info-block">
+        <div class="info-label">Role</div>
+        <div class="info-val">Primary contributor</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Context</div>
+        <div class="info-val">Informational website project</div>
+      </div>
+    </section>
+
+    <section class="detail-text reveal">
+      <h2>Project Overview</h2>
+      <p>A website presenting historical and educational content about Filipinos before Spanish rule, built with HTML, CSS and JavaScript.</p>
+    </section>
+  </main>
+</Detail>

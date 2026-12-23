@@ -1,0 +1,105 @@
+---
+import Detail from '../../layouts/Detail.astro';
+---
+<Detail
+  title="Student Records System | Rendezvous"
+  description="Student Records: a group project built with Node.js, Express and MySQL."
+  path="projects/student-records.html"
+  back="/#projects"
+  fontAwesome={true}
+  mainStyles={false}
+>
+  <main class="detail-content">
+    <section class="detail-hero">
+      <h1>Student Records</h1>
+      <p>A student record management app where records can be added, searched, filtered, edited and deleted.</p>
+      <div class="detail-tags reveal">
+        <span class="skill-pill">Node.js</span>
+        <span class="skill-pill">Express</span>
+        <span class="skill-pill">MySQL</span>
+        <span class="skill-pill">HTML/CSS/JS</span>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="detail-section-title">Project Highlights</h2>
+      <div class="detail-gallery">
+        <div class="gallery-item gallery-item--lg">
+          <span class="gallery-label">01. Records</span>
+          <div class="gallery-img-wrap">
+            <img src="/assets/images/student-records/01-home.webp" alt="Student record totals, form and list" width="1440" height="900" loading="lazy">
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-header">
+            <div class="feature-icon"><i class="fas fa-server"></i></div>
+            <div class="feature-title">
+              <h3>REST API</h3>
+              <div class="feature-subtitle">Express</div>
+            </div>
+          </div>
+          <p class="feature-description">Routes for adding, reading, updating and deleting records.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-header">
+            <div class="feature-icon"><i class="fas fa-database"></i></div>
+            <div class="feature-title">
+              <h3>Database</h3>
+              <div class="feature-subtitle">MySQL</div>
+            </div>
+          </div>
+          <p class="feature-description">Stores the records, with search and filtering.</p>
+        </div>
+
+        <div class="gallery-item gallery-item--lg">
+          <span class="gallery-label">02. Validation</span>
+          <div class="gallery-img-wrap">
+            <img src="/assets/images/student-records/04-validation.webp" alt="Form showing validation messages" width="1440" height="900" loading="lazy">
+          </div>
+        </div>
+        <div class="gallery-item gallery-item--half">
+          <span class="gallery-label">03. New Record</span>
+          <div class="gallery-img-wrap">
+            <img src="/assets/images/student-records/06-after-adding.webp" alt="List after adding a student" width="1440" height="900" loading="lazy">
+          </div>
+        </div>
+        <div class="gallery-item gallery-item--half">
+          <span class="gallery-label">04. Filled Form</span>
+          <div class="gallery-img-wrap">
+            <img src="/assets/images/student-records/05-filled-form.webp" alt="Registration form filled in" width="1440" height="900" loading="lazy">
+          </div>
+        </div>
+      </div>
+      <p class="gallery-note">Screens show made-up test data.</p>
+    </section>
+
+    <section class="detail-info-grid reveal d3">
+      <div class="info-block">
+        <div class="info-label">Role</div>
+        <div class="info-val">Primary contributor</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Context</div>
+        <div class="info-val">Academic group project</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Timeline</div>
+        <div class="info-val">AY 2025–2026</div>
+      </div>
+    </section>
+
+    <section class="detail-text reveal">
+      <h2>Project Overview</h2>
+      <p>A three-tier app for keeping student records, with a web page, a REST API and a database.</p>
+
+      <h2>Technical Architecture</h2>
+      <ul>
+        <li><strong>API:</strong> Node.js and Express.</li>
+        <li><strong>Database:</strong> MySQL through the mysql2 driver.</li>
+        <li><strong>Frontend:</strong> HTML, CSS and JavaScript that fetches data from the API.</li>
+      </ul>
+    </section>
+  </main>
+</Detail>
