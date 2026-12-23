@@ -45,12 +45,12 @@ const coursework = [
     <p class="pl-count" aria-live="polite"><span id="pl-n">{inOrder.length}</span> projects</p>
 
     <ul class="pl-cards">
-      {inOrder.map((p) => (
+      {inOrder.map((p, i) => (
         <li data-categories={p.categories.join(' ')}>
           <a class="pl-card" href={`/projects/${p.slug}.html`}>
             <div class:list={['pl-thumb', { 'pl-thumb--none': !p.image }]}>
               {p.image
-                ? <img src={p.image.src} alt="" width={p.image.width} height={p.image.height} loading="lazy">
+                ? <img src={p.image.src} alt="" width={p.image.width} height={p.image.height} loading={i < 3 ? 'eager' : 'lazy'} fetchpriority={i < 3 ? 'high' : 'auto'}>
                 : <span>{p.stack.slice(0, 2).join(' · ')}</span>}
             </div>
             <div class="pl-body">
