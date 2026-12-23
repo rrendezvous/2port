@@ -122,7 +122,7 @@ export const projects = [
       { value: '3', label: 'text models compared' },
     ],
     image: { src: '/assets/images/clothing-classifier/recommended.webp', alt: 'The app predicting a recommended review', width: 1130, height: 675 },
-    order: 4,
+    order: 6,
   },
   {
     slug: 'quickkita-database',
@@ -142,7 +142,7 @@ export const projects = [
       { value: '2', label: 'laptops in the sharded cluster' },
       { value: '2', label: 'sharded collections: jobs and users' },
     ],
-    order: 5,
+    order: 7,
   },
   {
     slug: 'student-records',
@@ -163,7 +163,7 @@ export const projects = [
     ],
     image: { src: '/assets/images/student-records/01-home.webp', alt: 'Student record totals, form and list', width: 1440, height: 900 },
     code: 'https://github.com/rrendezvous/studrec',
-    order: 6,
+    order: 5,
   },
   {
     slug: 'nihonotes',
@@ -179,7 +179,7 @@ export const projects = [
     categories: ['web'],
     image: { src: '/assets/images/nihonotes/01-flashcards.webp', alt: 'Vocabulary flashcards', width: 1440, height: 900 },
     code: 'https://github.com/rrendezvous/jp',
-    order: 7,
+    order: 8,
   },
   {
     slug: 'laundry-shop',
@@ -193,7 +193,7 @@ export const projects = [
     stack: ['Figma', 'Prototyping'],
     categories: ['ux'],
     image: { src: '/assets/images/fig.webp', alt: 'Laundry shop dashboard design', width: 1418, height: 958 },
-    order: 8,
+    order: 9,
   },
   {
     slug: 'birthday-cat',
@@ -209,7 +209,7 @@ export const projects = [
     categories: ['web'],
     image: { src: '/assets/images/birthday-cat/02-surprise.webp', alt: 'Birthday scene with illustrated cats', width: 1440, height: 900 },
     code: 'https://github.com/rrendezvous/bdm',
-    order: 9,
+    order: 13,
   },
   {
     slug: 'pre-hispanic-filipinos',
@@ -226,7 +226,7 @@ export const projects = [
     categories: ['web'],
     image: { src: '/assets/images/pre-hispanic/home.webp', alt: 'Home page of the website', width: 1440, height: 900 },
     code: 'https://github.com/rrendezvous/anc',
-    order: 10,
+    order: 11,
   },
   {
     slug: 'vermel',
@@ -240,7 +240,7 @@ export const projects = [
     timeline: 'January–July 2026',
     stack: ['Front end'],
     categories: ['web'],
-    order: 11,
+    order: 4,
   },
   {
     slug: 'wizards',
@@ -254,7 +254,7 @@ export const projects = [
     stack: ['Web application'],
     categories: ['web'],
     image: { src: '/assets/images/wizards/new-01-home.webp', alt: 'Wizards home page', width: 1440, height: 900 },
-    order: 12,
+    order: 10,
   },
   {
     slug: 'arctic-shakes',
@@ -269,7 +269,7 @@ export const projects = [
     stack: ['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'PHP', 'MySQL'],
     categories: ['web'],
     image: { src: '/assets/images/arctic-shakes/01-home.webp', alt: 'Arctic Shakes home page', width: 1440, height: 900 },
-    order: 13,
+    order: 12,
   },
 ];
 
