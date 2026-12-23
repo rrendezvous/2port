@@ -331,3 +331,69 @@
 
 /* Captions and labels on the grey panels need a darker grey to stay readable */
 .pl-thumb--none { color: rgb(var(--g600)); }
+
+/* ── Click an image to enlarge it ───────────────────────────── */
+img.zoomable { cursor: zoom-in; transition: filter .2s; }
+img.zoomable:hover { filter: brightness(1.04); }
+img.zoomable:focus-visible { outline: 2px solid rgb(var(--ink)); outline-offset: 3px; }
+
+dialog.zoom {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  background: rgb(0 0 0 / .94);
+  color: #fff;
+  overflow: hidden;
+}
+dialog.zoom::backdrop { background: transparent; }
+dialog.zoom[open] { display: grid; place-items: center; }
+.zoom-fig {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .75rem;
+  max-width: 100%;
+  padding: 3.5rem 1rem 1.25rem;
+}
+.zoom-fig img {
+  display: block;
+  max-width: min(96vw, 1500px);
+  max-height: calc(100dvh - 7.5rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: .5rem;
+  touch-action: pinch-zoom;
+  background: #fff;
+}
+.zoom-fig figcaption { font-size: 13px; color: rgb(255 255 255 / .8); text-align: center; max-width: 48rem; }
+.zoom-close, .zoom-prev, .zoom-next {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgb(255 255 255 / .25);
+  border-radius: 9999px;
+  background: rgb(0 0 0 / .5);
+  color: #fff;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.zoom-close { top: .75rem; right: .75rem; }
+.zoom-prev { left: .75rem; top: 50%; transform: translateY(-50%); }
+.zoom-next { right: .75rem; top: 50%; transform: translateY(-50%); }
+.zoom-close:hover, .zoom-prev:hover, .zoom-next:hover { background: rgb(255 255 255 / .18); }
+.zoom-close:focus-visible, .zoom-prev:focus-visible, .zoom-next:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.zoom-prev[hidden], .zoom-next[hidden] { display: none; }
+html:has(dialog.zoom[open]) { overflow: hidden; }
+@media (max-width: 640px) {
+  .zoom-prev, .zoom-next { top: auto; bottom: .75rem; transform: none; }
+  .zoom-fig { padding-bottom: 4.5rem; }
+}
