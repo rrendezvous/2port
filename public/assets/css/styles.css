@@ -28,6 +28,8 @@
   --sel-fg: #fafaf7;
 
   --sidebar-w: 16rem;
+  /* Space on each side once the screen is wider than the layout (80rem) */
+  --gutter: max(0px, calc((100vw - 80rem) / 2));
   color-scheme: light;
 }
 
@@ -474,6 +476,27 @@ html:not(.dark) .hero-photo-container img {
 /* Browsers that cannot clip the dots to the figure skip them */
 @supports not ((mask-composite: intersect) or (-webkit-mask-composite: source-in)) {
   .hero-photo-halftone { display: none; }
+}
+
+/* Each photo is a layer with its own dots. The formal photo sits on top,
+   hidden, and fades in when a mouse hovers the photo. */
+.hero-layer { position: relative; transition: opacity .6s ease; }
+.hero-layer--formal {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.hero-layer--formal .hero-photo-halftone {
+  -webkit-mask-image: url(/assets/images/rendi-formal.webp), linear-gradient(to top, rgb(0 0 0 / 0.6), transparent 80%);
+  mask-image: url(/assets/images/rendi-formal.webp), linear-gradient(to top, rgb(0 0 0 / 0.6), transparent 80%);
+}
+@media (hover: hover) {
+  .hero-photo-container:hover .hero-layer--main { opacity: 0; }
+  .hero-photo-container:hover .hero-layer--formal { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-layer { transition: none; }
 }
 
 /* Hero text */
@@ -1074,5 +1097,19 @@ html:not(.dark) .hero-photo-container img {
    while paragraphs keep a comfortable reading width ───────── */
 @media (min-width: 1280px) {
   .content-column { max-width: 58rem; }
-  .about-text, .work-line { max-width: 42rem; }
+  .work-line { max-width: 42rem; }
 }
+
+/* ── Wide screens: keep the sidebar and the content together in the
+   middle instead of the sidebar sitting at the far left edge ───── */
+@media (min-width: 1024px) {
+  .sidebar-nav { left: var(--gutter); }
+  .main-content { padding-left: calc(var(--sidebar-w) + var(--gutter)); padding-right: var(--gutter); }
+}
+
+/* ── About: a readable line length, with the skills lined up under it ── */
+.about-text { font-size: 16px; line-height: 1.75; max-width: 40rem; text-wrap: pretty; }
+.about-text + .about-text { margin-top: 1.25rem; }
+.skills-pills { margin-top: 2rem; max-width: 40rem; gap: 0.5rem; }
+.skill-pill { padding: 0.3rem 0.7rem; }
+#about .section-header { margin-bottom: 1.75rem; }
