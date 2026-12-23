@@ -1,0 +1,74 @@
+---
+import Detail from '../../layouts/Detail.astro';
+---
+<Detail
+  title="Clothing Review Classifier | Rendezvous"
+  description="A machine learning project that predicts whether a clothing review recommends the item, served by a Flask app."
+  path="projects/clothing-review-classifier.html"
+  back="/projects.html"
+  fontAwesome={false}
+  mainStyles={false}
+>
+  <main class="detail-content">
+    <section class="detail-hero">
+      <h1>Clothing Review Classifier</h1>
+      <p>Paste a clothing review and the app predicts whether the reviewer would recommend the item.</p>
+      <div class="detail-tags reveal">
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">Flask</span>
+        <span class="skill-pill">scikit-learn</span>
+        <span class="skill-pill">NLTK</span>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="detail-section-title">Project Highlights</h2>
+      <div class="detail-gallery">
+        <div class="gallery-item gallery-item--half">
+          <span class="gallery-label">01. Recommended</span>
+          <div class="gallery-img-wrap">
+            <img src="/assets/images/clothing-classifier/recommended.webp" alt="App predicting a recommended review" width="1130" height="675" loading="lazy">
+          </div>
+        </div>
+        <div class="gallery-item gallery-item--half">
+          <span class="gallery-label">02. Not Recommended</span>
+          <div class="gallery-img-wrap">
+            <img src="/assets/images/clothing-classifier/not-recommended.webp" alt="App predicting a not recommended review" width="1130" height="675" loading="lazy">
+          </div>
+        </div>
+        <div class="gallery-item gallery-item--lg">
+          <span class="gallery-label">03. Model Comparison</span>
+          <div class="gallery-img-wrap">
+            <img src="/assets/images/clothing-classifier/confusion-matrices.webp" alt="Confusion matrices of the compared models" width="1600" height="443" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-info-grid reveal d3">
+      <div class="info-block">
+        <div class="info-label">Role</div>
+        <div class="info-val">Individual project</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Context</div>
+        <div class="info-val">Machine learning and system integration</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Timeline</div>
+        <div class="info-val">December 2026</div>
+      </div>
+    </section>
+
+    <section class="detail-text reveal">
+      <h2>What I Did</h2>
+      <p>I compared three text models using TF-IDF on 22,632 cleaned reviews, picked a Linear SVM by its validation macro F1 and connected it to a local browser app through a Flask REST API.</p>
+
+      <h2>Results</h2>
+      <ul>
+        <li><strong>Test accuracy:</strong> 89.84%</li>
+        <li><strong>Test macro F1:</strong> 0.8325</li>
+      </ul>
+    </section>
+  </main>
+</Detail>

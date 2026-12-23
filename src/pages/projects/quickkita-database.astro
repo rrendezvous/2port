@@ -1,0 +1,52 @@
+---
+import Detail from '../../layouts/Detail.astro';
+---
+<Detail
+  title="QuickKita Distributed Database | Rendezvous"
+  description="QuickKita distributed database: MongoDB replication and sharding across two laptops, a group elective project."
+  path="projects/quickkita-database.html"
+  back="/projects.html"
+  fontAwesome={false}
+  mainStyles={false}
+>
+  <main class="detail-content">
+    <section class="detail-hero">
+      <h1>QuickKita Distributed Database</h1>
+      <p>A group elective project that moved the gig platform idea onto a distributed MongoDB setup.</p>
+      <div class="detail-tags reveal">
+        <span class="skill-pill">MongoDB</span>
+        <span class="skill-pill">Replica Sets</span>
+        <span class="skill-pill">Sharding</span>
+        <span class="skill-pill">Laravel</span>
+      </div>
+    </section>
+
+    <section class="detail-info-grid reveal d3">
+      <div class="info-block">
+        <div class="info-label">Role</div>
+        <div class="info-val">Database implementation and documentation lead</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Context</div>
+        <div class="info-val">Distributed Database elective, group project</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Timeline</div>
+        <div class="info-val">November 2025</div>
+      </div>
+    </section>
+
+    <section class="detail-text reveal">
+      <h2>My Part</h2>
+      <p>I led the database implementation and documentation. A teammate handled the Laravel application interface.</p>
+
+      <h2>What I Set Up</h2>
+      <ul>
+        <li><strong>Replication:</strong> MongoDB replica sets.</li>
+        <li><strong>Sharding:</strong> a cluster across two laptops, with config servers and a mongos router.</li>
+        <li><strong>Data routing:</strong> based on district.</li>
+        <li><strong>Sharded collections:</strong> jobs and users.</li>
+      </ul>
+    </section>
+  </main>
+</Detail>
