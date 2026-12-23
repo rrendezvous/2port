@@ -136,7 +136,7 @@ export const projects = [
     team: 'Group project',
     timeline: 'November 2025',
     stack: ['MongoDB', 'Replica sets', 'Sharding', 'Laravel'],
-    image: { src: '/assets/images/quickkita-database/architecture.svg', alt: 'Diagram: a replica set of three nodes, and a sharded cluster with a mongos router, three config servers and two shards', width: 1200, height: 750 },
+    image: { src: '/assets/images/quickkita-database/01-browse-jobs.webp', alt: 'The Laravel app listing local jobs for one district', width: 1440, height: 900 },
     categories: ['data'],
     results: [
       { value: '3', label: 'nodes in the replica set' },
