@@ -327,6 +327,7 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 .gallery-item--md { grid-column: span 5; }
 .gallery-item--sm { grid-column: span 4; }
 .gallery-item--narrow { grid-column: span 3; }
+.gallery-item--half { grid-column: span 6; }
 
 @media (max-width: 768px) {
   .detail-gallery {
@@ -335,7 +336,8 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
   .gallery-item--lg,
   .gallery-item--md,
   .gallery-item--sm,
-  .gallery-item--narrow {
+  .gallery-item--narrow,
+  .gallery-item--half {
     grid-column: span 1;
   }
 }
@@ -380,6 +382,12 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 @media (max-width: 768px) {
   .gallery-img-wrap { min-height: 200px; }
   .gallery-img-wrap--cover img { height: 220px; }
+}
+
+.gallery-note {
+  margin-top: 0.75rem;
+  font-size: 12px;
+  color: rgb(var(--g400));
 }
 
 /* ── Feature Cards ──────────────────────────────────────────── */
