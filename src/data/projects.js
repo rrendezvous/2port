@@ -97,7 +97,7 @@ export const projects = [
     stack: ['Systems analysis', 'UI/UX design'],
     categories: ['ux'],
     results: [
-      { value: '1st', label: 'Champion, Reverse Pitching on Research and Innovation' },
+      { value: '1st / Champion', label: 'Reverse Pitching on Research and Innovation' },
       { value: 'PHP 50,000', label: 'team cash prize' },
     ],
     image: { src: '/assets/images/pesolink-cdo/team.webp', alt: 'The team at the U-IGNITE 2025 awarding', width: 1400, height: 943 },
