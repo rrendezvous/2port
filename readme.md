@@ -1,10 +1,10 @@
 # 🎨 Rendezvous - Personal Web Portfolio
 
-Welcome to my personal web portfolio | a showcase of my creative skills, web design projects, and UI/UX services. Whether you're here to explore my work or collaborate on something new, you're in the right place.
+My personal portfolio: projects in web and mobile development and UI/UX design.
 
 ## 🚀 Live Preview
-This site is live at: https://dzvou.site/
-Github: https://github.com/rrendezvous/webb
+This site is live at: https://dzvou.vercel.app
+Github: https://github.com/rrendezvous/2port
 
 ## 📁 Project Structure
 ```plaintext
@@ -30,12 +30,12 @@ vercel.json       Redirects from the old page addresses
 - Font Awesome 6
 
 ## 🙋‍♀️ About Me
-Hi, I'm **Rendezvous** | a web designer specializing in scalable web applications. I specialize in crafting elegant, user-centric websites with a passion for great UI/UX.
+I'm Joeremy Christie B. Ong (**Rendezvous**), a front-end developer and UI/UX designer and a fourth-year IT student at USTP.
 
 ## 📫 Contact
 - **Email**: joeremychrst@gmail.com
 - **Phone**: +63 917 770 4782
-- **Location**: Remote / Worldwide
+- **Location**: Cagayan de Oro City, Philippines
 - **Links**: [Facebook](https://www.facebook.com/joeremychristie.ong) | [Instagram](https://www.instagram.com/rrendzvou) | [LinkedIn](https://ph.linkedin.com/in/joeremyong2003) | [TryHackMe](https://tryhackme.com/p/seisshun) 
 
 ---

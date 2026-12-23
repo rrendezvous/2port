@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PESO-Link MisOr | Rendezvous</title>
+  <meta name="description" content="PESO-Link MisOr: capstone employment app and admin website for PESO Misamis Oriental.">
   <link rel="icon" href="../assets/images/favicon2.ico" type="image/x-icon">
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@300..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/styles.css">
@@ -39,42 +40,52 @@
   <main class="detail-content" style="padding-top:10rem">
     <section class="detail-hero">
       <div class="detail-tags reveal">
-        <span class="skill-pill">Mobile App</span>
         <span class="skill-pill">React Native</span>
+        <span class="skill-pill">Expo</span>
+        <span class="skill-pill">TypeScript</span>
         <span class="skill-pill">Node.js</span>
+        <span class="skill-pill">Express</span>
         <span class="skill-pill">MySQL</span>
+        <span class="skill-pill">OCR</span>
       </div>
       <h1 class="detail-title reveal d1">PESO-Link MisOr</h1>
-      <p class="detail-subtitle reveal d2">An Android-focused capstone mobile application designed for PESO MisOr.</p>
+      <p class="detail-subtitle reveal d2">An Android app, with an admin website, that helps PESO Misamis Oriental register job seekers, post jobs and refer applicants.</p>
     </section>
 
     <section class="detail-info-grid reveal d3">
       <div class="info-block">
         <div class="info-label">Role</div>
-        <div class="info-val">Full-Stack Developer</div>
+        <div class="info-val">Project Lead, Systems Analyst, UI/UX, Developer, Documentation, QA</div>
       </div>
       <div class="info-block">
         <div class="info-label">Context</div>
-        <div class="info-val">Capstone Project</div>
+        <div class="info-val">BSIT capstone, team of four</div>
       </div>
       <div class="info-block">
         <div class="info-label">Timeline</div>
-        <div class="info-val">2024</div>
+        <div class="info-val">2025–2026</div>
       </div>
     </section>
     
     <section class="detail-text reveal">
-      <h2>Project Overview</h2>
-      <p>PESO-Link MisOr is a comprehensive capstone mobile application designed to bridge the gap between job seekers and employers in Misamis Oriental. The primary focus of the system is an Android application built using Expo React Native, connecting to a robust Node.js Express backend and MySQL database.</p>
-      
-      <h2>Technical Architecture</h2>
-      <p>The system was architected with scalability and mobile-first principles in mind:</p>
+      <h2>The Problem</h2>
+      <p>PESO Misamis Oriental handled employment through separate channels: Facebook posts, email, manual coordination and encoding paper registration (NSRP) forms by hand.</p>
+
+      <h2>What It Does</h2>
       <ul>
-        <li><strong>Frontend:</strong> Built with React Native (Expo) targeting Android devices to ensure native performance and accessibility for users.</li>
-        <li><strong>Backend:</strong> Powered by Node.js and Express, exposing RESTful APIs to handle application logic, user authentication, and data retrieval.</li>
-        <li><strong>Database:</strong> A relational MySQL database stores user records, application statuses, and job postings efficiently.</li>
+        <li><strong>Job seekers:</strong> fill a profile laid out like the NSRP form, optionally by scanning the paper form, then browse jobs, apply with PESO referral and track status.</li>
+        <li><strong>Employers:</strong> post jobs, see referred applicants with matched and missing skills, and update their status.</li>
+        <li><strong>PESO Admin:</strong> verifies profiles, manages employers and job posts, and downloads monthly reports, also from a web browser.</li>
       </ul>
-      <p>This architecture ensures a seamless and responsive experience while providing a reliable infrastructure for the Public Employment Service Office (PESO).</p>
+
+      <h2>My Part</h2>
+      <p>I led a team of four. I handled interviews and requirements, contributed to the UI/UX, mobile development and API integration, led the documentation and coordinated testing.</p>
+
+      <h2>Technical Architecture</h2>
+      <p>A React Native (Expo) app connects to a Node.js and Express REST API with a MySQL database, tested on a Microsoft Azure server. OCR uses Tesseract.js and PaddleOCR, and every scanned field is reviewed before it is saved.</p>
+
+      <h2>Testing</h2>
+      <p>All 390 participant test case runs that were carried out passed; the optional form scan was not used in those sessions. Job seekers (45) rated usability 94.8 on the System Usability Scale. It is a tested prototype, not a system in daily use.</p>
     </section>
   </main>
 
