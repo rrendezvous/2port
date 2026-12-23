@@ -4,9 +4,6 @@
    ══════════════════════════════════════════════════════════════ */
 
 /* ── Fonts ──────────────────────────────────────────────────── */
-@import url('https://cdn.jsdelivr.net/fontsource/fonts/geist-sans@latest/latin-full-normal.css');
-@import url('https://cdn.jsdelivr.net/fontsource/fonts/geist-mono@latest/latin-full-normal.css');
-@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500;600&display=swap');
 
 /* ── Design Tokens ──────────────────────────────────────────── */
 :root {
@@ -82,7 +79,7 @@ body {
 
 a { color: inherit; text-decoration: none; }
 button { font: inherit; border: none; background: none; cursor: pointer; }
-img { display: block; max-width: 100%; }
+img { display: block; max-width: 100%; height: auto; }
 
 /* ── Theme Transition ───────────────────────────────────────── */
 html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
