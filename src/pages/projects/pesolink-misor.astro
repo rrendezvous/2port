@@ -1,53 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PESO-Link MisOr | Rendezvous</title>
-  <meta name="description" content="PESO-Link MisOr: capstone employment app and admin website for PESO Misamis Oriental.">
-  <meta property="og:title" content="PESO-Link MisOr | Rendezvous">
-  <meta property="og:description" content="PESO-Link MisOr: capstone employment app and admin website for PESO Misamis Oriental.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://dzvou.vercel.app/projects/pesolink-misor.html">
-  <meta property="og:image" content="https://dzvou.vercel.app/assets/images/link-preview.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Rendezvous, the portfolio of Joeremy Christie B. Ong">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../assets/images/favicon2.ico" type="image/x-icon">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@300..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css">
-  <link rel="stylesheet" href="../assets/css/details.css">
-</head>
-<body>
-  <header class="detail-header">
-    <div class="detail-header-inner">
-      <a href="../index.html" class="detail-logo">
-        <img src="../assets/images/rendi3.webp" alt="Rendezvous" width="600" height="600">
-        Rendezvous
-      </a>
-      <div style="display:flex;align-items:center;gap:0.75rem">
-        <div class="theme-switch" role="group" aria-label="Theme preference">
-          <button class="theme-opt" data-theme="system" aria-label="System theme" title="System">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          </button>
-          <button class="theme-opt" data-theme="light" aria-label="Light theme" title="Light">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-          </button>
-          <button class="theme-opt" data-theme="dark" aria-label="Dark theme" title="Dark">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          </button>
-        </div>
-        <a href="../projects.html" class="back-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-          Back
-        </a>
-      </div>
-    </div>
-  </header>
-
+---
+import Detail from '../../layouts/Detail.astro';
+---
+<Detail
+  title="PESO-Link MisOr | Rendezvous"
+  description="PESO-Link MisOr: capstone employment app and admin website for PESO Misamis Oriental."
+  path="projects/pesolink-misor.html"
+  back="/projects.html"
+  fontAwesome={false}
+>
   <main class="detail-content" style="padding-top:10rem">
     <section class="detail-hero">
       <div class="detail-tags reveal">
@@ -69,43 +29,43 @@
         <div class="gallery-item gallery-item--lg">
           <span class="gallery-label">01. Admin Web</span>
           <div class="gallery-img-wrap">
-            <img src="../assets/images/pesolink-misor/web-02-home.webp" alt="PESO admin home page" width="1600" height="900" loading="lazy">
+            <img src="/assets/images/pesolink-misor/web-02-home.webp" alt="PESO admin home page" width="1600" height="900" loading="lazy">
           </div>
         </div>
         <div class="gallery-item gallery-item--sm">
           <span class="gallery-label">02. Job Seeker</span>
           <div class="gallery-img-wrap">
-            <img src="../assets/images/pesolink-misor/phone-01-seeker-home.webp" alt="Job seeker home screen" width="720" height="1600" loading="lazy">
+            <img src="/assets/images/pesolink-misor/phone-01-seeker-home.webp" alt="Job seeker home screen" width="720" height="1600" loading="lazy">
           </div>
         </div>
         <div class="gallery-item gallery-item--sm">
           <span class="gallery-label">03. Job Search</span>
           <div class="gallery-img-wrap">
-            <img src="../assets/images/pesolink-misor/phone-02-job-search.webp" alt="Job list sorted by location and matched skills" width="720" height="1600" loading="lazy">
+            <img src="/assets/images/pesolink-misor/phone-02-job-search.webp" alt="Job list sorted by location and matched skills" width="720" height="1600" loading="lazy">
           </div>
         </div>
         <div class="gallery-item gallery-item--sm">
           <span class="gallery-label">04. Skill Comparison</span>
           <div class="gallery-img-wrap">
-            <img src="../assets/images/pesolink-misor/phone-03-skill-comparison.webp" alt="Matched and missing skills for a job" width="720" height="1600" loading="lazy">
+            <img src="/assets/images/pesolink-misor/phone-03-skill-comparison.webp" alt="Matched and missing skills for a job" width="720" height="1600" loading="lazy">
           </div>
         </div>
         <div class="gallery-item gallery-item--sm">
           <span class="gallery-label">05. Application Status</span>
           <div class="gallery-img-wrap">
-            <img src="../assets/images/pesolink-misor/phone-06-application-progress.webp" alt="Progress of a referred application" width="720" height="1600" loading="lazy">
+            <img src="/assets/images/pesolink-misor/phone-06-application-progress.webp" alt="Progress of a referred application" width="720" height="1600" loading="lazy">
           </div>
         </div>
         <div class="gallery-item gallery-item--half">
           <span class="gallery-label">06. Profile Verification</span>
           <div class="gallery-img-wrap">
-            <img src="../assets/images/pesolink-misor/web-04-nsrp-verification-verified.webp" alt="List of verified job seeker profiles" width="1600" height="900" loading="lazy">
+            <img src="/assets/images/pesolink-misor/web-04-nsrp-verification-verified.webp" alt="List of verified job seeker profiles" width="1600" height="900" loading="lazy">
           </div>
         </div>
         <div class="gallery-item gallery-item--half">
           <span class="gallery-label">07. Reports</span>
           <div class="gallery-img-wrap">
-            <img src="../assets/images/pesolink-misor/web-11-reports.webp" alt="Monthly PESO reports page" width="1600" height="900" loading="lazy">
+            <img src="/assets/images/pesolink-misor/web-11-reports.webp" alt="Monthly PESO reports page" width="1600" height="900" loading="lazy">
           </div>
         </div>
       </div>
@@ -165,13 +125,4 @@
       <p>Improve the reading of long fields, add password change and reset with login limits, add a first-use guide for PESO admins and run a longer pilot after privacy and security work.</p>
     </section>
   </main>
-
-  <footer class="detail-footer">
-    <div class="detail-content">
-      &copy; <span class="detail-year">2026</span> Rendezvous. All Rights Reserved.
-    </div>
-  </footer>
-
-  <script src="../assets/js/theme.js"></script>
-</body>
-</html>
+</Detail>

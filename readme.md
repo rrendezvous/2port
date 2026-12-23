@@ -8,13 +8,22 @@ Github: https://github.com/rrendezvous/2port
 
 ## 📁 Project Structure
 ```plaintext
-index.html        Home page
-projects.html     All projects
-projects/         One page per project
-assets/css/       styles.css (global), details.css (project pages)
-assets/js/        theme.js (all pages), main.js (home page)
-assets/images/    Images (unused/ holds ones no page shows)
-vercel.json       Redirects from the old page addresses
+src/pages/           Home, Projects and one page per project
+src/layouts/         Shared page head, header and footer
+src/components/      Theme switcher
+src/data/projects.js Project cards, used by the home and Projects pages
+public/assets/       CSS, JavaScript and images, served as they are
+assets/images/unused Images no page shows (not published)
+vercel.json          Build setting and redirects from old page addresses
+```
+
+## 💻 Run It Locally
+Needs Node.js 22.12 or newer.
+
+```bash
+npm install
+npm run dev      # local server with live reload
+npm run build    # writes the finished site to dist/
 ```
 
 ## 🌟 Features
@@ -25,6 +34,7 @@ vercel.json       Redirects from the old page addresses
 - 💬 Built-in contact form layout
 
 ## 🛠️ Built With
+- Astro
 - HTML5 & CSS3
 - JavaScript
 - Font Awesome 6

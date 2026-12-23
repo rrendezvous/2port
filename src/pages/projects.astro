@@ -1,0 +1,69 @@
+---
+import Detail from '../layouts/Detail.astro';
+import { inGridOrder } from '../data/projects.js';
+---
+<Detail
+  title="All Projects | Rendezvous"
+  description="Projects by Joeremy Christie B. Ong: web and mobile apps, websites and UI/UX design."
+  path="projects.html"
+  footerStyle="margin-top:6rem"
+>
+  <main class="detail-content" style="padding-top:10rem">
+    <section class="detail-hero" style="text-align:left; border-bottom:1px solid rgb(var(--g200)); padding-bottom:3rem; margin-bottom:0;">
+      <h1 style="font-size:3.5rem">All Projects</h1>
+      <p style="font-size:1.125rem; color:rgb(var(--g600)); max-width:600px; margin-top:1rem;">School, personal and freelance projects in web and mobile development and UI/UX design.</p>
+    </section>
+
+    <div class="projects-grid">
+      {inGridOrder.map((project) => (
+        <a href={`/projects/${project.slug}.html`} class="grid-card">
+          <div class="grid-card-img">
+            {project.grid.image
+              ? <img {...project.grid.image} />
+              : <i class={`${project.grid.icon} fa-3x`} style="color:var(--g300)"></i>}
+          </div>
+          <div class="grid-card-body">
+            <div class="grid-card-tags">
+              {project.grid.tags.map((tag) => <span class="skill-pill">{tag}</span>)}
+            </div>
+            <h3 class="grid-card-title">{project.grid.title ?? project.title}</h3>
+            <p class="grid-card-desc">{project.grid.description}</p>
+            <div class="grid-card-footer">View Project <i class="fas fa-arrow-right"></i></div>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <!-- ── Playground ── -->
+    <div style="margin-top: 4rem; padding-top: 4rem; border-top: 1px solid rgb(var(--g200));">
+      <h2 class="section-num" style="color:rgb(var(--accent)); margin-bottom: 0.5rem;">Playground</h2>
+      <p style="color:rgb(var(--g500)); font-size:15px; margin-bottom: 2rem;">A collection of fun, experimental, and personal projects.</p>
+
+      <div class="bento-grid">
+        <div class="bento-card">
+          <div class="bento-card-title" style="display:flex; justify-content:space-between; align-items:center;">
+            <div><i class="fas fa-heart" style="color:rgb(var(--accent)); margin-right:8px;"></i> Valentine's 2026</div>
+            <a href="https://github.com/rrendezvous/vday" target="_blank" style="color:rgb(var(--g400)); transition:color 0.2s;" onmouseover="this.style.color='rgb(var(--ink))'" onmouseout="this.style.color='rgb(var(--g400))'"><i class="fab fa-github" style="font-size:1.2em;"></i></a>
+          </div>
+          <p>A playful, interactive Valorant-themed Valentine's Day invitation built with raw web technologies.</p>
+        </div>
+
+        <div class="bento-card">
+          <div class="bento-card-title" style="display:flex; justify-content:space-between; align-items:center;">
+            <div><i class="fas fa-cat" style="color:rgb(var(--accent)); margin-right:8px;"></i> Birthday Cat Surprise</div>
+            <a href="https://github.com/rrendezvous/bdm" target="_blank" style="color:rgb(var(--g400)); transition:color 0.2s;" onmouseover="this.style.color='rgb(var(--ink))'" onmouseout="this.style.color='rgb(var(--g400))'"><i class="fab fa-github" style="font-size:1.2em;"></i></a>
+          </div>
+          <p>An interactive, animated React birthday card featuring custom SVGs and festive confetti for a special celebration.</p>
+        </div>
+
+        <div class="bento-card">
+          <div class="bento-card-title" style="display:flex; justify-content:space-between; align-items:center;">
+            <div><i class="fas fa-users" style="color:rgb(var(--accent)); margin-right:8px;"></i> Vermel</div>
+            <a href="https://github.com/abalesluke/vermel" target="_blank" style="color:rgb(var(--g400)); transition:color 0.2s;" onmouseover="this.style.color='rgb(var(--ink))'" onmouseout="this.style.color='rgb(var(--g400))'"><i class="fab fa-github" style="font-size:1.2em;"></i></a>
+          </div>
+          <p>Contributed to the front end of a freelance project, as "Mit".</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</Detail>

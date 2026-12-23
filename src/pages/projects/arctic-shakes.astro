@@ -1,0 +1,115 @@
+---
+import Detail from '../../layouts/Detail.astro';
+---
+<Detail
+  title="Arctic Shakes | Rendezvous"
+  description="Arctic Shakes: a senior high school group project, a website for a milkshake business."
+  path="projects/arctic-shakes.html"
+  back="/#projects"
+  fontAwesome={true}
+  mainStyles={false}
+>
+  <main class="detail-content">
+
+    <!-- Hero -->
+    <section class="detail-hero">
+      <h1>Arctic Shakes</h1>
+      <p>A website for a milkshake business with product pages, sign-up and log-in, made as a senior high school group project.</p>
+      <div class="detail-tags reveal">
+        <span class="skill-pill">HTML</span>
+        <span class="skill-pill">CSS</span>
+        <span class="skill-pill">JavaScript</span>
+        <span class="skill-pill">PHP</span>
+        <span class="skill-pill">MySQL</span>
+        <span class="skill-pill">Bootstrap</span>
+      </div>
+    </section>
+
+    <!-- Project Gallery -->
+    <section class="detail-section">
+      <h2 class="detail-section-title">Project Highlights</h2>
+
+      <div class="detail-gallery">
+
+        <!-- Main screenshot -->
+        <div class="gallery-item gallery-item--lg">
+          <span class="gallery-label">01. Visual Identity</span>
+          <div class="gallery-img-wrap" style="background:#304674">
+            <img src="/assets/images/arctic.webp" alt="Arctic Shakes | Home" width="1340" height="771">
+          </div>
+        </div>
+
+        <!-- Feature: Flavorful Shopping -->
+        <div class="feature-card">
+          <div class="feature-header">
+            <div class="feature-icon"><i class="fas fa-shopping-cart"></i></div>
+            <div class="feature-title">
+              <h3>Product Pages</h3>
+              <div class="feature-subtitle">Menu</div>
+            </div>
+          </div>
+          <p class="feature-description">Shows the drinks on offer. "Add to cart" opens a pop-up; ordering was not built.</p>
+        </div>
+
+        <!-- Feature: Mobile-First -->
+        <div class="feature-card">
+          <div class="feature-header">
+            <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+            <div class="feature-title">
+              <h3>Responsive Layout</h3>
+              <div class="feature-subtitle">Desktop and phone</div>
+            </div>
+          </div>
+          <p class="feature-description">The layout adjusts to smaller screens.</p>
+        </div>
+
+        <!-- Product Menu screenshot -->
+        <div class="gallery-item gallery-item--md">
+          <span class="gallery-label">02. Product Menu</span>
+          <div class="gallery-img-wrap">
+            <img src="/assets/images/arc2.png" alt="Shopping Experience" width="1824" height="967">
+          </div>
+        </div>
+
+        <!-- Mobile View screenshot -->
+        <div class="gallery-item gallery-item--narrow">
+          <span class="gallery-label">03. Mobile View</span>
+          <div class="gallery-img-wrap gallery-img-wrap--cover">
+            <img src="/assets/images/arcmob.webp" alt="Arctic Shakes | Mobile Experience" width="1600" height="1149">
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="detail-info-grid reveal d3">
+      <div class="info-block">
+        <div class="info-label">Role</div>
+        <div class="info-val">Developer</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Context</div>
+        <div class="info-val">Senior high group project, Capitol University</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Timeline</div>
+        <div class="info-val">AY 2022–2023</div>
+      </div>
+    </section>
+
+    <section class="detail-text reveal">
+      <h2>Project Overview</h2>
+      <p>Arctic Shakes is a business showcase website for a school entrepreneurship project about a milkshake business.</p>
+
+      <h2>My Part</h2>
+      <p>I handled the development, working from ready-made templates.</p>
+
+      <h2>Technical Architecture</h2>
+      <ul>
+        <li><strong>Frontend:</strong> HTML, CSS, JavaScript and Bootstrap templates.</li>
+        <li><strong>Backend:</strong> PHP for sign-up and log-in.</li>
+        <li><strong>Database:</strong> MySQL.</li>
+      </ul>
+    </section>
+  </main>
+</Detail>

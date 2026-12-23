@@ -1,0 +1,45 @@
+---
+import Detail from '../../layouts/Detail.astro';
+---
+<Detail
+  title="Job Posting Service | Rendezvous"
+  description="Job Posting Service: a web and mobile project built with Laravel, Expo and MySQL."
+  path="projects/job-posting-service.html"
+  back="/projects.html"
+  fontAwesome={false}
+>
+  <main class="detail-content" style="padding-top:10rem">
+    <section class="detail-hero">
+      <div class="detail-tags reveal">
+        <span class="skill-pill">Laravel</span>
+        <span class="skill-pill">Expo</span>
+        <span class="skill-pill">MySQL</span>
+      </div>
+      <h1 class="detail-title reveal d1">Job Posting Service</h1>
+      <p class="detail-subtitle reveal d2">A web and mobile job application project sharing one database.</p>
+    </section>
+
+    <section class="detail-info-grid reveal d3">
+      <div class="info-block">
+        <div class="info-label">Role</div>
+        <div class="info-val">Primary contributor</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Context</div>
+        <div class="info-val">Web and mobile application project</div>
+      </div>
+    </section>
+    
+    <section class="detail-text reveal">
+      <h2>Project Overview</h2>
+      <p>An employment-related application with a web part and a mobile part that share the same data.</p>
+
+      <h2>Technical Architecture</h2>
+      <ul>
+        <li><strong>Web:</strong> Laravel.</li>
+        <li><strong>Mobile:</strong> Expo (React Native).</li>
+        <li><strong>Database:</strong> One MySQL database used by both.</li>
+      </ul>
+    </section>
+  </main>
+</Detail>
