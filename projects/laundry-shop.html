@@ -6,12 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Laundry Shop System | Rendezvous</title>
   <meta name="description" content="Laundry Shop Management System | A high-fidelity mobile and web app design. Project by Rendezvous.">
-  <link rel="icon" href="images/favicon2.ico" type="image/x-icon">
+  <link rel="icon" href="../assets/images/favicon2.ico" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@300..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="stylesdetails.css">
+  <link rel="stylesheet" href="../assets/css/details.css">
 </head>
 
 <body>
@@ -19,8 +19,8 @@
   <!-- Header -->
   <header class="detail-header">
     <div class="detail-header-inner">
-      <a href="index.html" class="detail-logo">
-        <img src="images/rendi3.jpg" alt="Rendezvous">
+      <a href="../index.html" class="detail-logo">
+        <img src="../assets/images/rendi3.jpg" alt="Rendezvous">
         Rendezvous
       </a>
       <div style="display:flex;align-items:center;gap:0.75rem">
@@ -35,7 +35,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
         </div>
-        <a href="index.html#projects" class="back-link">
+        <a href="../index.html#projects" class="back-link">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
           Back
         </a>
@@ -67,7 +67,7 @@
         <div class="gallery-item gallery-item--lg">
           <span class="gallery-label">01. Service Dashboard</span>
           <div class="gallery-img-wrap" style="background:rgb(var(--g50))">
-            <img src="images/fig.png" alt="Laundry Shop | Dashboard">
+            <img src="../assets/images/fig.png" alt="Laundry Shop | Dashboard">
           </div>
         </div>
 
@@ -99,7 +99,7 @@
         <div class="gallery-item gallery-item--md">
           <span class="gallery-label">02. Order Flow</span>
           <div class="gallery-img-wrap">
-            <img src="images/fig3.png" alt="Laundry Order Flow">
+            <img src="../assets/images/fig3.png" alt="Laundry Order Flow">
           </div>
         </div>
 
@@ -107,7 +107,7 @@
         <div class="gallery-item gallery-item--narrow">
           <span class="gallery-label">03. Mobile App</span>
           <div class="gallery-img-wrap gallery-img-wrap--cover">
-            <img src="images/figmobile.png" alt="Laundry Mobile View">
+            <img src="../assets/images/figmobile.png" alt="Laundry Mobile View">
           </div>
         </div>
 
@@ -152,22 +152,7 @@
     </div>
   </footer>
 
-  <script>
-    const THEME_KEY = 'rendezvous-theme';
-    const themeButtons = document.querySelectorAll('.theme-opt');
-    function getSystemTheme() { return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
-    function applyTheme(mode) {
-      const resolved = mode === 'system' ? getSystemTheme() : mode;
-      document.documentElement.classList.add('theme-anim');
-      document.documentElement.classList.toggle('dark', resolved === 'dark');
-      themeButtons.forEach(btn => btn.classList.toggle('is-active', btn.dataset.theme === mode));
-      setTimeout(() => document.documentElement.classList.remove('theme-anim'), 600);
-    }
-    function setTheme(mode) { localStorage.setItem(THEME_KEY, mode); applyTheme(mode); }
-    applyTheme(localStorage.getItem(THEME_KEY) || 'system');
-    themeButtons.forEach(btn => btn.addEventListener('click', () => setTheme(btn.dataset.theme)));
-    document.querySelectorAll('.detail-year').forEach(el => el.textContent = new Date().getFullYear());
-  </script>
+  <script src="../assets/js/theme.js"></script>
 </body>
 
 </html>

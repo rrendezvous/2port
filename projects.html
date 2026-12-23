@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>All Projects | Rendezvous</title>
-  <link rel="icon" href="images/favicon2.ico" type="image/x-icon">
+  <link rel="icon" href="assets/images/favicon2.ico" type="image/x-icon">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@300..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="stylesdetails.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/details.css">
 </head>
 <body>
   <header class="detail-header">
     <div class="detail-header-inner">
       <a href="index.html" class="detail-logo">
-        <img src="images/rendi3.jpg" alt="Rendezvous">
+        <img src="assets/images/rendi3.jpg" alt="Rendezvous">
         Rendezvous
       </a>
       <div style="display:flex;align-items:center;gap:0.75rem">
@@ -45,8 +45,8 @@
 
     <div class="projects-grid">
       <!-- 1. Arctic Shakes -->
-      <a href="webdesign1.html" class="grid-card">
-        <div class="grid-card-img"><img src="images/arctic.png" alt="Arctic Shakes"></div>
+      <a href="projects/arctic-shakes.html" class="grid-card">
+        <div class="grid-card-img"><img src="assets/images/arctic.png" alt="Arctic Shakes"></div>
         <div class="grid-card-body">
           <div class="grid-card-tags">
             <span class="skill-pill">PHP</span><span class="skill-pill">MySQL</span><span class="skill-pill">E-Commerce</span>
@@ -58,8 +58,8 @@
       </a>
       
       <!-- 2. Wizards -->
-      <a href="webdesign2.html" class="grid-card">
-        <div class="grid-card-img"><img src="images/wiz.png" alt="Wizards"></div>
+      <a href="projects/wizards.html" class="grid-card">
+        <div class="grid-card-img"><img src="assets/images/wiz.png" alt="Wizards"></div>
         <div class="grid-card-body">
           <div class="grid-card-tags">
             <span class="skill-pill">Laravel</span><span class="skill-pill">Platform</span>
@@ -71,8 +71,8 @@
       </a>
       
       <!-- 3. Laundry Shop -->
-      <a href="webdesign3.html" class="grid-card">
-        <div class="grid-card-img"><img src="images/fig.png" alt="Laundry Shop System"></div>
+      <a href="projects/laundry-shop.html" class="grid-card">
+        <div class="grid-card-img"><img src="assets/images/fig.png" alt="Laundry Shop System"></div>
         <div class="grid-card-body">
           <div class="grid-card-tags">
             <span class="skill-pill">UI/UX</span><span class="skill-pill">Figma</span>
@@ -84,7 +84,7 @@
       </a>
       
       <!-- 4. Pre-Hispanic -->
-      <a href="webdesign4.html" class="grid-card">
+      <a href="projects/pre-hispanic-filipinos.html" class="grid-card">
         <div class="grid-card-img"><i class="fas fa-landmark fa-3x" style="color:var(--g300)"></i></div>
         <div class="grid-card-body">
           <div class="grid-card-tags">
@@ -97,7 +97,7 @@
       </a>
       
       <!-- 5. Student Records -->
-      <a href="webdesign5.html" class="grid-card">
+      <a href="projects/student-records.html" class="grid-card">
         <div class="grid-card-img"><i class="fas fa-users fa-3x" style="color:var(--g300)"></i></div>
         <div class="grid-card-body">
           <div class="grid-card-tags">
@@ -110,7 +110,7 @@
       </a>
       
       <!-- 6. NihoNotes -->
-      <a href="webdesign6.html" class="grid-card">
+      <a href="projects/nihonotes.html" class="grid-card">
         <div class="grid-card-img"><i class="fas fa-language fa-3x" style="color:var(--g300)"></i></div>
         <div class="grid-card-body">
           <div class="grid-card-tags">
@@ -123,7 +123,7 @@
       </a>
       
       <!-- 7. QuickKita -->
-      <a href="webdesign7.html" class="grid-card">
+      <a href="projects/quickkita.html" class="grid-card">
         <div class="grid-card-img"><i class="fas fa-bolt fa-3x" style="color:var(--g300)"></i></div>
         <div class="grid-card-body">
           <div class="grid-card-tags">
@@ -135,7 +135,7 @@
         </div>
       </a>
       <!-- 8. PESO-Link -->
-      <a href="webdesign8.html" class="grid-card">
+      <a href="projects/pesolink-misor.html" class="grid-card">
         <div class="grid-card-img"><i class="fas fa-mobile-alt fa-3x" style="color:var(--g300)"></i></div>
         <div class="grid-card-body">
           <div class="grid-card-tags">
@@ -148,7 +148,7 @@
       </a>
       
       <!-- 9. Vermel -->
-      <a href="webdesign9.html" class="grid-card">
+      <a href="projects/vermel.html" class="grid-card">
         <div class="grid-card-img"><i class="fas fa-code-branch fa-3x" style="color:var(--g300)"></i></div>
         <div class="grid-card-body">
           <div class="grid-card-tags">
@@ -161,7 +161,7 @@
       </a>
       
       <!-- 10. Job Posting Service -->
-      <a href="webdesign10.html" class="grid-card">
+      <a href="projects/job-posting-service.html" class="grid-card">
         <div class="grid-card-img"><i class="fas fa-briefcase fa-3x" style="color:var(--g300)"></i></div>
         <div class="grid-card-body">
           <div class="grid-card-tags">
@@ -214,21 +214,6 @@
     </div>
   </footer>
 
-  <script>
-    const THEME_KEY = 'rendezvous-theme';
-    const themeButtons = document.querySelectorAll('.theme-opt');
-    function getSystemTheme() { return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
-    function applyTheme(mode) {
-      const resolved = mode === 'system' ? getSystemTheme() : mode;
-      document.documentElement.classList.add('theme-anim');
-      document.documentElement.classList.toggle('dark', resolved === 'dark');
-      themeButtons.forEach(btn => btn.classList.toggle('is-active', btn.dataset.theme === mode));
-      setTimeout(() => document.documentElement.classList.remove('theme-anim'), 600);
-    }
-    function setTheme(mode) { localStorage.setItem(THEME_KEY, mode); applyTheme(mode); }
-    applyTheme(localStorage.getItem(THEME_KEY) || 'system');
-    themeButtons.forEach(btn => btn.addEventListener('click', () => setTheme(btn.dataset.theme)));
-    document.querySelectorAll('.detail-year').forEach(el => el.textContent = new Date().getFullYear());
-  </script>
+  <script src="assets/js/theme.js"></script>
 </body>
 </html>

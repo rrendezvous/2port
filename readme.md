@@ -8,15 +8,13 @@ Github: https://github.com/rrendezvous/webb
 
 ## 📁 Project Structure
 ```plaintext
-├── index.html               # Main portfolio homepage
-├── readme.md                # Short project info
-├── script.js                # JavaScript interactions
-├── styles.css               # Global styles
-├── stylesdetails.css        # Additional style details
-├── images/                  # Personal and project images
-├── webdesign1.html          # Arctic Shakes Details
-├── webdesign2.html          # Wizards Details
-├── webdesign3.html          # Management System Details
+index.html        Home page
+projects.html     All projects
+projects/         One page per project
+assets/css/       styles.css (global), details.css (project pages)
+assets/js/        theme.js (all pages), main.js (home page)
+assets/images/    Images (unused/ holds ones no page shows)
+vercel.json       Redirects from the old page addresses
 ```
 
 ## 🌟 Features
