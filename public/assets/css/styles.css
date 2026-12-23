@@ -435,6 +435,19 @@ html.dark .halftone-white {
 }
 .hero-photo-container {
   position: relative;
+  isolation: isolate;
+}
+/* A soft light behind the figure so its edges stay readable */
+.hero-photo-container::before {
+  content: '';
+  position: absolute;
+  inset: -8% -10% -2% -10%;
+  z-index: -1;
+  background: radial-gradient(closest-side at 50% 42%, rgb(255 255 255 / 0.13), transparent 100%);
+  pointer-events: none;
+}
+html:not(.dark) .hero-photo-container::before {
+  background: radial-gradient(closest-side at 50% 42%, rgb(0 0 0 / 0.07), transparent 100%);
 }
 .hero-photo-container img {
   width: 100%;
@@ -451,10 +464,10 @@ html:not(.dark) .hero-photo-container img {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  -webkit-mask-image: url(/assets/images/rendi-cutout.webp), linear-gradient(to top, #000, transparent 80%);
+  -webkit-mask-image: url(/assets/images/rendi-cutout.webp), linear-gradient(to top, rgb(0 0 0 / 0.6), transparent 80%);
   -webkit-mask-size: 100% 100%;
   -webkit-mask-composite: source-in;
-  mask-image: url(/assets/images/rendi-cutout.webp), linear-gradient(to top, #000, transparent 80%);
+  mask-image: url(/assets/images/rendi-cutout.webp), linear-gradient(to top, rgb(0 0 0 / 0.6), transparent 80%);
   mask-size: 100% 100%;
   mask-composite: intersect;
 }
