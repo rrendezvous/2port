@@ -1,0 +1,54 @@
+{
+  "redirects": [
+    {
+      "source": "/webdesign1.html",
+      "destination": "/projects/arctic-shakes.html",
+      "permanent": true
+    },
+    {
+      "source": "/webdesign2.html",
+      "destination": "/projects/wizards.html",
+      "permanent": true
+    },
+    {
+      "source": "/webdesign3.html",
+      "destination": "/projects/laundry-shop.html",
+      "permanent": true
+    },
+    {
+      "source": "/webdesign4.html",
+      "destination": "/projects/pre-hispanic-filipinos.html",
+      "permanent": true
+    },
+    {
+      "source": "/webdesign5.html",
+      "destination": "/projects/student-records.html",
+      "permanent": true
+    },
+    {
+      "source": "/webdesign6.html",
+      "destination": "/projects/nihonotes.html",
+      "permanent": true
+    },
+    {
+      "source": "/webdesign7.html",
+      "destination": "/projects/quickkita.html",
+      "permanent": true
+    },
+    {
+      "source": "/webdesign8.html",
+      "destination": "/projects/pesolink-misor.html",
+      "permanent": true
+    },
+    {
+      "source": "/webdesign9.html",
+      "destination": "/projects/vermel.html",
+      "permanent": true
+    },
+    {
+      "source": "/webdesign10.html",
+      "destination": "/projects/job-posting-service.html",
+      "permanent": true
+    }
+  ]
+}
