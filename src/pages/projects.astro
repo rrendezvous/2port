@@ -1,85 +1,96 @@
 ---
 import Detail from '../layouts/Detail.astro';
-import { inGridOrder } from '../data/projects.js';
+import { inOrder, eyebrow } from '../data/projects.js';
+
+const filters = [
+  ['all', 'All'],
+  ['web', 'Web'],
+  ['mobile', 'Mobile'],
+  ['ux', 'UI/UX'],
+  ['data', 'Data and ML'],
+];
+
+const coursework = [
+  ['Laundry Shop Excel Workbook', 'Freelance, October 2025', 'A macro-enabled workbook for a laundry business: customer input, bookings and payments. Excel VBA.'],
+  ['Olist E-Commerce Data Analysis', '2026', 'Analysis of 3,559 delivered orders, including how delivery delay relates to review scores. Python.'],
+  ['Android Malware Classification', '2026', 'Compared four neural network models on 27,109 records of benign and malicious apps. TensorFlow and Keras.'],
+  ['Fashion-MNIST Image Classification', '2026', 'Convolutional neural network laboratory on clothing images. TensorFlow and Keras.'],
+  ['Student Employability Analysis', 'May 2026', 'Prepared data and compared models in notebooks. Python.'],
+  ['Software Testing: AdaptiveHub and Adaptive Library', '2026', 'Tested workflows, reported reproducible defects and recommended improvements.'],
+  ['Windows Server and Active Directory', '2026', 'Set up a domain, users, groups and permissions in VirtualBox.'],
+  ['Mobile Development Exercises', 'September to November 2025', 'Expo and React Native prototypes, including a quiz and a smart home controller.'],
+];
 ---
 <Detail
   title="All Projects | Rendezvous"
-  description="Projects by Joeremy Christie B. Ong: web and mobile apps, websites and UI/UX design."
+  description="Projects by Joeremy Christie B. Ong: web and mobile apps, websites, UI/UX design and data work."
   path="projects.html"
-  footerStyle="margin-top:6rem"
+  back="/#projects"
+  fontAwesome={false}
+  mainStyles={false}
+  wide
 >
-  <main class="detail-content" style="padding-top:10rem">
-    <section class="detail-hero" style="text-align:left; border-bottom:1px solid rgb(var(--g200)); padding-bottom:3rem; margin-bottom:0;">
-      <h1 style="font-size:3.5rem">All Projects</h1>
-      <p style="font-size:1.125rem; color:rgb(var(--g600)); max-width:600px; margin-top:1rem;">School, personal and freelance projects in web and mobile development and UI/UX design.</p>
-    </section>
+  <main class="cs">
+    <header class="pl-head">
+      <h1>All projects</h1>
+      <p class="cs-lead">School, personal and freelance projects in web and mobile development, UI/UX design and data.</p>
+    </header>
 
-    <div class="projects-grid">
-      {inGridOrder.map((project) => (
-        <a href={`/projects/${project.slug}.html`} class="grid-card">
-          <div class="grid-card-img">
-            {project.grid.image
-              ? <img {...project.grid.image} />
-              : <i class={`${project.grid.icon} fa-3x`} style="color:var(--g300)"></i>}
-          </div>
-          <div class="grid-card-body">
-            <div class="grid-card-tags">
-              {project.grid.tags.map((tag) => <span class="skill-pill">{tag}</span>)}
-            </div>
-            <h3 class="grid-card-title">{project.grid.title ?? project.title}</h3>
-            <p class="grid-card-desc">{project.grid.description}</p>
-            <div class="grid-card-footer">View Project <i class="fas fa-arrow-right"></i></div>
-          </div>
-        </a>
+    <div class="pl-filters" role="group" aria-label="Show projects by type">
+      {filters.map(([key, label], i) => (
+        <button type="button" data-filter={key} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>
       ))}
     </div>
+    <p class="pl-count" aria-live="polite"><span id="pl-n">{inOrder.length}</span> projects</p>
 
-    <!-- ── Coursework and other work ── -->
-    <div style="margin-top: 4rem; padding-top: 4rem; border-top: 1px solid rgb(var(--g200));">
-      <h2 class="section-num" style="color:rgb(var(--accent)); margin-bottom: 0.5rem;">Coursework and Other Work</h2>
-      <p style="color:rgb(var(--g500)); font-size:15px; margin-bottom: 2rem;">Shorter pieces of work from classes and one paid workbook.</p>
+    <ul class="pl-cards">
+      {inOrder.map((p) => (
+        <li data-categories={p.categories.join(' ')}>
+          <a class="pl-card" href={`/projects/${p.slug}.html`}>
+            <div class:list={['pl-thumb', { 'pl-thumb--none': !p.image }]}>
+              {p.image
+                ? <img src={p.image.src} alt="" width={p.image.width} height={p.image.height} loading="lazy">
+                : <span>{p.stack.slice(0, 2).join(' · ')}</span>}
+            </div>
+            <div class="pl-body">
+              <span class="cs-eyebrow">{eyebrow(p)}</span>
+              <h2>{p.title}</h2>
+              <p>{p.line}</p>
+              <span class="pl-role"><b>Role:</b> {p.role}</span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
 
-      <div class="bento-grid">
-        <div class="bento-card">
-          <div class="bento-card-title">Laundry Shop Excel Workbook</div>
-          <p><strong>Freelance, October 2025.</strong> A macro-enabled workbook for a laundry business: customer input, bookings and payments. Excel VBA.</p>
-        </div>
-
-        <div class="bento-card">
-          <div class="bento-card-title">Olist E-Commerce Data Analysis</div>
-          <p><strong>2026.</strong> Analysis of 3,559 delivered orders, including how delivery delay relates to review scores. Python.</p>
-        </div>
-
-        <div class="bento-card">
-          <div class="bento-card-title">Android Malware Classification</div>
-          <p><strong>2026.</strong> Compared four neural network models on 27,109 records of benign and malicious apps. TensorFlow and Keras.</p>
-        </div>
-
-        <div class="bento-card">
-          <div class="bento-card-title">Fashion-MNIST Image Classification</div>
-          <p><strong>2026.</strong> Convolutional neural network laboratory on clothing images. TensorFlow and Keras.</p>
-        </div>
-
-        <div class="bento-card">
-          <div class="bento-card-title">Student Employability Analysis</div>
-          <p><strong>May 2026.</strong> Prepared data and compared models in notebooks. Python.</p>
-        </div>
-
-        <div class="bento-card">
-          <div class="bento-card-title">Software Testing: AdaptiveHub and Adaptive Library</div>
-          <p><strong>2026.</strong> Tested workflows, reported reproducible defects and recommended improvements.</p>
-        </div>
-
-        <div class="bento-card">
-          <div class="bento-card-title">Windows Server and Active Directory</div>
-          <p><strong>2026.</strong> Set up a domain, users, groups and permissions in VirtualBox.</p>
-        </div>
-
-        <div class="bento-card">
-          <div class="bento-card-title">Mobile Development Exercises</div>
-          <p><strong>September to November 2025.</strong> Expo and React Native prototypes, including a quiz and a smart home controller.</p>
-        </div>
-      </div>
-    </div>
+    <section class="pl-more" aria-labelledby="coursework">
+      <h2 id="coursework">Coursework and other work</h2>
+      <p class="pl-more-intro">Shorter pieces of work from classes and one paid workbook.</p>
+      <ul>
+        {coursework.map(([title, when, text]) => (
+          <li><h3>{title}</h3><p><span>{when}.</span> {text}</p></li>
+        ))}
+      </ul>
+    </section>
   </main>
+
+  <script is:inline>
+    (function () {
+      var buttons = document.querySelectorAll('.pl-filters button');
+      var items = document.querySelectorAll('.pl-cards > li');
+      var count = document.getElementById('pl-n');
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var f = b.dataset.filter, n = 0;
+          buttons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+          items.forEach(function (li) {
+            var show = f === 'all' || li.dataset.categories.split(' ').indexOf(f) > -1;
+            li.hidden = !show;
+            if (show) n++;
+          });
+          count.textContent = n;
+        });
+      });
+    })();
+  </script>
 </Detail>
