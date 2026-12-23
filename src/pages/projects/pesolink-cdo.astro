@@ -1,8 +1,13 @@
 ---
 import CaseStudy from '../../layouts/CaseStudy.astro';
 import CaseSection from '../../components/CaseSection.astro';
+
+const sections = [
+  { id: 'my-part', label: 'My part' },
+  { id: 'awarding', label: 'The awarding' },
+];
 ---
-<CaseStudy slug="pesolink-cdo" description="PESO-Link CDO: the competition proposal that won Reverse Pitching at U-IGNITE 2025.">
+<CaseStudy slug="pesolink-cdo" sections={sections} description="PESO-Link CDO: the competition proposal that won Reverse Pitching at U-IGNITE 2025.">
   <CaseSection id="my-part" title="My part">
     <p>I contributed to the problem analysis, the system concept, the interface design and the competition proposal.</p>
     <p>The proposal won Champion in Reverse Pitching on Research and Innovation, with a PHP 50,000 team cash prize. The idea later grew into my capstone, <a href="/projects/pesolink-misor.html">PESO-Link MisOr</a>.</p>
@@ -10,5 +15,17 @@ import CaseSection from '../../components/CaseSection.astro';
       <img src="/assets/images/pesolink-cdo/award.webp" alt="Award from the U-IGNITE 2025 competition" width="745" height="1400" loading="lazy">
       <figcaption>The award from U-IGNITE 2025.</figcaption>
     </figure>
+  </CaseSection>
+
+  <CaseSection id="awarding" title="The awarding">
+    <p>The announcement of the winners at U-IGNITE 2025, filmed from the audience. The clip is about a minute and a half, and the winners are called to the stage near the end.</p>
+    <div slot="media" class="cs-videos cs-videos--phone-one">
+      <figure>
+        <video controls playsinline preload="none" poster="/assets/images/pesolink-cdo/awarding-poster.webp" width="480" height="854" aria-label="Video: the announcement of the winners at U-IGNITE 2025">
+          <source src="/assets/videos/u-ignite-2025-awarding.mp4" type="video/mp4">
+        </video>
+        <figcaption>The announcement of the winners</figcaption>
+      </figure>
+    </div>
   </CaseSection>
 </CaseStudy>
