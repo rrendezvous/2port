@@ -2,8 +2,18 @@
 import CaseStudy from '../../layouts/CaseStudy.astro';
 import CaseSection from '../../components/CaseSection.astro';
 ---
-<CaseStudy slug="vermel" description="Vermel: front-end work on a collaborative freelance project.">
+<CaseStudy slug="vermel" description="Vermel: front-end work on a collaborative freelance vehicle service web app.">
   <CaseSection id="my-part" title="My part">
-    <p>I built front-end screens in January as part of a collaborative freelance project, then supported design and planning through July.</p>
+    <p>Vermel is a web app for a vehicle service business. In January I implemented the booking, services, status tracking, inbox and dashboard screens and the related controller code. I then supported design and planning through July.</p>
+    <div slot="media" class="cs-shots">
+      <figure class="cs-shot">
+        <img src="/assets/images/vermel/03-dashboard.webp" alt="The staff dashboard with booking totals and a weekly chart" width="1440" height="900" loading="lazy">
+        <figcaption>The staff dashboard</figcaption>
+      </figure>
+      <figure class="cs-shot">
+        <img src="/assets/images/vermel/04-booking-registry.webp" alt="The booking registry with search, status filters and a table of appointments" width="1440" height="900" loading="lazy">
+        <figcaption>The booking registry</figcaption>
+      </figure>
+    </div>
   </CaseSection>
 </CaseStudy>
