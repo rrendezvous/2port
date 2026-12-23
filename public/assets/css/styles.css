@@ -486,26 +486,34 @@ html.dark .halftone-white {
   transition: color .2s;
 }
 .hero-links a:hover { color: rgb(var(--ink)); }
+/* Phones: the links wrap, so drop the dots and space them instead */
+@media (max-width: 639px) {
+  .hero-links { gap: 0.75rem 1.25rem; }
+  .hero-links > span { display: none; }
+}
 
 /* ── Stats Bar ──────────────────────────────────────────────── */
 .stats-bar {
+  margin-top: 2.5rem;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  border-top: 1px solid rgb(var(--g200));
-}
-@media (min-width: 640px) {
-  .stats-bar { grid-template-columns: repeat(4, 1fr); }
+  border-block: 1px solid rgb(var(--g200));
 }
 .stat-item {
-  padding: 1.5rem 0;
+  padding: 1.25rem 1rem;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  border-bottom: 1px solid rgb(var(--g200));
 }
+/* Phones: two by two, lines only between items */
+.stat-item:nth-child(odd) { padding-left: 0; }
+.stat-item:nth-child(even) { border-left: 1px solid rgb(var(--g200)); }
+.stat-item:nth-child(-n+2) { border-bottom: 1px solid rgb(var(--g200)); }
 @media (min-width: 640px) {
-  .stat-item { border-bottom: none; }
-  .stat-item + .stat-item { border-left: 1px solid rgb(var(--g200)); padding-left: 1.25rem; }
+  .stats-bar { grid-template-columns: repeat(4, 1fr); }
+  .stat-item:nth-child(n) { padding: 1.5rem 1.25rem; border-bottom: none; }
+  .stat-item:first-child { padding-left: 0; }
+  .stat-item + .stat-item { border-left: 1px solid rgb(var(--g200)); }
 }
 .stat-value {
   font-family: 'Geist Mono', ui-monospace, monospace;
