@@ -1,45 +1,66 @@
 ---
-import Detail from '../../layouts/Detail.astro';
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import CaseSection from '../../components/CaseSection.astro';
+
+const sections = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'my-part', label: 'My part' },
+  { id: 'website', label: 'Website' },
+  { id: 'build', label: 'How it is built' },
+];
 ---
-<Detail
-  title="Job Posting Service | Rendezvous"
-  description="Job Posting Service: a web and mobile project built with Laravel, Expo and MySQL."
-  path="projects/job-posting-service.html"
-  back="/projects.html"
-  fontAwesome={false}
->
-  <main class="detail-content" style="padding-top:10rem">
-    <section class="detail-hero">
-      <div class="detail-tags reveal">
-        <span class="skill-pill">Laravel</span>
-        <span class="skill-pill">Expo</span>
-        <span class="skill-pill">MySQL</span>
-      </div>
-      <h1 class="detail-title reveal d1">Job Posting Service</h1>
-      <p class="detail-subtitle reveal d2">A web and mobile job application project sharing one database.</p>
-    </section>
+<CaseStudy slug="job-posting-service" sections={sections} description="Job Posting Service: a Laravel website and an Expo mobile app sharing one MySQL database.">
+  <CaseSection id="overview" title="Overview">
+    <p>A team project for Integrative Programming. Admins approve or reject job posts, employers post jobs and review applicants, and job seekers browse jobs, apply and track their applications.</p>
+    <p>The website and the mobile app use the same Laravel backend and MySQL database, so a job approved on the website shows up in the app.</p>
+    <p>The team used the PESO-Link name for this project at the time, so the screens show it. My capstone, <a href="/projects/pesolink-misor.html">PESO-Link MisOr</a>, is a separate app that was developed much further.</p>
+    <figure slot="media" class="cs-shot">
+      <img src="/assets/images/job-posting-service/web-admin-job-posts.webp" alt="Admin list of job posts with approve and reject actions" width="1440" height="900" loading="lazy">
+      <figcaption>Admins approve a job post before job seekers can see it.</figcaption>
+    </figure>
+  </CaseSection>
 
-    <section class="detail-info-grid reveal d3">
-      <div class="info-block">
-        <div class="info-label">Role</div>
-        <div class="info-val">Primary contributor</div>
-      </div>
-      <div class="info-block">
-        <div class="info-label">Context</div>
-        <div class="info-val">Web and mobile application project</div>
-      </div>
-    </section>
-    
-    <section class="detail-text reveal">
-      <h2>Project Overview</h2>
-      <p>An employment-related application with a web part and a mobile part that share the same data.</p>
+  <CaseSection id="my-part" title="My part">
+    <p>I built the mobile app and connected it to Laravel through API routes, with new controllers for sign-in, jobs, applications, employers, admins and notifications.</p>
+    <p>I made job creation in the app follow the same admin approval as the website, then tested and fixed the seeker, employer and admin screens. Other members mainly built the web pages.</p>
+    <div slot="media" class="cs-phones">
+      <figure>
+        <img src="/assets/images/job-posting-service/phone-01-browse-jobs.webp" alt="Job list in the mobile app" width="720" height="1600" loading="lazy">
+        <figcaption>Job seeker: browse jobs</figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/images/job-posting-service/phone-02-employer.webp" alt="Applicants for a job in the mobile app" width="720" height="1600" loading="lazy">
+        <figcaption>Employer: applicants for a job</figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/images/job-posting-service/phone-03-admin.webp" alt="Admin console in the mobile app" width="720" height="1600" loading="lazy">
+        <figcaption>Admin: overview</figcaption>
+      </figure>
+    </div>
+  </CaseSection>
 
-      <h2>Technical Architecture</h2>
-      <ul>
-        <li><strong>Web:</strong> Laravel.</li>
-        <li><strong>Mobile:</strong> Expo (React Native).</li>
-        <li><strong>Database:</strong> One MySQL database used by both.</li>
-      </ul>
-    </section>
-  </main>
-</Detail>
+  <section class="cs-sec" id="website">
+    <div class="cs-text">
+      <h2>The website</h2>
+      <p>Built mainly by other team members. Shown here with made-up test data.</p>
+    </div>
+    <div class="cs-shots">
+      <figure class="cs-shot">
+        <img src="/assets/images/job-posting-service/web-find-jobs.webp" alt="Job seeker page for finding jobs" width="1440" height="900" loading="lazy">
+        <figcaption>Job seeker: find jobs</figcaption>
+      </figure>
+      <figure class="cs-shot">
+        <img src="/assets/images/job-posting-service/web-employer-applications.webp" alt="Employer list of applicants" width="1440" height="900" loading="lazy">
+        <figcaption>Employer: applicants</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <CaseSection id="build" title="How it is built">
+    <ul>
+      <li><strong>Web:</strong> Laravel 12 with Breeze, and Sanctum tokens for the app.</li>
+      <li><strong>Mobile:</strong> Expo (React Native) with TypeScript.</li>
+      <li><strong>Database:</strong> one MySQL database used by both.</li>
+    </ul>
+  </CaseSection>
+</CaseStudy>

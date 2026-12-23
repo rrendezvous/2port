@@ -1,41 +1,9 @@
 ---
-import Detail from '../../layouts/Detail.astro';
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import CaseSection from '../../components/CaseSection.astro';
 ---
-<Detail
-  title="Vermel | Rendezvous"
-  description="Vermel: front-end contribution to a collaborative freelance project."
-  path="projects/vermel.html"
-  back="/projects.html"
-  fontAwesome={false}
->
-  <main class="detail-content" style="padding-top:10rem">
-    <section class="detail-hero">
-      <div class="detail-tags reveal">
-        <span class="skill-pill">Freelance</span>
-        <span class="skill-pill">Front End</span>
-      </div>
-      <h1 class="detail-title reveal d1">Vermel</h1>
-      <p class="detail-subtitle reveal d2">A freelance project where I contributed to the front end.</p>
-    </section>
-
-    <section class="detail-info-grid reveal d3">
-      <div class="info-block">
-        <div class="info-label">Role</div>
-        <div class="info-val">Freelance Front-End Developer</div>
-      </div>
-      <div class="info-block">
-        <div class="info-label">Context</div>
-        <div class="info-val">Collaborative project</div>
-      </div>
-      <div class="info-block">
-        <div class="info-label">Timeline</div>
-        <div class="info-val">January–July 2026</div>
-      </div>
-    </section>
-    
-    <section class="detail-text reveal">
-      <h2>My Part</h2>
-      <p>I built front-end screens in January as part of a collaborative freelance project, then supported design and planning through July.</p>
-    </section>
-  </main>
-</Detail>
+<CaseStudy slug="vermel" description="Vermel: front-end work on a collaborative freelance project.">
+  <CaseSection id="my-part" title="My part">
+    <p>I built front-end screens in January as part of a collaborative freelance project, then supported design and planning through July.</p>
+  </CaseSection>
+</CaseStudy>

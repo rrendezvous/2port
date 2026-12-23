@@ -1,349 +1,287 @@
-// One entry per project. The Projects page shows all of them; the home page deck shows those with "deck".
+// One entry per project, with the same fields for each.
+//
+// kind, year     shown above the title ("BSIT capstone · 2025–2026"); year may be empty
+// line           one sentence for cards and lists
+// lead           the longer sentence under the title on the project page
+// role           short role for cards; roleFull for the project page
+// team, timeline optional, for the project page
+// stack          technologies, in the order shown
+// categories     filters on the Projects page: web, mobile, ux, data
+// results        up to four { value, label } shown as a strip on the project page
+// image          card and page screenshot; phone is an optional phone screen shown beside it
+// code           public repository, if there is one
+// featured       order on the home page (1 to 3), for the three projects shown in full
+// order          order on the Projects page
 export const projects = [
   {
-    "slug": "pesolink-misor",
-    "title": "PESO-Link MisOr",
-    "deck": {
-      "order": 7,
-      "icon": "📱",
-      "tags": [
-        "Mobile App",
-        "React Native",
-        "Node.js",
-        "MySQL"
-      ],
-      "description": "Capstone employment app and admin website for PESO Misamis Oriental."
-    },
-    "grid": {
-      "order": 0,
-      "tags": [
-        "React Native",
-        "Node.js",
-        "MySQL"
-      ],
-      "description": "Capstone employment app and admin website for PESO Misamis Oriental.",
-      "image": {
-        "src": "/assets/images/pesolink-misor/web-02-home.webp",
-        "alt": "PESO-Link admin home page",
-        "width": 1600,
-        "height": 900
-      }
-    }
+    slug: 'pesolink-misor',
+    title: 'PESO-Link MisOr',
+    kind: 'BSIT capstone',
+    year: '2025–2026',
+    line: 'Employment app and admin website for PESO Misamis Oriental.',
+    lead: 'An Android app, with an admin website, that helps PESO Misamis Oriental register job seekers, post jobs and refer applicants.',
+    role: 'Project lead',
+    roleFull: 'Project lead, systems analyst, UI/UX, mobile developer, documentation, QA',
+    team: '4 people',
+    timeline: '2025–2026',
+    stack: ['React Native', 'Expo', 'TypeScript', 'Node.js', 'Express', 'MySQL', 'OCR'],
+    categories: ['mobile', 'web', 'ux'],
+    results: [
+      { value: '94.8', label: 'usability score (SUS) from 45 job seekers' },
+      { value: '390', label: 'test case runs carried out, all passed' },
+      { value: '95.8%', label: 'checkboxes read correctly when scanning forms' },
+      { value: '3', label: 'user roles: job seeker, employer, PESO admin' },
+    ],
+    image: { src: '/assets/images/pesolink-misor/web-02-home.webp', alt: 'PESO admin website home page', width: 1600, height: 900 },
+    phone: { src: '/assets/images/pesolink-misor/phone-01-seeker-home.webp', alt: 'Job seeker home screen in the app', width: 720, height: 1600 },
+    code: 'https://github.com/rrendezvous/pesolink',
+    featured: 1,
+    order: 0,
   },
   {
-    "slug": "pesolink-cdo",
-    "title": "PESO-Link CDO",
-    "grid": {
-      "tags": [
-        "UI/UX",
-        "Systems Analysis",
-        "Champion"
-      ],
-      "description": "The competition proposal that won at U-IGNITE 2025.",
-      "image": {
-        "src": "/assets/images/pesolink-cdo/team.webp",
-        "alt": "PESO-Link CDO",
-        "width": 1400,
-        "height": 943
-      },
-      "order": 1
-    }
+    slug: 'quickkita',
+    title: 'QuickKita',
+    kind: 'Web app',
+    year: '2025–2026',
+    line: 'A local gig platform, from posting a job to confirming payment.',
+    lead: 'A platform for short local jobs: post a gig, apply, hire, mark it done, confirm payment, rate each other and report a problem.',
+    role: 'Primary contributor',
+    roleFull: 'Primary contributor',
+    timeline: '2025–2026',
+    stack: ['React', 'JavaScript', 'Tailwind CSS', 'PHP', 'MySQL'],
+    categories: ['web'],
+    results: [
+      { value: '3', label: 'user roles: worker, employer, admin' },
+      { value: '3', label: 'versions: Expo mobile, Laravel with MongoDB, then PHP and React' },
+      { value: '5 MB', label: 'upload limit, images only, saved under random names' },
+    ],
+    image: { src: '/assets/images/quickkita/01-home.webp', alt: 'QuickKita home page', width: 1440, height: 900 },
+    phone: { src: '/assets/images/quickkita/phone-04-employer-dashboard.webp', alt: 'Employer dashboard on a phone', width: 390, height: 844 },
+    code: 'https://github.com/rrendezvous/qk',
+    featured: 2,
+    order: 1,
   },
   {
-    "slug": "job-posting-service",
-    "title": "Job Posting Service",
-    "deck": {
-      "order": 9,
-      "icon": "💼",
-      "tags": [
-        "Full-Stack",
-        "Laravel",
-        "Expo"
-      ],
-      "description": "A web and mobile job application project with a shared MySQL database."
-    },
-    "grid": {
-      "order": 2,
-      "tags": [
-        "Laravel",
-        "Expo",
-        "MySQL"
-      ],
-      "description": "A web and mobile job application project with a shared MySQL database.",
-      "icon": "fas fa-briefcase"
-    }
+    slug: 'job-posting-service',
+    title: 'Job Posting Service',
+    kind: 'Integrative Programming',
+    year: '2026',
+    line: 'A Laravel website and an Expo mobile app on one shared database.',
+    lead: 'A job posting and application system: a Laravel website and an Expo mobile app that share one MySQL database.',
+    role: 'Mobile app and API',
+    roleFull: 'Primary contributor: the mobile app and its connection to the Laravel API',
+    team: '5 people',
+    timeline: 'May 2026',
+    stack: ['Laravel', 'Sanctum', 'MySQL', 'Expo', 'React Native', 'TypeScript'],
+    categories: ['mobile', 'web'],
+    results: [
+      { value: '3', label: 'user roles: job seeker, employer, admin' },
+      { value: '5', label: 'people on the team' },
+      { value: 'Expo', label: 'mobile app I built on the Laravel API' },
+    ],
+    image: { src: '/assets/images/job-posting-service/web-employer-dashboard.webp', alt: 'Employer dashboard on the website', width: 1440, height: 900 },
+    phone: { src: '/assets/images/job-posting-service/phone-01-browse-jobs.webp', alt: 'Job list in the mobile app', width: 720, height: 1600 },
+    featured: 3,
+    order: 2,
   },
   {
-    "slug": "quickkita",
-    "title": "QuickKita",
-    "deck": {
-      "order": 6,
-      "icon": "✨",
-      "tags": [
-        "Web App",
-        "React",
-        "PHP",
-        "MySQL"
-      ],
-      "description": "A local gig platform: post a job, apply, hire, confirm payment and report problems."
-    },
-    "grid": {
-      "order": 3,
-      "tags": [
-        "React",
-        "PHP",
-        "MySQL"
-      ],
-      "description": "A local gig platform: post a job, apply, hire, confirm payment and report problems.",
-      "image": {
-        "src": "/assets/images/quickkita/01-home.webp",
-        "alt": "QuickKita home page",
-        "width": 1440,
-        "height": 900
-      }
-    }
+    slug: 'pesolink-cdo',
+    title: 'PESO-Link CDO',
+    kind: 'Competition',
+    year: '2025',
+    line: 'The proposal that won Reverse Pitching at U-IGNITE 2025.',
+    lead: 'A competition project and proposal that won Reverse Pitching on Research and Innovation at USTP Future Summit: U-IGNITE 2025.',
+    role: 'Systems analyst, UI/UX',
+    roleFull: 'Systems analyst and UI/UX designer',
+    timeline: '2025',
+    stack: ['Systems analysis', 'UI/UX design'],
+    categories: ['ux'],
+    results: [
+      { value: '1st', label: 'Champion, Reverse Pitching on Research and Innovation' },
+      { value: 'PHP 50,000', label: 'team cash prize' },
+    ],
+    image: { src: '/assets/images/pesolink-cdo/team.webp', alt: 'The team at the U-IGNITE 2025 awarding', width: 1400, height: 943 },
+    order: 3,
   },
   {
-    "slug": "quickkita-database",
-    "title": "QuickKita Distributed Database",
-    "grid": {
-      "tags": [
-        "MongoDB",
-        "Sharding"
-      ],
-      "description": "MongoDB replication and sharding across two laptops.",
-      "icon": "fas fa-database",
-      "order": 4
-    }
+    slug: 'clothing-review-classifier',
+    title: 'Clothing Review Classifier',
+    kind: 'Machine learning',
+    year: '2026',
+    line: 'Predicts whether a clothing review recommends the item.',
+    lead: 'Paste a clothing review and the app predicts whether the reviewer would recommend the item.',
+    role: 'Individual project',
+    roleFull: 'Individual project',
+    timeline: 'December 2026',
+    stack: ['Python', 'scikit-learn', 'NLTK', 'Flask'],
+    categories: ['data', 'web'],
+    results: [
+      { value: '89.84%', label: 'accuracy on the test set' },
+      { value: '0.8325', label: 'macro F1 on the test set' },
+      { value: '22,632', label: 'cleaned reviews used' },
+      { value: '3', label: 'text models compared' },
+    ],
+    image: { src: '/assets/images/clothing-classifier/recommended.webp', alt: 'The app predicting a recommended review', width: 1130, height: 675 },
+    order: 4,
   },
   {
-    "slug": "clothing-review-classifier",
-    "title": "Clothing Review Classifier",
-    "grid": {
-      "tags": [
-        "Python",
-        "Flask",
-        "Machine Learning"
-      ],
-      "description": "Predicts whether a clothing review recommends the item.",
-      "image": {
-        "src": "/assets/images/clothing-classifier/recommended.webp",
-        "alt": "Clothing Review Classifier",
-        "width": 1130,
-        "height": 675
-      },
-      "order": 5
-    }
+    slug: 'quickkita-database',
+    title: 'QuickKita Distributed Database',
+    kind: 'Elective, group project',
+    year: '2025',
+    line: 'MongoDB replication and sharding across two laptops.',
+    lead: 'A group elective project that moved the gig platform idea onto a distributed MongoDB setup.',
+    role: 'Database lead',
+    roleFull: 'Database implementation and documentation lead',
+    team: 'Group project',
+    timeline: 'November 2025',
+    stack: ['MongoDB', 'Replica sets', 'Sharding', 'Laravel'],
+    categories: ['data'],
+    results: [
+      { value: '3', label: 'nodes in the replica set' },
+      { value: '2', label: 'laptops in the sharded cluster' },
+      { value: '2', label: 'sharded collections: jobs and users' },
+    ],
+    order: 5,
   },
   {
-    "slug": "student-records",
-    "title": "Student Records",
-    "deck": {
-      "order": 4,
-      "icon": "📚",
-      "tags": [
-        "Full-Stack",
-        "Node.js",
-        "MySQL"
-      ],
-      "description": "A student records app with add, search, filter, edit and delete."
-    },
-    "grid": {
-      "order": 6,
-      "tags": [
-        "Node.js",
-        "Express",
-        "MySQL"
-      ],
-      "description": "A student records app with add, search, filter, edit and delete.",
-      "image": {
-        "src": "/assets/images/student-records/01-home.webp",
-        "alt": "Student Records",
-        "width": 1440,
-        "height": 900
-      }
-    }
+    slug: 'student-records',
+    title: 'Student Records',
+    kind: 'Group project',
+    year: '2026',
+    line: 'Add, search, filter, edit and delete student records.',
+    lead: 'A student record management app where records can be added, searched, filtered, edited and deleted.',
+    role: 'Primary contributor',
+    roleFull: 'Primary contributor',
+    team: '3 people',
+    timeline: 'AY 2025–2026',
+    stack: ['Node.js', 'Express', 'MySQL', 'HTML', 'CSS', 'JavaScript'],
+    categories: ['web'],
+    results: [
+      { value: '3', label: 'tiers: web page, REST API, database' },
+      { value: '6', label: 'API routes' },
+    ],
+    image: { src: '/assets/images/student-records/01-home.webp', alt: 'Student record totals, form and list', width: 1440, height: 900 },
+    code: 'https://github.com/rrendezvous/studrec',
+    order: 6,
   },
   {
-    "slug": "nihonotes",
-    "title": "NihoNotes",
-    "deck": {
-      "order": 5,
-      "icon": "🇯🇵",
-      "tags": [
-        "Web App",
-        "Tailwind",
-        "Vanilla JS"
-      ],
-      "description": "A Japanese study app with flashcards, quizzes and dialogues."
-    },
-    "grid": {
-      "order": 7,
-      "tags": [
-        "Tailwind CSS",
-        "JS"
-      ],
-      "description": "A Japanese study app with flashcards, quizzes and dialogues.",
-      "image": {
-        "src": "/assets/images/nihonotes/01-flashcards.webp",
-        "alt": "NihoNotes flashcards",
-        "width": 1440,
-        "height": 900
-      }
-    }
+    slug: 'nihonotes',
+    title: 'NihoNotes',
+    kind: 'Web app',
+    year: '2026',
+    line: 'Flashcards, quizzes and dialogues for basic Japanese.',
+    lead: 'A Japanese study web app with vocabulary flashcards, quizzes, grammar explanations and situational dialogues.',
+    role: 'Developer',
+    roleFull: 'Developer',
+    timeline: 'February 2026',
+    stack: ['HTML', 'JavaScript', 'Tailwind CSS'],
+    categories: ['web'],
+    image: { src: '/assets/images/nihonotes/01-flashcards.webp', alt: 'Vocabulary flashcards', width: 1440, height: 900 },
+    code: 'https://github.com/rrendezvous/jp',
+    order: 7,
   },
   {
-    "slug": "birthday-cat",
-    "title": "Birthday Cat Surprise",
-    "grid": {
-      "tags": [
-        "React",
-        "SVG"
-      ],
-      "description": "An animated birthday card with original illustrations.",
-      "image": {
-        "src": "/assets/images/birthday-cat/02-surprise.webp",
-        "alt": "Birthday Cat Surprise",
-        "width": 1440,
-        "height": 900
-      },
-      "order": 8
-    }
+    slug: 'laundry-shop',
+    title: 'Laundry Shop System',
+    kind: 'UI/UX design',
+    year: '',
+    line: 'A shop dashboard and customer order tracking, designed in Figma.',
+    lead: 'A UI/UX design for a laundry shop: an admin dashboard for bookings and sales, and a customer view for tracking orders.',
+    role: 'Led the UI/UX design',
+    roleFull: 'Led the UI/UX design',
+    stack: ['Figma', 'Prototyping'],
+    categories: ['ux'],
+    image: { src: '/assets/images/fig.webp', alt: 'Laundry shop dashboard design', width: 1418, height: 958 },
+    order: 8,
   },
   {
-    "slug": "vermel",
-    "title": "Vermel",
-    "deck": {
-      "order": 8,
-      "icon": "🚀",
-      "tags": [
-        "Freelance",
-        "Front End"
-      ],
-      "description": "Contributed to the front end of a freelance project."
-    },
-    "grid": {
-      "order": 9,
-      "tags": [
-        "Freelance",
-        "Front End"
-      ],
-      "description": "Contributed to the front end of a freelance project.",
-      "icon": "fas fa-code-branch"
-    }
+    slug: 'birthday-cat',
+    title: 'Birthday Cat Surprise',
+    kind: 'Personal project',
+    year: '2026',
+    line: 'An animated birthday card with original illustrations.',
+    lead: 'An interactive birthday greeting card with original cat illustrations.',
+    role: 'Developer',
+    roleFull: 'Developer',
+    timeline: 'July 2026',
+    stack: ['React', 'Vite', 'SVG', 'CSS'],
+    categories: ['web'],
+    image: { src: '/assets/images/birthday-cat/02-surprise.webp', alt: 'Birthday scene with illustrated cats', width: 1440, height: 900 },
+    code: 'https://github.com/rrendezvous/bdm',
+    order: 9,
   },
   {
-    "slug": "pre-hispanic-filipinos",
-    "title": "Pre-Hispanic Filipinos",
-    "deck": {
-      "order": 3,
-      "icon": "🏛️",
-      "tags": [
-        "Web Design",
-        "HTML/CSS",
-        "Vanilla JS"
-      ],
-      "description": "An informational website about Pre-Hispanic Filipino history."
-    },
-    "grid": {
-      "order": 10,
-      "tags": [
-        "HTML/CSS",
-        "Vanilla JS"
-      ],
-      "description": "An informational website about Pre-Hispanic Filipino history.",
-      "image": {
-        "src": "/assets/images/pre-hispanic/home.webp",
-        "alt": "Pre-Hispanic Filipinos home page",
-        "width": 1440,
-        "height": 900
-      }
-    }
+    slug: 'pre-hispanic-filipinos',
+    title: 'Pre-Hispanic Filipinos',
+    kind: 'Group project',
+    year: '2026',
+    line: 'An informational website about Pre-Hispanic Filipino history.',
+    lead: 'A group website about the beliefs and practices of Filipinos before Spanish rule, with featured articles.',
+    role: 'Primary contributor',
+    roleFull: 'Primary contributor',
+    team: '4 people',
+    timeline: 'February 2026',
+    stack: ['HTML', 'CSS', 'JavaScript'],
+    categories: ['web'],
+    image: { src: '/assets/images/pre-hispanic/home.webp', alt: 'Home page of the website', width: 1440, height: 900 },
+    code: 'https://github.com/rrendezvous/anc',
+    order: 10,
   },
   {
-    "slug": "laundry-shop",
-    "title": "Laundry Shop System",
-    "deck": {
-      "order": 2,
-      "icon": "👔",
-      "tags": [
-        "UI/UX Design",
-        "Figma",
-        "Prototype"
-      ],
-      "description": "UI/UX design for a laundry shop: a dashboard for bookings and sales, and order tracking for customers."
-    },
-    "grid": {
-      "order": 11,
-      "tags": [
-        "UI/UX",
-        "Figma"
-      ],
-      "description": "UI/UX design for a laundry shop: a dashboard for bookings and sales, and order tracking for customers.",
-      "image": {
-        "src": "/assets/images/fig.webp",
-        "alt": "Laundry Shop System",
-        "width": 1418,
-        "height": 958
-      }
-    }
+    slug: 'vermel',
+    title: 'Vermel',
+    kind: 'Freelance',
+    year: '2026',
+    line: 'Front-end work on a collaborative freelance project.',
+    lead: 'A freelance project where I contributed to the front end.',
+    role: 'Front-end developer',
+    roleFull: 'Freelance front-end developer',
+    timeline: 'January–July 2026',
+    stack: ['Front end'],
+    categories: ['web'],
+    order: 11,
   },
   {
-    "slug": "wizards",
-    "title": "Wizards",
-    "deck": {
-      "order": 1,
-      "icon": "🧙",
-      "tags": [
-        "Web App",
-        "School Website"
-      ],
-      "description": "A website for senior high school students with announcements, clubs and a gallery."
-    },
-    "grid": {
-      "order": 12,
-      "tags": [
-        "School Website"
-      ],
-      "description": "A website for senior high school students with announcements, clubs and a gallery.",
-      "image": {
-        "src": "/assets/images/wizards/new-01-home.webp",
-        "alt": "Wizards",
-        "width": 1440,
-        "height": 900
-      }
-    }
+    slug: 'wizards',
+    title: 'Wizards',
+    kind: 'School website',
+    year: '',
+    line: 'Announcements, clubs and a gallery for senior high school students.',
+    lead: 'A website for Capitol University senior high school students with announcements, clubs, a gallery and student government pages.',
+    role: 'Primary contributor',
+    roleFull: 'Primary contributor',
+    stack: ['Web application'],
+    categories: ['web'],
+    image: { src: '/assets/images/wizards/new-01-home.webp', alt: 'Wizards home page', width: 1440, height: 900 },
+    order: 12,
   },
   {
-    "slug": "arctic-shakes",
-    "title": "Arctic Shakes",
-    "deck": {
-      "order": 0,
-      "icon": "🧊",
-      "tags": [
-        "Web App",
-        "School Project",
-        "PHP / MySQL"
-      ],
-      "description": "A website for a milkshake business, made as a senior high school group project."
-    },
-    "grid": {
-      "order": 13,
-      "tags": [
-        "PHP",
-        "MySQL",
-        "School Project"
-      ],
-      "description": "A website for a milkshake business, made as a senior high school group project.",
-      "image": {
-        "src": "/assets/images/arctic-shakes/01-home.webp",
-        "alt": "Arctic Shakes",
-        "width": 1440,
-        "height": 900
-      }
-    }
-  }
+    slug: 'arctic-shakes',
+    title: 'Arctic Shakes',
+    kind: 'Senior high group project',
+    year: '2022',
+    line: 'A website for a milkshake business, with sign-up and log-in.',
+    lead: 'A website for a milkshake business with product pages, sign-up and log-in, made as a senior high school group project.',
+    role: 'Developer',
+    roleFull: 'Developer',
+    timeline: 'AY 2022–2023',
+    stack: ['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'PHP', 'MySQL'],
+    categories: ['web'],
+    image: { src: '/assets/images/arctic-shakes/01-home.webp', alt: 'Arctic Shakes home page', width: 1440, height: 900 },
+    order: 13,
+  },
 ];
 
-export const inDeckOrder = projects.filter((p) => p.deck).sort((a, b) => a.deck.order - b.deck.order);
-export const inGridOrder = [...projects].sort((a, b) => a.grid.order - b.grid.order);
+export const inOrder = [...projects].sort((a, b) => a.order - b.order);
+export const featured = projects.filter((p) => p.featured).sort((a, b) => a.featured - b.featured);
+export const bySlug = (slug) => projects.find((p) => p.slug === slug);
+
+// The project after this one on the Projects page, wrapping round to the first.
+export const nextAfter = (slug) => {
+  const i = inOrder.findIndex((p) => p.slug === slug);
+  return inOrder[(i + 1) % inOrder.length];
+};
+
+// "BSIT capstone · 2025–2026", or only the kind when there is no year.
+export const eyebrow = (p) => [p.kind, p.year].filter(Boolean).join(' · ');

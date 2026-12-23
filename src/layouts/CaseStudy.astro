@@ -1,0 +1,99 @@
+---
+// Shared layout for every project page. The header, details, screenshot, results and
+// next-project link come from src/data/projects.js; the page itself only writes its sections.
+//
+// sections: [{ id, label }] for the "On this page" menu, in page order. Leave it out for short pages.
+import Detail from './Detail.astro';
+import { bySlug, nextAfter, eyebrow } from '../data/projects.js';
+
+const { slug, sections = [], description } = Astro.props;
+const p = bySlug(slug);
+const next = nextAfter(slug);
+const meta = [
+  ['My role', p.roleFull],
+  ['Team', p.team],
+  ['Timeline', p.timeline],
+  ['Built with', p.stack.join(', ')],
+].filter(([, v]) => v);
+const results = p.results ?? [];
+---
+<Detail
+  title={`${p.title} | Rendezvous`}
+  description={description ?? `${p.title}: ${p.line}`}
+  path={`projects/${slug}.html`}
+  back="/projects.html"
+  fontAwesome={false}
+  mainStyles={false}
+  wide
+>
+  <main class="cs">
+    <header class="cs-head">
+      <div>
+        <p class="cs-eyebrow">{eyebrow(p)}</p>
+        <h1>{p.title}</h1>
+        <p class="cs-lead">{p.lead}</p>
+      </div>
+      <dl class="cs-meta">
+        {meta.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+    </header>
+
+    {p.image && (
+      <figure class:list={['cs-hero', { 'cs-hero--phone': p.phone }]}>
+        <img src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height}>
+        {p.phone && <img class="cs-hero-phone" src={p.phone.src} alt={p.phone.alt} width={p.phone.width} height={p.phone.height}>}
+      </figure>
+    )}
+
+    {results.length > 0 && (
+      <ul class:list={['cs-results', `cs-results--${results.length}`]} aria-label="Results">
+        {results.map((r) => <li><b>{r.value}</b><span>{r.label}</span></li>)}
+      </ul>
+    )}
+
+    <div class:list={['cs-body', { 'cs-body--toc': sections.length > 1 }]}>
+      {sections.length > 1 && (
+        <nav class="cs-toc" aria-label="On this page">
+          <p>On this page</p>
+          {sections.map((s) => <a href={`#${s.id}`}>{s.label}</a>)}
+          {p.code && <a class="cs-toc-code" href={p.code} target="_blank" rel="noopener noreferrer">Code on GitHub ↗</a>}
+        </nav>
+      )}
+
+      <div class="cs-main">
+        <slot />
+
+        {p.code && sections.length <= 1 && (
+          <p class="cs-code"><a href={p.code} target="_blank" rel="noopener noreferrer">Code on GitHub ↗</a></p>
+        )}
+
+        <a class="cs-next" href={`/projects/${next.slug}.html`}>
+          <span>Next project</span>
+          <b>{next.title} <span aria-hidden="true">→</span></b>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script is:inline>
+    // Mark the menu link of the section being read.
+    (function () {
+      var links = document.querySelectorAll('.cs-toc a[href^="#"]');
+      if (!links.length || !('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          links.forEach(function (a) {
+            var on = a.getAttribute('href') === '#' + e.target.id;
+            a.classList.toggle('is-current', on);
+            if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+          });
+        });
+      }, { rootMargin: '-30% 0px -60% 0px' });
+      links.forEach(function (a) {
+        var el = document.getElementById(a.getAttribute('href').slice(1));
+        if (el) io.observe(el);
+      });
+    })();
+  </script>
+</Detail>

@@ -1,97 +1,20 @@
 ---
-import Detail from '../../layouts/Detail.astro';
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import CaseSection from '../../components/CaseSection.astro';
 ---
-<Detail
-  title="Wizards | Rendezvous"
-  description="Wizards: a senior high school website with announcements, clubs and a gallery."
-  path="projects/wizards.html"
-  back="/#projects"
-  fontAwesome={true}
-  mainStyles={false}
->
-  <main class="detail-content">
-
-    <!-- Hero -->
-    <section class="detail-hero">
-      <h1>Wizards</h1>
-      <p>A website for senior high school students with announcements, clubs, a gallery and student government pages.</p>
-      <div class="detail-tags reveal">
-        <span class="skill-pill">Web Application</span>
-        <span class="skill-pill">School Website</span>
-      </div>
-    </section>
-
-    <!-- Project Gallery -->
-    <section class="detail-section">
-      <h2 class="detail-section-title">Project Highlights</h2>
-
-      <div class="detail-gallery">
-
-        <!-- Main screenshot -->
-        <div class="gallery-item gallery-item--lg">
-          <span class="gallery-label">01. Digital Ecosystem</span>
-          <div class="gallery-img-wrap" style="background:#1a1a2e">
-            <img src="/assets/images/wizards/new-01-home.webp" alt="Wizards | Home" width="1440" height="900">
-          </div>
-        </div>
-
-        <!-- Feature: Smart UX -->
-        <div class="feature-card">
-          <div class="feature-header">
-            <div class="feature-icon"><i class="fas fa-compass"></i></div>
-            <div class="feature-title">
-              <h3>Announcements</h3>
-              <div class="feature-subtitle">School updates</div>
-            </div>
-          </div>
-          <p class="feature-description">A page for news and events.</p>
-        </div>
-
-        <!-- Feature: Robust Stack -->
-        <div class="feature-card">
-          <div class="feature-header">
-            <div class="feature-icon"><i class="fas fa-layer-group"></i></div>
-            <div class="feature-title">
-              <h3>School Life</h3>
-              <div class="feature-subtitle">Clubs and gallery</div>
-            </div>
-          </div>
-          <p class="feature-description">Pages for clubs, photos and student government.</p>
-        </div>
-
-        <!-- Advanced UI screenshot -->
-        <div class="gallery-item gallery-item--md">
-          <span class="gallery-label">02. Advanced UI</span>
-          <div class="gallery-img-wrap">
-            <img src="/assets/images/wizards/new-03-school-clubs.webp" alt="School clubs page, photos blurred" width="1440" height="1077">
-          </div>
-        </div>
-
-        <!-- Mobile View screenshot -->
-        <div class="gallery-item gallery-item--narrow">
-          <span class="gallery-label">03. Mobile Responsive</span>
-          <div class="gallery-img-wrap gallery-img-wrap--cover">
-            <img src="/assets/images/wizards/phone-new-01-home.webp" alt="Wizards | Mobile View" width="390" height="844">
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="detail-info-grid reveal d3">
-      <div class="info-block">
-        <div class="info-label">Role</div>
-        <div class="info-val">Primary contributor</div>
-      </div>
-      <div class="info-block">
-        <div class="info-label">Context</div>
-        <div class="info-val">Senior high school website</div>
-      </div>
-    </section>
-
-    <section class="detail-text reveal">
-      <h2>Project Overview</h2>
-      <p>Wizards is a website for Capitol University senior high school students that puts announcements, school clubs, a gallery and student government information in one place.</p>
-    </section>
-  </main>
-</Detail>
+<CaseStudy slug="wizards" description="Wizards: a website for senior high school students with announcements, clubs and a gallery.">
+  <CaseSection id="overview" title="Overview">
+    <p>Wizards puts school announcements, clubs, a photo gallery and student government information in one place for Capitol University senior high school students.</p>
+    <p>I was the primary contributor to its development.</p>
+    <div slot="media" class="cs-shots">
+      <figure class="cs-shot">
+        <img src="/assets/images/wizards/new-03-school-clubs.webp" alt="School clubs page" width="1440" height="1077" loading="lazy">
+        <figcaption>School clubs</figcaption>
+      </figure>
+      <figure class="cs-portrait">
+        <img src="/assets/images/wizards/phone-new-01-home.webp" alt="Home page on a phone" width="390" height="844" loading="lazy">
+        <figcaption>On a phone</figcaption>
+      </figure>
+    </div>
+  </CaseSection>
+</CaseStudy>

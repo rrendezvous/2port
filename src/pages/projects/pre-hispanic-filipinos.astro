@@ -1,80 +1,13 @@
 ---
-import Detail from '../../layouts/Detail.astro';
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import CaseSection from '../../components/CaseSection.astro';
 ---
-<Detail
-  title="Pre-Hispanic Filipinos | Rendezvous"
-  description="Pre-Hispanic Filipinos: an informational website built with HTML, CSS and JavaScript."
-  path="projects/pre-hispanic-filipinos.html"
-  back="/#projects"
-  fontAwesome={true}
-  mainStyles={false}
->
-  <main class="detail-content">
-    <section class="detail-hero">
-      <h1>Pre-Hispanic Filipinos</h1>
-      <p>An informational website about Pre-Hispanic Filipino history.</p>
-      <div class="detail-tags reveal">
-        <span class="skill-pill">HTML</span>
-        <span class="skill-pill">CSS</span>
-        <span class="skill-pill">JavaScript</span>
-      </div>
-    </section>
-
-    <section class="detail-section">
-      <h2 class="detail-section-title">Project Highlights</h2>
-      <div class="detail-gallery">
-        <div class="gallery-item gallery-item--lg">
-          <span class="gallery-label">01. Home</span>
-          <div class="gallery-img-wrap">
-            <img src="/assets/images/pre-hispanic/home.webp" alt="Home page of the website" width="1440" height="900" loading="lazy">
-          </div>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-header">
-            <div class="feature-icon"><i class="fas fa-book"></i></div>
-            <div class="feature-title">
-              <h3>Educational Content</h3>
-              <div class="feature-subtitle">History</div>
-            </div>
-          </div>
-          <p class="feature-description">Presents information about Pre-Hispanic Filipinos.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-header">
-            <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
-            <div class="feature-title">
-              <h3>Layout</h3>
-              <div class="feature-subtitle">HTML and CSS</div>
-            </div>
-          </div>
-          <p class="feature-description">Built without a framework.</p>
-        </div>
-
-        <div class="gallery-item gallery-item--lg">
-          <span class="gallery-label">02. Collection</span>
-          <div class="gallery-img-wrap">
-            <img src="/assets/images/pre-hispanic/collection.webp" alt="Featured articles and search" width="1440" height="900" loading="lazy">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="detail-info-grid reveal d3">
-      <div class="info-block">
-        <div class="info-label">Role</div>
-        <div class="info-val">Primary contributor</div>
-      </div>
-      <div class="info-block">
-        <div class="info-label">Context</div>
-        <div class="info-val">Informational website project</div>
-      </div>
-    </section>
-
-    <section class="detail-text reveal">
-      <h2>Project Overview</h2>
-      <p>A website presenting historical and educational content about Filipinos before Spanish rule, built with HTML, CSS and JavaScript.</p>
-    </section>
-  </main>
-</Detail>
+<CaseStudy slug="pre-hispanic-filipinos" description="Pre-Hispanic Filipinos: a group website about Filipino history before Spanish rule.">
+  <CaseSection id="my-part" title="My part">
+    <p>A group website for a history class, built with HTML, CSS and JavaScript and no framework. I built the pages, improved them and made the layout work on phones.</p>
+    <figure slot="media" class="cs-shot">
+      <img src="/assets/images/pre-hispanic/collection.webp" alt="Featured articles and search" width="1440" height="900" loading="lazy">
+      <figcaption>Featured articles and search.</figcaption>
+    </figure>
+  </CaseSection>
+</CaseStudy>

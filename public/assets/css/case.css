@@ -1,0 +1,333 @@
+/* ══════════════════════════════════════════════════════════════
+   Rendezvous | Project page (case study)
+   Loaded after details.css, which has the colors, header and footer.
+   ══════════════════════════════════════════════════════════════ */
+
+.detail-header--wide .detail-header-inner,
+.cs ~ .detail-footer .detail-content { max-width: 78rem; }
+
+.detail-header--wide .back-link { white-space: nowrap; }
+.back-short { display: none; }
+@media (max-width: 440px) {
+  .back-long { display: none; }
+  .back-short { display: inline; }
+}
+
+.cs {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 4rem;
+}
+
+:where(.cs figure) { margin: 0; }
+.cs figcaption { margin-top: .55rem; font-size: 13px; line-height: 1.5; color: rgb(var(--g500)); }
+
+/* ── Title row: title and summary beside the details ────────── */
+.cs-head {
+  display: grid;
+  gap: 1.75rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid rgb(var(--g200));
+}
+@media (min-width: 900px) {
+  .cs-head { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 3rem; align-items: end; }
+}
+
+.cs-eyebrow {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 11.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgb(var(--accent));
+}
+.cs-head h1 {
+  margin: .5rem 0 .75rem;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+}
+.cs-lead { font-size: 1.075rem; line-height: 1.6; color: rgb(var(--g600)); max-width: 40rem; }
+
+.cs-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; }
+.cs-meta dt {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgb(var(--g500));
+}
+.cs-meta dd { margin-top: .2rem; font-size: 14px; font-weight: 500; line-height: 1.45; }
+
+/* ── Main screenshot ────────────────────────────────────────── */
+.cs-hero { position: relative; margin-top: 2rem; }
+.cs-hero > img:first-child {
+  width: 100%;
+  height: auto;
+  border-radius: .75rem;
+  border: 1px solid rgb(var(--g200));
+}
+/* With a phone: the website on the left, the phone overlapping its right edge,
+   so they read as one product. */
+.cs-hero--phone > img:first-child { width: 84%; }
+.cs-hero-phone {
+  position: absolute;
+  right: 0;
+  top: 10%;
+  width: 19%;
+  height: auto;
+  border-radius: clamp(.6rem, 1.6vw, 1.25rem);
+  border: clamp(3px, .45vw, 6px) solid rgb(var(--ink));
+  box-shadow: 0 24px 48px -16px rgb(0 0 0 / .45);
+}
+
+/* ── Results strip ──────────────────────────────────────────── */
+.cs-results {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 1.75rem;
+  background: rgb(var(--g200));
+  border: 1px solid rgb(var(--g200));
+  border-radius: .9rem;
+  overflow: hidden;
+}
+.cs-results--1 { grid-template-columns: 1fr; }
+@media (min-width: 700px) {
+  .cs-results--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cs-results--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.cs-results li { background: rgb(var(--bg)); padding: 1.1rem 1.25rem; }
+.cs-results--3 li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (min-width: 700px) { .cs-results--3 li:last-child:nth-child(odd) { grid-column: auto; } }
+.cs-results b {
+  display: block;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.cs-results span { display: block; margin-top: .35rem; font-size: 13px; line-height: 1.45; color: rgb(var(--g500)); }
+
+/* ── Body: side menu and sections ───────────────────────────── */
+.cs-body { margin-top: 3rem; }
+@media (min-width: 960px) {
+  .cs-body--toc { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 3.5rem; }
+}
+
+.cs-toc { display: none; }
+@media (min-width: 960px) {
+  .cs-toc {
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 5.5rem;
+    align-self: start;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 12.5px;
+  }
+  .cs-toc p {
+    margin-bottom: .6rem;
+    font-size: 10.5px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: rgb(var(--g500));
+  }
+  .cs-toc a {
+    padding: .35rem 0 .35rem .85rem;
+    border-left: 2px solid rgb(var(--g200));
+    color: rgb(var(--g500));
+    transition: color .2s, border-color .2s;
+  }
+  .cs-toc a:hover, .cs-toc a.is-current { color: rgb(var(--ink)); border-color: rgb(var(--ink)); }
+  .cs-toc .cs-toc-code { margin-top: 1.25rem; border-left: 0; padding-left: 0; color: rgb(var(--ink)); text-decoration: underline; text-underline-offset: 3px; }
+}
+
+.cs-sec {
+  display: grid;
+  gap: 1.5rem;
+  padding-bottom: 2.75rem;
+  margin-bottom: 2.75rem;
+  border-bottom: 1px solid rgb(var(--g200));
+  scroll-margin-top: 5rem;
+}
+@media (min-width: 960px) {
+  .cs-sec--two { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2.75rem; align-items: start; }
+}
+.cs-text h2 {
+  margin-bottom: .85rem;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+.cs-text p, .cs-text li { font-size: 15.5px; line-height: 1.7; color: rgb(var(--g700)); }
+.cs-text p + p { margin-top: .8rem; }
+.cs-text ul { padding-left: 1.15rem; display: grid; gap: .55rem; }
+.cs-text ul + p, .cs-text p + ul { margin-top: .8rem; }
+.cs-text strong { color: rgb(var(--ink)); font-weight: 600; }
+.cs-text a, .cs-code a { text-decoration: underline; text-underline-offset: 3px; }
+.cs-text > * { max-width: 44rem; }
+.cs-sec--two .cs-text > * { max-width: none; }
+.cs-media { display: grid; gap: 1.25rem; }
+
+/* A wide screenshot on a grey panel */
+.cs-shot img { width: 100%; height: auto; border-radius: .6rem; border: 1px solid rgb(var(--g200)); }
+
+/* Two or more wide screenshots side by side */
+.cs-shots { display: grid; gap: 1.25rem; }
+.cs-shots { align-items: start; }
+@media (min-width: 700px) {
+  .cs-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* A wide screenshot next to a phone screen: give the wide one more room */
+  .cs-shots:has(.cs-portrait) { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); }
+  .cs-shots .cs-portrait { max-width: none; }
+}
+
+/* Phone screens in a row */
+.cs-phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+.cs-phones--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 26rem; }
+.cs-phones--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 700px) { .cs-phones--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.cs-phones img { width: 100%; height: auto; border-radius: .8rem; border: 1px solid rgb(var(--g200)); }
+.cs-phones figcaption { font-size: 12px; }
+
+/* One column per user role: screenshot on top, its description below */
+.cs-roles { list-style: none; display: grid; gap: 1.75rem; }
+@media (min-width: 700px) { .cs-roles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; } }
+.cs-role-media {
+  aspect-ratio: 16 / 11;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+  border: 1px solid rgb(var(--g200));
+  border-radius: .75rem;
+  overflow: hidden;
+}
+.cs-role-media img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.cs-role-media img.is-phone { width: 56%; height: auto; margin-top: 1rem; align-self: flex-start; border-radius: .8rem .8rem 0 0; border: 1px solid rgb(var(--g200)); border-bottom: 0; }
+.cs-roles h3 { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 1rem; font-weight: 600; margin-bottom: .35rem; }
+.cs-roles p { font-size: 15px; line-height: 1.65; color: rgb(var(--g700)); }
+
+/* A long list split into two columns on wide screens */
+@media (min-width: 900px) { .cs-text ul.cs-cols { display: block; columns: 2; column-gap: 2.75rem; max-width: none; } }
+.cs-text ul.cs-cols li { break-inside: avoid; margin-bottom: .7rem; }
+
+/* A single tall photo or phone screen */
+.cs-portrait { max-width: 17rem; }
+.cs-portrait img { width: 100%; height: auto; border-radius: .8rem; border: 1px solid rgb(var(--g200)); }
+
+/* Screen recordings */
+.cs-videos { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 700px) { .cs-videos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.cs-videos--wide { grid-template-columns: 1fr; }
+@media (min-width: 700px) { .cs-videos--wide { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cs-videos--one { grid-template-columns: 1fr !important; max-width: 48rem; }
+.cs-videos--phone-one { grid-template-columns: 1fr !important; max-width: 17rem; }
+.cs-video--wide { grid-column: 1 / -1; max-width: 48rem; }
+.cs-videos video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .7rem;
+  border: 1px solid rgb(var(--g200));
+  background: rgb(var(--g100));
+}
+.cs-note { margin-top: .9rem; font-size: 13px; color: rgb(var(--g500)); }
+
+/* ── Code link and next project ─────────────────────────────── */
+.cs-code { margin: -1rem 0 2.75rem; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; }
+.cs-next {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid rgb(var(--g200));
+  border-radius: .9rem;
+  transition: border-color .2s, background-color .2s;
+}
+.cs-next:hover { border-color: rgb(var(--g300)); background: rgb(var(--g50)); }
+.cs-next > span {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgb(var(--g500));
+}
+.cs-next b { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 1.05rem; font-weight: 600; text-align: right; }
+.cs-next b span { display: inline-block; transition: transform .2s; }
+.cs-next:hover b span { transform: translateX(4px); }
+
+/* ══ Projects page: filters, cards and the coursework list ══ */
+.pl-head { padding-bottom: 1.75rem; margin-bottom: 1.75rem; border-bottom: 1px solid rgb(var(--g200)); }
+.pl-head h1 {
+  margin-bottom: .75rem;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+}
+.pl-filters { display: flex; flex-wrap: wrap; gap: .45rem; }
+.pl-filters button {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 12.5px;
+  padding: .45rem .95rem;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--g300));
+  background: none;
+  color: rgb(var(--g600));
+  cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.pl-filters button:hover { border-color: rgb(var(--ink)); color: rgb(var(--ink)); }
+.pl-filters button[aria-pressed="true"] { background: rgb(var(--ink)); border-color: rgb(var(--ink)); color: rgb(var(--bg)); }
+.pl-filters button:focus-visible { outline: 2px solid rgb(var(--ink)); outline-offset: 3px; }
+.pl-count { margin: 1rem 0 1.25rem; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12.5px; color: rgb(var(--g500)); }
+
+.pl-cards { list-style: none; display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+@media (min-width: 600px) { .pl-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .pl-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pl-cards > li { display: flex; }
+.pl-cards > li[hidden] { display: none; }
+.pl-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border: 1px solid rgb(var(--g200));
+  border-radius: .9rem;
+  overflow: hidden;
+  transition: border-color .2s, transform .2s;
+}
+.pl-card:hover { border-color: rgb(var(--g300)); transform: translateY(-3px); }
+.pl-thumb { aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid rgb(var(--g200)); background: rgb(var(--g50)); }
+.pl-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: transform .4s ease; }
+.pl-card:hover .pl-thumb img { transform: scale(1.03); }
+.pl-thumb--none { display: grid; place-items: center; padding: 1rem; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; color: rgb(var(--g500)); }
+.pl-body { display: flex; flex-direction: column; gap: .35rem; flex: 1; padding: 1.1rem 1.2rem 1.25rem; }
+.pl-body h2 { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 1.05rem; font-weight: 600; line-height: 1.3; }
+.pl-body p { font-size: 14px; line-height: 1.55; color: rgb(var(--g600)); }
+.pl-role { margin-top: auto; padding-top: .6rem; font-size: 13px; color: rgb(var(--g600)); }
+.pl-role b { color: rgb(var(--ink)); font-weight: 600; }
+
+.pl-more { margin-top: 4.5rem; padding-top: 3rem; border-top: 1px solid rgb(var(--g200)); }
+.pl-more > h2 { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 1.2rem; font-weight: 600; }
+.pl-more-intro { margin: .4rem 0 1.75rem; font-size: 15px; color: rgb(var(--g500)); }
+.pl-more ul { list-style: none; display: grid; gap: 0 2.5rem; }
+@media (min-width: 800px) { .pl-more ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pl-more li { padding: 1rem 0; border-bottom: 1px solid rgb(var(--g200)); }
+.pl-more h3 { font-size: 15px; font-weight: 600; }
+.pl-more li p { margin-top: .25rem; font-size: 14px; line-height: 1.55; color: rgb(var(--g600)); }
+.pl-more li p span { color: rgb(var(--ink)); font-weight: 500; }
+
+.cs a:focus-visible, .cs video:focus-visible { outline: 2px solid rgb(var(--ink)); outline-offset: 3px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cs *, .cs-toc a { transition: none !important; }
+}
+
+/* Captions and labels on the grey panels need a darker grey to stay readable */
+.pl-thumb--none { color: rgb(var(--g600)); }
