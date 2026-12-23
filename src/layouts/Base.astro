@@ -1,4 +1,5 @@
 ---
+import { v } from '../data/build.js';
 const { title, description, path = '', fontAwesome = true, mainStyles = true, details = false } = Astro.props;
 const site = 'https://dzvou.vercel.app';
 const image = `${site}/assets/images/link-preview.jpg`;
@@ -24,8 +25,8 @@ const image = `${site}/assets/images/link-preview.jpg`;
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@300..600&display=swap" rel="stylesheet">
   {fontAwesome && <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">}
-  {mainStyles && <link rel="stylesheet" href="/assets/css/styles.css">}
-  {details && <link rel="stylesheet" href="/assets/css/details.css">}
+  {mainStyles && <link rel="stylesheet" href={`/assets/css/styles.css?v=${v}`}>}
+  {details && <link rel="stylesheet" href={`/assets/css/details.css?v=${v}`}>}
   <slot name="head" />
 </head>
 <body>
