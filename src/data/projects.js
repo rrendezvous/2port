@@ -40,7 +40,7 @@ export const projects = [
   },
   {
     slug: 'quickkita',
-    title: 'QuickKita',
+    title: 'QuicKita',
     kind: 'Web app',
     year: '2025–2026',
     line: 'A local gig platform, from posting a job to confirming payment.',
@@ -55,7 +55,7 @@ export const projects = [
       { value: '3', label: 'versions: Expo mobile, Laravel with MongoDB, then PHP and React' },
       { value: '5 MB', label: 'upload limit, images only, saved under random names' },
     ],
-    image: { src: '/assets/images/quickkita/01-home.webp', alt: 'QuickKita home page', width: 1440, height: 900 },
+    image: { src: '/assets/images/quickkita/01-home.webp', alt: 'QuicKita home page', width: 1440, height: 900 },
     phone: { src: '/assets/images/quickkita/phone-04-employer-dashboard.webp', alt: 'Employer dashboard on a phone', width: 390, height: 844 },
     code: 'https://github.com/rrendezvous/qk',
     featured: 2,
@@ -126,7 +126,7 @@ export const projects = [
   },
   {
     slug: 'quickkita-database',
-    title: 'QuickKita Distributed Database',
+    title: 'QuicKita Distributed Database',
     kind: 'Elective, group project',
     year: '2025',
     line: 'MongoDB replication and sharding across two laptops.',
