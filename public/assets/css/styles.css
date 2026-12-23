@@ -458,6 +458,10 @@ html:not(.dark) .hero-photo-container img {
   mask-size: 100% 100%;
   mask-composite: intersect;
 }
+/* Browsers that cannot clip the dots to the figure skip them */
+@supports not ((mask-composite: intersect) or (-webkit-mask-composite: source-in)) {
+  .hero-photo-halftone { display: none; }
+}
 
 /* Hero text */
 .hero-name {

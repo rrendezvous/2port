@@ -1,11 +1,12 @@
 ---
 import Base from './Base.astro';
 import ThemeSwitch from '../components/ThemeSwitch.astro';
+import { v } from '../data/build.js';
 
 const { title, description, path, fontAwesome, mainStyles, back = '/#projects', footerStyle, wide = false } = Astro.props;
 ---
 <Base title={title} description={description} path={path} fontAwesome={fontAwesome} mainStyles={mainStyles} details>
-  {wide && <link slot="head" rel="stylesheet" href="/assets/css/case.css">}
+  {wide && <link slot="head" rel="stylesheet" href={`/assets/css/case.css?v=${v}`}>}
   <header class:list={['detail-header', { 'detail-header--wide': wide }]}>
     <div class="detail-header-inner">
       <a href="/" class="detail-logo">
