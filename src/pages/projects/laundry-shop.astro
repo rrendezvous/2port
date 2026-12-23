@@ -1,105 +1,31 @@
 ---
-import Detail from '../../layouts/Detail.astro';
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import CaseSection from '../../components/CaseSection.astro';
+
+const sections = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'decisions', label: 'Decisions' },
+];
 ---
-<Detail
-  title="Laundry Shop System | Rendezvous"
-  description="Laundry Shop System: a UI/UX design project in Figma."
-  path="projects/laundry-shop.html"
-  back="/#projects"
-  fontAwesome={true}
-  mainStyles={false}
->
-  <main class="detail-content">
+<CaseStudy slug="laundry-shop" sections={sections} description="Laundry Shop System: UI/UX design for a laundry shop dashboard and customer order tracking.">
+  <CaseSection id="overview" title="Overview">
+    <p>High-fidelity prototypes for a laundry shop system, covering navigation, layouts and user workflows, on desktop and phone.</p>
+    <p>Staff see bookings, payments and sales in one place. Customers can follow their order and see when it is ready.</p>
+    <figure slot="media" class="cs-shot">
+      <img src="/assets/images/fig3.webp" alt="Laundry order flow design" width="1437" height="957" loading="lazy">
+      <figcaption>The order flow.</figcaption>
+    </figure>
+  </CaseSection>
 
-    <!-- Hero -->
-    <section class="detail-hero">
-      <h1>Laundry Shop System</h1>
-      <p>A UI/UX design for a laundry shop: an admin dashboard for bookings and sales, and a customer view for tracking orders.</p>
-      <div class="detail-tags reveal">
-        <span class="skill-pill">Figma</span>
-        <span class="skill-pill">UI/UX Design</span>
-        <span class="skill-pill">Prototyping</span>
-      </div>
-    </section>
-
-    <!-- Project Gallery -->
-    <section class="detail-section">
-      <h2 class="detail-section-title">Project Highlights</h2>
-
-      <div class="detail-gallery">
-
-        <!-- Main screenshot -->
-        <div class="gallery-item gallery-item--lg">
-          <span class="gallery-label">01. Service Dashboard</span>
-          <div class="gallery-img-wrap" style="background:rgb(var(--g50))">
-            <img src="/assets/images/fig.webp" alt="Laundry Shop | Dashboard" width="1418" height="958">
-          </div>
-        </div>
-
-        <!-- Feature: Live Tracking -->
-        <div class="feature-card">
-          <div class="feature-header">
-            <div class="feature-icon"><i class="fas fa-clock"></i></div>
-            <div class="feature-title">
-              <h3>Order Tracking</h3>
-              <div class="feature-subtitle">Status updates</div>
-            </div>
-          </div>
-          <p class="feature-description">Customers can follow their order and see when it is ready.</p>
-        </div>
-
-        <!-- Feature: Custom Care -->
-        <div class="feature-card">
-          <div class="feature-header">
-            <div class="feature-icon"><i class="fas fa-tshirt"></i></div>
-            <div class="feature-title">
-              <h3>Shop Dashboard</h3>
-              <div class="feature-subtitle">Bookings and sales</div>
-            </div>
-          </div>
-          <p class="feature-description">Staff see bookings, payments and sales in one place.</p>
-        </div>
-
-        <!-- Order Flow screenshot -->
-        <div class="gallery-item gallery-item--md">
-          <span class="gallery-label">02. Order Flow</span>
-          <div class="gallery-img-wrap">
-            <img src="/assets/images/fig3.webp" alt="Laundry Order Flow" width="1437" height="957">
-          </div>
-        </div>
-
-        <!-- Mobile App screenshot -->
-        <div class="gallery-item gallery-item--narrow">
-          <span class="gallery-label">03. Mobile App</span>
-          <div class="gallery-img-wrap gallery-img-wrap--cover">
-            <img src="/assets/images/figmobile.webp" alt="Laundry Mobile View" width="1600" height="1149">
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="detail-info-grid reveal d3">
-      <div class="info-block">
-        <div class="info-label">Role</div>
-        <div class="info-val">Led the UI/UX design</div>
-      </div>
-      <div class="info-block">
-        <div class="info-label">Context</div>
-        <div class="info-val">UI/UX design project</div>
-      </div>
-    </section>
-
-    <section class="detail-text reveal">
-      <h2>Project Overview</h2>
-      <p>High-fidelity prototypes for a laundry shop system, covering navigation, layouts and user workflows, on desktop and phone.</p>
-
-      <h2>Design Decisions</h2>
-      <ul>
-        <li><strong>Shop view:</strong> totals come first, then active bookings and weekly sales.</li>
-        <li><strong>Customer view:</strong> leads with a ready-for-pickup notice and the amount due.</li>
-        <li><strong>Status:</strong> shown with both color and a text label.</li>
-      </ul>
-    </section>
-  </main>
-</Detail>
+  <CaseSection id="decisions" title="Design decisions">
+    <ul>
+      <li><strong>Shop view:</strong> totals come first, then active bookings and weekly sales.</li>
+      <li><strong>Customer view:</strong> leads with a ready-for-pickup notice and the amount due.</li>
+      <li><strong>Status:</strong> shown with both color and a text label.</li>
+    </ul>
+    <figure slot="media" class="cs-shot">
+      <img src="/assets/images/figmobile.webp" alt="Customer screens on a phone" width="1600" height="1149" loading="lazy">
+      <figcaption>Customer screens on a phone.</figcaption>
+    </figure>
+  </CaseSection>
+</CaseStudy>

@@ -2,10 +2,11 @@
 import Base from './Base.astro';
 import ThemeSwitch from '../components/ThemeSwitch.astro';
 
-const { title, description, path, fontAwesome, mainStyles, back = '/#projects', footerStyle } = Astro.props;
+const { title, description, path, fontAwesome, mainStyles, back = '/#projects', footerStyle, wide = false } = Astro.props;
 ---
 <Base title={title} description={description} path={path} fontAwesome={fontAwesome} mainStyles={mainStyles} details>
-  <header class="detail-header">
+  {wide && <link slot="head" rel="stylesheet" href="/assets/css/case.css">}
+  <header class:list={['detail-header', { 'detail-header--wide': wide }]}>
     <div class="detail-header-inner">
       <a href="/" class="detail-logo">
         <img src="/assets/images/rendi3.webp" alt="Rendezvous" width="600" height="600">
@@ -15,7 +16,7 @@ const { title, description, path, fontAwesome, mainStyles, back = '/#projects', 
         <ThemeSwitch />
         <a href={back} class="back-link">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-          Back
+          {wide ? <><span class="back-long">All projects</span><span class="back-short">Projects</span></> : 'Back'}
         </a>
       </div>
     </div>

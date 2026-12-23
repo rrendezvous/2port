@@ -1,74 +1,27 @@
 ---
-import Detail from '../../layouts/Detail.astro';
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import CaseSection from '../../components/CaseSection.astro';
+
+const sections = [
+  { id: 'what-i-did', label: 'What I did' },
+  { id: 'models', label: 'Model comparison' },
+];
 ---
-<Detail
-  title="Clothing Review Classifier | Rendezvous"
-  description="A machine learning project that predicts whether a clothing review recommends the item, served by a Flask app."
-  path="projects/clothing-review-classifier.html"
-  back="/projects.html"
-  fontAwesome={false}
-  mainStyles={false}
->
-  <main class="detail-content">
-    <section class="detail-hero">
-      <h1>Clothing Review Classifier</h1>
-      <p>Paste a clothing review and the app predicts whether the reviewer would recommend the item.</p>
-      <div class="detail-tags reveal">
-        <span class="skill-pill">Python</span>
-        <span class="skill-pill">Flask</span>
-        <span class="skill-pill">scikit-learn</span>
-        <span class="skill-pill">NLTK</span>
-      </div>
-    </section>
+<CaseStudy slug="clothing-review-classifier" sections={sections} description="Clothing Review Classifier: predicts whether a clothing review recommends the item.">
+  <CaseSection id="what-i-did" title="What I did">
+    <p>I compared three text models using TF-IDF on 22,632 cleaned reviews, picked a Linear SVM by its validation macro F1 and connected it to a local browser app through a Flask REST API.</p>
+    <p>On the test set it reached 89.84% accuracy and a macro F1 of 0.8325.</p>
+    <figure slot="media" class="cs-shot">
+      <img src="/assets/images/clothing-classifier/not-recommended.webp" alt="The app predicting a not recommended review" width="1130" height="675" loading="lazy">
+      <figcaption>A review the model predicts as not recommended.</figcaption>
+    </figure>
+  </CaseSection>
 
-    <section class="detail-section">
-      <h2 class="detail-section-title">Project Highlights</h2>
-      <div class="detail-gallery">
-        <div class="gallery-item gallery-item--half">
-          <span class="gallery-label">01. Recommended</span>
-          <div class="gallery-img-wrap">
-            <img src="/assets/images/clothing-classifier/recommended.webp" alt="App predicting a recommended review" width="1130" height="675" loading="lazy">
-          </div>
-        </div>
-        <div class="gallery-item gallery-item--half">
-          <span class="gallery-label">02. Not Recommended</span>
-          <div class="gallery-img-wrap">
-            <img src="/assets/images/clothing-classifier/not-recommended.webp" alt="App predicting a not recommended review" width="1130" height="675" loading="lazy">
-          </div>
-        </div>
-        <div class="gallery-item gallery-item--lg">
-          <span class="gallery-label">03. Model Comparison</span>
-          <div class="gallery-img-wrap">
-            <img src="/assets/images/clothing-classifier/confusion-matrices.webp" alt="Confusion matrices of the compared models" width="1600" height="443" loading="lazy">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="detail-info-grid reveal d3">
-      <div class="info-block">
-        <div class="info-label">Role</div>
-        <div class="info-val">Individual project</div>
-      </div>
-      <div class="info-block">
-        <div class="info-label">Context</div>
-        <div class="info-val">Machine learning and system integration</div>
-      </div>
-      <div class="info-block">
-        <div class="info-label">Timeline</div>
-        <div class="info-val">December 2026</div>
-      </div>
-    </section>
-
-    <section class="detail-text reveal">
-      <h2>What I Did</h2>
-      <p>I compared three text models using TF-IDF on 22,632 cleaned reviews, picked a Linear SVM by its validation macro F1 and connected it to a local browser app through a Flask REST API.</p>
-
-      <h2>Results</h2>
-      <ul>
-        <li><strong>Test accuracy:</strong> 89.84%</li>
-        <li><strong>Test macro F1:</strong> 0.8325</li>
-      </ul>
-    </section>
-  </main>
-</Detail>
+  <section class="cs-sec" id="models">
+    <div class="cs-text"><h2>Model comparison</h2></div>
+    <figure class="cs-shot">
+      <img src="/assets/images/clothing-classifier/confusion-matrices.webp" alt="Confusion matrices of the three compared models" width="1600" height="443" loading="lazy">
+      <figcaption>Confusion matrices of the three models compared.</figcaption>
+    </figure>
+  </section>
+</CaseStudy>

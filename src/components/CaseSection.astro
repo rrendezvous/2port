@@ -1,0 +1,13 @@
+---
+// One section of a project page. Text goes in the default slot.
+// Anything in the "media" slot (screenshots, phones) is shown beside the text on wide screens.
+const { id, title } = Astro.props;
+const media = Astro.slots.has('media');
+---
+<section class:list={['cs-sec', { 'cs-sec--two': media }]} id={id}>
+  <div class="cs-text">
+    <h2>{title}</h2>
+    <slot />
+  </div>
+  {media && <div class="cs-media"><slot name="media" /></div>}
+</section>

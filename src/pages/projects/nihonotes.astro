@@ -1,112 +1,54 @@
 ---
-import Detail from '../../layouts/Detail.astro';
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import CaseSection from '../../components/CaseSection.astro';
+
+const sections = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'features', label: 'Features' },
+  { id: 'recording', label: 'Recording' },
+];
 ---
-<Detail
-  title="NihoNotes | Rendezvous"
-  description="NihoNotes: a Japanese study web app with flashcards, quizzes and dialogues."
-  path="projects/nihonotes.html"
-  back="/#projects"
-  fontAwesome={true}
-  mainStyles={false}
->
-  <main class="detail-content">
-    <section class="detail-hero">
-      <h1>NihoNotes</h1>
-      <p>A Japanese study web app with vocabulary flashcards, quizzes, grammar explanations and situational dialogues.</p>
-      <div class="detail-tags reveal">
-        <span class="skill-pill">HTML</span>
-        <span class="skill-pill">JavaScript</span>
-        <span class="skill-pill">Tailwind CSS</span>
-      </div>
-    </section>
+<CaseStudy slug="nihonotes" sections={sections} description="NihoNotes: a Japanese study web app with flashcards, quizzes and dialogues.">
+  <CaseSection id="overview" title="Overview">
+    <p>NihoNotes helps with studying basic Japanese. It has flashcards, quizzes, search, grammar explanations, dialogues and listening tracks, in light and dark themes.</p>
+    <p>It is written in plain JavaScript without a framework, styled with Tailwind CSS and works on phones.</p>
+    <figure slot="media" class="cs-shot">
+      <img src="/assets/images/nihonotes/03-dialogue.webp" alt="Situational dialogue with answer choices" width="1440" height="900" loading="lazy">
+      <figcaption>A situational dialogue with answer choices.</figcaption>
+    </figure>
+  </CaseSection>
 
-    <section class="detail-section">
-      <h2 class="detail-section-title">Project Highlights</h2>
-      <div class="detail-gallery">
-        <div class="gallery-item gallery-item--lg">
-          <span class="gallery-label">01. Flashcards</span>
-          <div class="gallery-img-wrap">
-            <img src="/assets/images/nihonotes/01-flashcards.webp" alt="Vocabulary flashcards" width="1440" height="900" loading="lazy">
-          </div>
-        </div>
+  <CaseSection id="features" title="Features">
+    <ul>
+      <li><strong>Flashcards</strong> by category, with search and both directions: Japanese to English and English to Japanese.</li>
+      <li><strong>Quizzes</strong> on the categories you choose.</li>
+      <li><strong>Perspective Shift:</strong> shows how words such as kono, sono and ano change with where things are.</li>
+      <li><strong>Audio:</strong> a track list with controls, dialogue playback and text to speech.</li>
+    </ul>
+    <div slot="media" class="cs-shots">
+      <figure class="cs-shot">
+        <img src="/assets/images/nihonotes/02-quiz.webp" alt="Choosing quiz categories" width="1440" height="900" loading="lazy">
+        <figcaption>Choosing quiz categories</figcaption>
+      </figure>
+      <figure class="cs-shot">
+        <img src="/assets/images/nihonotes/05-other-theme.webp" alt="Flashcards in the other colour theme" width="1440" height="900" loading="lazy">
+        <figcaption>The other colour theme</figcaption>
+      </figure>
+    </div>
+  </CaseSection>
 
-        <div class="feature-card">
-          <div class="feature-header">
-            <div class="feature-icon"><i class="fas fa-layer-group"></i></div>
-            <div class="feature-title">
-              <h3>Flashcards</h3>
-              <div class="feature-subtitle">Vocabulary by category</div>
-            </div>
-          </div>
-          <p class="feature-description">Flip cards, search terms and switch between Japanese to English and English to Japanese.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-header">
-            <div class="feature-icon"><i class="fas fa-language"></i></div>
-            <div class="feature-title">
-              <h3>Perspective Shifts</h3>
-              <div class="feature-subtitle">Grammar</div>
-            </div>
-          </div>
-          <p class="feature-description">Shows how words such as kono, sono and ano change with where things are.</p>
-        </div>
-
-        <div class="gallery-item gallery-item--lg">
-          <span class="gallery-label">02. Dialogue</span>
-          <div class="gallery-img-wrap">
-            <img src="/assets/images/nihonotes/03-dialogue.webp" alt="Situational dialogue with answer choices" width="1440" height="900" loading="lazy">
-          </div>
-        </div>
-        <div class="gallery-item gallery-item--half">
-          <span class="gallery-label">03. Quiz Setup</span>
-          <div class="gallery-img-wrap">
-            <img src="/assets/images/nihonotes/02-quiz.webp" alt="Choosing quiz categories" width="1440" height="900" loading="lazy">
-          </div>
-        </div>
-        <div class="gallery-item gallery-item--half">
-          <span class="gallery-label">04. Other Theme</span>
-          <div class="gallery-img-wrap">
-            <img src="/assets/images/nihonotes/05-other-theme.webp" alt="Flashcards in the other colour theme" width="1440" height="900" loading="lazy">
-          </div>
-        </div>
-      </div>
-      <p class="gallery-note">Screens show made-up test data.</p>
-    </section>
-
-    <section class="detail-section">
-      <h2 class="detail-section-title">Screen Recording</h2>
-      <div class="video-grid">
-        <figure class="video-item">
+  <section class="cs-sec" id="recording">
+    <div class="cs-text"><h2>Screen recording</h2></div>
+    <div>
+      <div class="cs-videos cs-videos--one">
+        <figure>
           <video controls muted playsinline preload="none" poster="/assets/images/nihonotes/01-flashcards.webp" width="1440" height="900" aria-label="Screen recording: Flashcards, quiz and themes">
             <source src="/assets/videos/nihonotes.mp4" type="video/mp4">
           </video>
           <figcaption>Flashcards, quiz and themes</figcaption>
         </figure>
       </div>
-      <p class="gallery-note">No sound. Recorded with made-up test data.</p>
-    </section>
-
-    <section class="detail-info-grid reveal d3">
-      <div class="info-block">
-        <div class="info-label">Role</div>
-        <div class="info-val">Developer</div>
-      </div>
-      <div class="info-block">
-        <div class="info-label">Context</div>
-        <div class="info-val">Web application</div>
-      </div>
-    </section>
-
-    <section class="detail-text reveal">
-      <h2>Project Overview</h2>
-      <p>NihoNotes helps with studying basic Japanese. It has flashcards, quizzes, search, grammar explanations, dialogues and listening tracks, in light and dark themes.</p>
-
-      <h2>Technical Architecture</h2>
-      <ul>
-        <li><strong>Logic:</strong> Plain JavaScript, without a framework.</li>
-        <li><strong>Styling:</strong> Tailwind CSS with a responsive layout.</li>
-      </ul>
-    </section>
-  </main>
-</Detail>
+      <p class="cs-note">No sound.</p>
+    </div>
+  </section>
+</CaseStudy>

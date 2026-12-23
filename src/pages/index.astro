@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import ThemeSwitch from '../components/ThemeSwitch.astro';
-import { inDeckOrder } from '../data/projects.js';
+import { projects, featured, inOrder, eyebrow } from '../data/projects.js';
+
+const more = inOrder.filter((p) => !p.featured).slice(0, 7);
 ---
 <Base title="Rendezvous | Front-End Developer and UI/UX Designer" description="Joeremy Christie B. Ong (Rendezvous), a front-end developer and UI/UX designer in Cagayan de Oro.">
   <script is:inline slot="head" type="application/ld+json">
@@ -307,63 +309,49 @@ import { inDeckOrder } from '../data/projects.js';
           <span class="skill-pill"><i class="fas fa-server"></i> MySQL &amp; MongoDB</span>
           <span class="skill-pill"><i class="fas fa-shield-halved"></i> Cybersecurity</span>
         </div>
-
-        <!-- Beyond the Screen -->
-        <div style="margin-top:2.5rem">
-          <h3 class="stack-label reveal d3">Beyond the Screen</h3>
-          <div class="bento-grid reveal d3">
-            <div class="bento-card">
-              <div class="bento-card-title">
-                <i class="fas fa-award" style="color:rgb(var(--accent))"></i> Competitive Journey
-              </div>
-              <p>Secured <strong>Champion</strong> at the <strong>USTP Future Summit: U-IGNITE 2025</strong> as the
-                System Analyst &amp; UI/UX Designer.</p>
-              <div class="bento-gallery">
-                <img src="/assets/images/peso.webp" alt="Award Verification" loading="lazy" width="745" height="1400">
-                <img src="/assets/images/group.webp" alt="Team Photo" loading="lazy" width="1400" height="943">
-              </div>
-            </div>
-            <div class="bento-card">
-              <div class="bento-card-title">
-                <i class="fas fa-shield-halved" style="color:rgb(var(--accent))"></i> Cybersecurity
-              </div>
-              <p>Learning cybersecurity fundamentals on TryHackMe.</p>
-              <div style="margin-top:0.75rem">
-                <img src="/assets/images/tryhackme.webp" alt="TryHackMe Badge" loading="lazy" class="bento-badge-img" width="1200" height="675">
-              </div>
-            </div>
-          </div>
-        </div>
       </section>
 
-      <!-- ── 02 | Projects ── -->
-      <section id="projects" class="section-block">
+      <!-- ── 02 | Selected work ── -->
+      <section id="projects" class="section-block work">
         <div class="section-header reveal">
-          <h2 class="section-num">02 | projects</h2>
+          <h2 class="section-num">02 | selected work</h2>
         </div>
 
-        <!-- Card Deck -->
-        <div class="deck reveal d1" data-deck>
+        {featured.map((p) => (
+          <article class="work-feature reveal d1">
+            <a class="work-shot" href={`/projects/${p.slug}.html`} tabindex="-1" aria-hidden="true">
+              <img class="work-shot-web" src={p.image.src} alt="" width={p.image.width} height={p.image.height} loading="lazy">
+              {p.phone && <img class="work-shot-phone" src={p.phone.src} alt="" width={p.phone.width} height={p.phone.height} loading="lazy">}
+            </a>
+            <div class="work-info">
+              <p class="work-eyebrow">{eyebrow(p)}</p>
+              <h3><a href={`/projects/${p.slug}.html`}>{p.title}</a></h3>
+              <p class="work-line">{p.lead}</p>
+              <ul class="work-facts">
+                {p.results.slice(0, 3).map((r) => <li><b>{r.value}</b><span>{r.label}</span></li>)}
+              </ul>
+              <p class="work-role"><b>My role:</b> {p.roleFull}</p>
+              <p class="work-links">
+                <a href={`/projects/${p.slug}.html`} aria-label={`Read more about ${p.title}`}>Read more →</a>
+                {p.code && <a href={p.code} target="_blank" rel="noopener noreferrer" aria-label={`${p.title} code on GitHub (opens in a new tab)`}>Code ↗</a>}
+              </p>
+            </div>
+          </article>
+        ))}
 
-          {inDeckOrder.map((project, i) => (
-            <article class={`deck-card ${['is-center', 'is-left', 'is-right'][i] ?? 'is-hidden'}`} onclick="activateCard(this)">
-              <div class="card-tags">
-                {project.deck.tags.map((tag, t) => <span class={t === 0 ? 'card-tag card-tag-primary' : 'card-tag'}>{tag}</span>)}
-              </div>
-              <div class="card-title-row">
-                <div class="card-icon">{project.deck.icon}</div>
-                <h3 class="card-title">{project.title}</h3>
-              </div>
-              <p class="card-desc">{project.deck.description}</p>
-              <a href={`/projects/${project.slug}.html`} class="card-link" aria-label={`View project: ${project.title}`}>View project →</a>
-            </article>
+        <h3 class="work-more-title reveal">More work</h3>
+        <ul class="work-index reveal">
+          {more.map((p) => (
+            <li>
+              <a href={`/projects/${p.slug}.html`}>
+                <span class="work-index-year">{p.year || <span aria-hidden="true">—</span>}</span>
+                <span class="work-index-title">{p.title}<span class="work-index-line">{p.line}</span></span>
+                <span class="work-index-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
           ))}
-
-        </div>
-        
-        <div style="text-align:center; margin-top:3rem" class="reveal d2">
-          <a href="/projects.html" class="btn">View All Projects &rarr;</a>
-        </div>
+        </ul>
+        <p class="work-all reveal"><a href="/projects.html" class="btn">All {projects.length} projects &rarr;</a></p>
       </section>
 
 

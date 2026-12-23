@@ -1,136 +1,84 @@
 ---
-import Detail from '../../layouts/Detail.astro';
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import CaseSection from '../../components/CaseSection.astro';
+
+const sections = [
+  { id: 'problem', label: 'Problem' },
+  { id: 'how-it-works', label: 'How it works' },
+  { id: 'build', label: 'How it is built' },
+  { id: 'decisions', label: 'Decisions' },
+  { id: 'recordings', label: 'Recordings' },
+  { id: 'next', label: 'Next time' },
+];
 ---
-<Detail
-  title="QuickKita | Rendezvous"
-  description="QuickKita: a local gig and short-term job platform built with React, PHP and MySQL."
-  path="projects/quickkita.html"
-  back="/#projects"
-  fontAwesome={true}
-  mainStyles={false}
->
-  <main class="detail-content">
-    <section class="detail-hero">
-      <h1>QuickKita</h1>
-      <p>A local gig and short-term job platform: post a job, apply, hire, mark it done, confirm payment and report a problem.</p>
-      <div class="detail-tags reveal">
-        <span class="skill-pill">React</span>
-        <span class="skill-pill">JavaScript</span>
-        <span class="skill-pill">Tailwind CSS</span>
-        <span class="skill-pill">PHP</span>
-        <span class="skill-pill">MySQL</span>
-      </div>
-    </section>
+<CaseStudy slug="quickkita" sections={sections} description="QuickKita: a local gig and short-term job platform from posting to payment.">
+  <CaseSection id="problem" title="The problem">
+    <p>Short jobs in a barangay are usually found through Facebook groups, word of mouth or barangay postings. That can take time, and there is little to show whether the other person can be trusted.</p>
+    <p>QuickKita puts short local jobs in one place, with accounts, ratings and a way to report problems.</p>
+  </CaseSection>
 
-    <section class="detail-section">
-      <h2 class="detail-section-title">Project Highlights</h2>
-      <div class="detail-gallery">
-        <div class="gallery-item gallery-item--lg">
-          <span class="gallery-label">01. Employer Dashboard</span>
-          <div class="gallery-img-wrap">
-            <img src="/assets/images/quickkita/04-employer-dashboard.webp" alt="Employer dashboard with new applicants" width="1440" height="900" loading="lazy">
-          </div>
-        </div>
+  <section class="cs-sec" id="how-it-works">
+    <div class="cs-text">
+      <h2>How it works</h2>
+      <p>The worker marks the job done, the employer uploads proof of payment and the worker confirms it. Both can rate each other, and an admin reviews reported problems.</p>
+    </div>
+    <ol class="cs-roles">
+      <li>
+        <div class="cs-role-media"><img src="/assets/images/quickkita/06-post-a-gig.webp" alt="Form for posting a gig" width="1440" height="910" loading="lazy"></div>
+        <h3>1. Post a gig</h3>
+        <p>The employer posts the work, pay, place and schedule.</p>
+      </li>
+      <li>
+        <div class="cs-role-media"><img src="/assets/images/quickkita/04-employer-dashboard.webp" alt="Employer dashboard with new applicants" width="1440" height="900" loading="lazy"></div>
+        <h3>2. Hire</h3>
+        <p>Workers apply, and the employer reviews applicants and hires one.</p>
+      </li>
+      <li>
+        <div class="cs-role-media"><img src="/assets/images/quickkita/10-employer-pay-and-review.webp" alt="Employer payment and review step" width="1440" height="922" loading="lazy"></div>
+        <h3>3. Pay and rate</h3>
+        <p>Payment proof is uploaded and confirmed, then both sides rate each other.</p>
+      </li>
+    </ol>
+  </section>
 
-        <div class="feature-card">
-          <div class="feature-header">
-            <div class="feature-icon"><i class="fas fa-microchip"></i></div>
-            <div class="feature-title">
-              <h3>Job Flow</h3>
-              <div class="feature-subtitle">Post to payment</div>
-            </div>
-          </div>
-          <p class="feature-description">Posting, applications, completion tracking and payment proof in one flow.</p>
-        </div>
+  <CaseSection id="build" title="How it is built">
+    <ul>
+      <li><strong>Frontend:</strong> React with JavaScript and Tailwind CSS.</li>
+      <li><strong>Backend:</strong> a PHP router and controllers serving the API.</li>
+      <li><strong>Database:</strong> MySQL, queried with prepared statements. Passwords are hashed.</li>
+    </ul>
+    <p>Earlier versions were an Expo mobile app and a Laravel app with MongoDB.</p>
+  </CaseSection>
 
-        <div class="feature-card">
-          <div class="feature-header">
-            <div class="feature-icon"><i class="fas fa-bolt"></i></div>
-            <div class="feature-title">
-              <h3>Trust and Safety</h3>
-              <div class="feature-subtitle">Ratings and reports</div>
-            </div>
-          </div>
-          <p class="feature-description">ID upload, ratings, reporting and a dispute process.</p>
-        </div>
+  <CaseSection id="decisions" title="Decisions and later fixes">
+    <ul>
+      <li><strong>Payment happens outside the app</strong>, so the app records proof of payment and asks the worker to confirm it. A gig counts as completed only after that.</li>
+      <li><strong>Safer uploads:</strong> uploads are now limited to JPG, PNG and WebP images of up to 5 MB, and saved under random names.</li>
+    </ul>
+  </CaseSection>
 
-        <div class="gallery-item gallery-item--lg">
-          <span class="gallery-label">02. Post a Gig</span>
-          <div class="gallery-img-wrap">
-            <img src="/assets/images/quickkita/06-post-a-gig.webp" alt="Form for posting a gig" width="1440" height="910" loading="lazy">
-          </div>
-        </div>
-        <div class="gallery-item gallery-item--half">
-          <span class="gallery-label">03. Home</span>
-          <div class="gallery-img-wrap">
-            <img src="/assets/images/quickkita/01-home.webp" alt="QuickKita home page" width="1440" height="900" loading="lazy">
-          </div>
-        </div>
-        <div class="gallery-item gallery-item--half">
-          <span class="gallery-label">04. Payment Step</span>
-          <div class="gallery-img-wrap">
-            <img src="/assets/images/quickkita/10-employer-pay-and-review.webp" alt="Employer payment and review step" width="1440" height="922" loading="lazy">
-          </div>
-        </div>
-      </div>
-      <p class="gallery-note">Screens show made-up test data.</p>
-    </section>
-
-    <section class="detail-section">
-      <h2 class="detail-section-title">Screen Recordings</h2>
-      <div class="video-grid">
-        <figure class="video-item">
+  <section class="cs-sec" id="recordings">
+    <div class="cs-text"><h2>Screen recordings</h2></div>
+    <div>
+      <div class="cs-videos cs-videos--wide">
+        <figure>
           <video controls muted playsinline preload="none" poster="/assets/images/quickkita/08-job-details.webp" width="1440" height="900" aria-label="Screen recording: A worker applies for a gig">
             <source src="/assets/videos/quickkita-1-worker-applies.mp4" type="video/mp4">
           </video>
           <figcaption>A worker applies for a gig</figcaption>
         </figure>
-        <figure class="video-item">
+        <figure>
           <video controls muted playsinline preload="none" poster="/assets/images/quickkita/05-applicants.webp" width="1440" height="945" aria-label="Screen recording: The employer hires the worker">
             <source src="/assets/videos/quickkita-2-employer-hires.mp4" type="video/mp4">
           </video>
           <figcaption>The employer hires the worker</figcaption>
         </figure>
       </div>
-      <p class="gallery-note">No sound. Recorded with made-up test data.</p>
-    </section>
+      <p class="cs-note">No sound. Screens and recordings show made-up test data.</p>
+    </div>
+  </section>
 
-    <section class="detail-info-grid reveal d3">
-      <div class="info-block">
-        <div class="info-label">Role</div>
-        <div class="info-val">Primary contributor</div>
-      </div>
-      <div class="info-block">
-        <div class="info-label">Context</div>
-        <div class="info-val">Local gig platform</div>
-      </div>
-    </section>
-
-    <section class="detail-text reveal">
-      <h2>Project Overview</h2>
-      <p>QuickKita puts short local jobs in one place, with accounts, ratings and a way to report problems.</p>
-
-      <h2>The Problem</h2>
-      <p>Short jobs in a barangay are usually found through Facebook groups, word of mouth or barangay postings. That can take time, and there is little to show whether the other person can be trusted.</p>
-
-      <h2>How It Works</h2>
-      <p>An employer posts a gig and workers apply. The worker marks the job done, the employer uploads proof of payment and the worker confirms it. Both can rate each other, and an admin reviews reported problems.</p>
-
-      <h2>Technical Architecture</h2>
-      <ul>
-        <li><strong>Frontend:</strong> React with JavaScript and Tailwind CSS.</li>
-        <li><strong>Backend:</strong> A PHP router and controllers serving the API.</li>
-        <li><strong>Database:</strong> MySQL, queried with prepared statements. Passwords are hashed.</li>
-      </ul>
-
-      <h2>A Design Decision</h2>
-      <p>Payment happens outside the app, so the app records proof of payment and asks the worker to confirm it. A gig counts as completed only after that.</p>
-
-      <h2>Improvements Made Later</h2>
-      <p>Uploads are now limited to JPG, PNG and WebP images of up to 5 MB, and saved under random names.</p>
-
-      <h2>What I Would Change Next</h2>
-      <p>Add a real review step for ID verification, calculate ratings from actual reviews and add a build step for the frontend.</p>
-    </section>
-  </main>
-</Detail>
+  <CaseSection id="next" title="What I would change next">
+    <p>Add a real review step for ID verification, calculate ratings from actual reviews and add a build step for the frontend.</p>
+  </CaseSection>
+</CaseStudy>

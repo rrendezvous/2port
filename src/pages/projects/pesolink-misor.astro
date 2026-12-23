@@ -1,159 +1,116 @@
 ---
-import Detail from '../../layouts/Detail.astro';
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import CaseSection from '../../components/CaseSection.astro';
+
+const sections = [
+  { id: 'problem', label: 'Problem' },
+  { id: 'what-it-does', label: 'What it does' },
+  { id: 'scanning', label: 'Form scanning' },
+  { id: 'my-part', label: 'My part' },
+  { id: 'decisions', label: 'Decisions' },
+  { id: 'testing', label: 'Testing' },
+  { id: 'recordings', label: 'Recordings' },
+  { id: 'next', label: 'Next time' },
+];
 ---
-<Detail
-  title="PESO-Link MisOr | Rendezvous"
-  description="PESO-Link MisOr: capstone employment app and admin website for PESO Misamis Oriental."
-  path="projects/pesolink-misor.html"
-  back="/projects.html"
-  fontAwesome={false}
->
-  <main class="detail-content" style="padding-top:10rem">
-    <section class="detail-hero">
-      <div class="detail-tags reveal">
-        <span class="skill-pill">React Native</span>
-        <span class="skill-pill">Expo</span>
-        <span class="skill-pill">TypeScript</span>
-        <span class="skill-pill">Node.js</span>
-        <span class="skill-pill">Express</span>
-        <span class="skill-pill">MySQL</span>
-        <span class="skill-pill">OCR</span>
-      </div>
-      <h1 class="detail-title reveal d1">PESO-Link MisOr</h1>
-      <p class="detail-subtitle reveal d2">An Android app, with an admin website, that helps PESO Misamis Oriental register job seekers, post jobs and refer applicants.</p>
-    </section>
+<CaseStudy slug="pesolink-misor" sections={sections} description="PESO-Link MisOr: capstone employment app and admin website for PESO Misamis Oriental.">
+  <CaseSection id="problem" title="The problem">
+    <p>PESO Misamis Oriental handled employment through separate channels: Facebook posts, email, manual coordination and encoding paper registration (NSRP) forms by hand.</p>
+    <p>We interviewed PESO staff and a partner employer, observed the office workflow and surveyed residents of the province. One finding shaped the design: PESO refers people by preferred occupation and treats skills as extra information, so skill matching shows matches and gaps without blocking anyone.</p>
+  </CaseSection>
 
-    <section class="detail-section">
-      <h2 class="detail-section-title">Screens</h2>
-      <div class="detail-gallery">
-        <div class="gallery-item gallery-item--lg">
-          <span class="gallery-label">01. Admin Web</span>
-          <div class="gallery-img-wrap">
-            <img src="/assets/images/pesolink-misor/web-02-home.webp" alt="PESO admin home page" width="1600" height="900" loading="lazy">
-          </div>
-        </div>
-        <div class="gallery-item gallery-item--sm">
-          <span class="gallery-label">02. Job Seeker</span>
-          <div class="gallery-img-wrap">
-            <img src="/assets/images/pesolink-misor/phone-01-seeker-home.webp" alt="Job seeker home screen" width="720" height="1600" loading="lazy">
-          </div>
-        </div>
-        <div class="gallery-item gallery-item--sm">
-          <span class="gallery-label">03. Job Search</span>
-          <div class="gallery-img-wrap">
-            <img src="/assets/images/pesolink-misor/phone-02-job-search.webp" alt="Job list sorted by location and matched skills" width="720" height="1600" loading="lazy">
-          </div>
-        </div>
-        <div class="gallery-item gallery-item--sm">
-          <span class="gallery-label">04. Skill Comparison</span>
-          <div class="gallery-img-wrap">
-            <img src="/assets/images/pesolink-misor/phone-03-skill-comparison.webp" alt="Matched and missing skills for a job" width="720" height="1600" loading="lazy">
-          </div>
-        </div>
-        <div class="gallery-item gallery-item--sm">
-          <span class="gallery-label">05. Application Status</span>
-          <div class="gallery-img-wrap">
-            <img src="/assets/images/pesolink-misor/phone-06-application-progress.webp" alt="Progress of a referred application" width="720" height="1600" loading="lazy">
-          </div>
-        </div>
-        <div class="gallery-item gallery-item--half">
-          <span class="gallery-label">06. Profile Verification</span>
-          <div class="gallery-img-wrap">
-            <img src="/assets/images/pesolink-misor/web-04-nsrp-verification-verified.webp" alt="List of verified job seeker profiles" width="1600" height="900" loading="lazy">
-          </div>
-        </div>
-        <div class="gallery-item gallery-item--half">
-          <span class="gallery-label">07. Reports</span>
-          <div class="gallery-img-wrap">
-            <img src="/assets/images/pesolink-misor/web-11-reports.webp" alt="Monthly PESO reports page" width="1600" height="900" loading="lazy">
-          </div>
-        </div>
-      </div>
-      <p class="gallery-note">Screens show made-up test data.</p>
-    </section>
+  <section class="cs-sec" id="what-it-does">
+    <div class="cs-text"><h2>What it does</h2></div>
+    <ul class="cs-roles">
+      <li>
+        <div class="cs-role-media"><img class="is-phone" src="/assets/images/pesolink-misor/phone-02-job-search.webp" alt="Job list sorted by location and matched skills" width="720" height="1600" loading="lazy"></div>
+        <h3>Job seekers</h3>
+        <p>Fill a profile laid out like the NSRP form, optionally by scanning the paper form, then browse jobs, apply with PESO referral and track status.</p>
+      </li>
+      <li>
+        <div class="cs-role-media"><img class="is-phone" src="/assets/images/pesolink-misor/phone-09-referred-applicants.webp" alt="Referred applicants for a job, with matched and missing skills" width="720" height="1600" loading="lazy"></div>
+        <h3>Employers</h3>
+        <p>Post jobs, see referred applicants with matched and missing skills, and update their status.</p>
+      </li>
+      <li>
+        <div class="cs-role-media"><img src="/assets/images/pesolink-misor/web-04-nsrp-verification-verified.webp" alt="Profile verification list on the admin website" width="1600" height="900" loading="lazy"></div>
+        <h3>PESO admins</h3>
+        <p>Verify profiles, manage employers and job posts, and download monthly reports, on the phone or on the admin website.</p>
+      </li>
+    </ul>
+  </section>
 
-    <section class="detail-section">
-      <h2 class="detail-section-title">Screen Recordings</h2>
-      <div class="video-grid">
-        <figure class="video-item video-item--tall">
+  <CaseSection id="scanning" title="Form scanning">
+    <p>Job seekers can photograph their paper NSRP form instead of typing it. The app finds the form, removes the printed lines and reads each answer box, straightening tilted or curled photos. PaddleOCR is a second reader for handwriting.</p>
+    <p>Handwriting is often misread, so nothing is saved until the person checks what the scan read. When a profile already exists, the review lists only the answers that differ from it.</p>
+    <figure slot="media" class="cs-portrait">
+      <img src="/assets/images/pesolink-misor/phone-04-scan-review-fields.webp" alt="Scan review screen with fields to check against the paper form" width="720" height="1600" loading="lazy">
+      <figcaption>Each scanned field is checked against the paper form before saving.</figcaption>
+    </figure>
+  </CaseSection>
+
+  <CaseSection id="my-part" title="My part">
+    <p>I led a team of four and made 159 of the 173 commits in the code repository.</p>
+    <ul class="cs-cols">
+      <li><strong>Research:</strong> interviews with PESO staff and a partner employer, office observation, requirements and workflow analysis.</li>
+      <li><strong>UI/UX:</strong> screens for all three roles: job seeker, employer and PESO admin.</li>
+      <li><strong>Form scanning:</strong> the scanning described above, plus the scripts that measured its accuracy.</li>
+      <li><strong>Referral flow:</strong> one-time NSRP verification by PESO, one-tap PESO-referred applying, skill matching that includes NSRP Section VIII skills, and a notice to employers when a profile changes after verification.</li>
+      <li><strong>PESO Admin website:</strong> the same app laid out for a laptop browser, walk-in enrolment, NSRP Form 1 PDF download and PESO's monthly reports in Excel and PDF.</li>
+      <li><strong>Database:</strong> moved skill categories and NSRP answers into their own tables.</li>
+      <li><strong>Testing and fixes:</strong> wrote test cases and fixed issues found in QA, such as late server replies showing old data, missing input checks, duplicate alerts and a wrong ID check that stopped single alerts from being marked as read.</li>
+      <li><strong>Documentation:</strong> wrote most of the manuscript and made its diagrams, with teammates reviewing and checking it. I also wrote the user manual and the setup and deployment guide.</li>
+    </ul>
+  </CaseSection>
+
+  <CaseSection id="decisions" title="Design decisions">
+    <ul>
+      <li><strong>Scanning assists, people decide.</strong> Handwriting is often misread, so every scanned field is reviewed before it is saved.</li>
+      <li><strong>No automated hiring decisions.</strong> There are no scores or rankings. PESO verifies the profile and the employer decides.</li>
+      <li><strong>Verify once.</strong> A profile is checked one time and checked again only if it changes.</li>
+    </ul>
+    <p>A React Native (Expo) app connects to a Node.js and Express REST API with a MySQL database, tested on a Microsoft Azure server. Scanning uses Tesseract.js and PaddleOCR.</p>
+  </CaseSection>
+
+  <CaseSection id="testing" title="Testing">
+    <p>All 390 participant test case runs that were carried out passed; the optional form scan was not used in those sessions. Job seekers (45) rated usability 94.8 on the System Usability Scale. It is a tested prototype, not a system in daily use.</p>
+    <p>Scanning was measured separately on 18 handwritten forms: checkboxes were read correctly 95.8% of the time and written fields exactly 69.8% of the time. Long fields such as addresses often needed correction.</p>
+  </CaseSection>
+
+  <section class="cs-sec" id="recordings">
+    <div class="cs-text"><h2>Screen recordings</h2></div>
+    <div>
+      <div class="cs-videos">
+        <figure>
           <video controls muted playsinline preload="none" poster="/assets/images/pesolink-misor/phone-04-scan-review-fields.webp" width="720" height="1600" aria-label="Screen recording: Checking scanned fields before saving">
             <source src="/assets/videos/pesolink-J2-phone-jobseeker-review-and-save.mp4" type="video/mp4">
           </video>
           <figcaption>Checking scanned fields before saving</figcaption>
         </figure>
-        <figure class="video-item video-item--tall">
+        <figure>
           <video controls muted playsinline preload="none" poster="/assets/images/pesolink-misor/phone-03-skill-comparison.webp" width="720" height="1600" aria-label="Screen recording: Applying with PESO referral">
             <source src="/assets/videos/pesolink-J5-phone-jobseeker-apply.mp4" type="video/mp4">
           </video>
           <figcaption>Applying with PESO referral</figcaption>
         </figure>
-        <figure class="video-item video-item--tall">
+        <figure>
           <video controls muted playsinline preload="none" poster="/assets/images/pesolink-misor/phone-09-referred-applicants.webp" width="720" height="1600" aria-label="Screen recording: Employer moves an applicant to interview">
             <source src="/assets/videos/pesolink-E2-phone-employer-for-interview.mp4" type="video/mp4">
           </video>
           <figcaption>Employer moves an applicant to interview</figcaption>
         </figure>
-        <figure class="video-item">
+        <figure class="cs-video--wide">
           <video controls muted playsinline preload="none" poster="/assets/images/pesolink-misor/web-04-nsrp-verification-verified.webp" width="1600" height="900" aria-label="Screen recording: PESO admin verifies a profile">
             <source src="/assets/videos/pesolink-W2-web-verify-profile.mp4" type="video/mp4">
           </video>
           <figcaption>PESO admin verifies a profile</figcaption>
         </figure>
       </div>
-      <p class="gallery-note">No sound. Recorded with made-up test data.</p>
-    </section>
+      <p class="cs-note">No sound. Screens and recordings show made-up test data.</p>
+    </div>
+  </section>
 
-    <section class="detail-info-grid reveal d3">
-      <div class="info-block">
-        <div class="info-label">Role</div>
-        <div class="info-val">Project Lead, Systems Analyst, UI/UX, Developer, Documentation, QA</div>
-      </div>
-      <div class="info-block">
-        <div class="info-label">Context</div>
-        <div class="info-val">BSIT capstone, team of four</div>
-      </div>
-      <div class="info-block">
-        <div class="info-label">Timeline</div>
-        <div class="info-val">2025–2026</div>
-      </div>
-    </section>
-    
-    <section class="detail-text reveal">
-      <h2>The Problem</h2>
-      <p>PESO Misamis Oriental handled employment through separate channels: Facebook posts, email, manual coordination and encoding paper registration (NSRP) forms by hand.</p>
-
-      <h2>Research</h2>
-      <p>We interviewed PESO staff and a partner employer, observed the office workflow and surveyed residents of the province. One finding shaped the design: PESO refers people by preferred occupation and treats skills as extra information, so skill matching shows matches and gaps without blocking anyone.</p>
-
-      <h2>What It Does</h2>
-      <ul>
-        <li><strong>Job seekers:</strong> fill a profile laid out like the NSRP form, optionally by scanning the paper form, then browse jobs, apply with PESO referral and track status.</li>
-        <li><strong>Employers:</strong> post jobs, see referred applicants with matched and missing skills, and update their status.</li>
-        <li><strong>PESO Admin:</strong> verifies profiles, manages employers and job posts, and downloads monthly reports, also from a web browser.</li>
-      </ul>
-
-      <h2>My Part</h2>
-      <p>I led a team of four. I handled interviews and requirements, contributed to the UI/UX, mobile development and API integration, led the documentation and coordinated testing.</p>
-
-      <h2>Design Decisions</h2>
-      <ul>
-        <li><strong>Scanning assists, people decide:</strong> handwriting is often misread, so every scanned field is reviewed before it is saved.</li>
-        <li><strong>No automated hiring decisions:</strong> there are no scores or rankings. PESO verifies the profile and the employer decides.</li>
-        <li><strong>Verify once:</strong> a profile is checked one time and checked again only if it changes.</li>
-      </ul>
-
-      <h2>A Problem I Fixed</h2>
-      <p>Tapping a single alert did nothing because the check on its ID was wrong, and only "Mark all as read" worked. I fixed it, fixed the same check for removing a skill and added regression checks.</p>
-
-      <h2>Technical Architecture</h2>
-      <p>A React Native (Expo) app connects to a Node.js and Express REST API with a MySQL database, tested on a Microsoft Azure server. OCR uses Tesseract.js and PaddleOCR, and every scanned field is reviewed before it is saved.</p>
-
-      <h2>Testing</h2>
-      <p>All 390 participant test case runs that were carried out passed; the optional form scan was not used in those sessions. Job seekers (45) rated usability 94.8 on the System Usability Scale. It is a tested prototype, not a system in daily use.</p>
-      <p>Scanning was measured separately on 18 handwritten forms: checkboxes were read correctly 95.8% of the time and written fields exactly 69.8% of the time. Long fields such as addresses often needed correction.</p>
-
-      <h2>What I Would Change Next</h2>
-      <p>Improve the reading of long fields, add password change and reset with login limits, add a first-use guide for PESO admins and run a longer pilot after privacy and security work.</p>
-    </section>
-  </main>
-</Detail>
+  <CaseSection id="next" title="What I would change next">
+    <p>Improve the reading of long fields, add password change and reset with login limits, add a first-use guide for PESO admins and run a longer pilot after privacy and security work.</p>
+  </CaseSection>
+</CaseStudy>

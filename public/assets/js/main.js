@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════════════════
    Rendezvous | Portfolio Script
-   Card deck · Scroll reveals · Mobile nav
+   Scroll reveals · Mobile nav
    ══════════════════════════════════════════════════════════════ */
 
 ;(function () {
@@ -47,14 +47,6 @@
   // Close on Escape key
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') closeMobileNav();
-  });
-
-  // ── Card Deck: tabbing to a card's link brings that card forward
-  document.querySelectorAll('[data-deck]').forEach(deck => {
-    deck.addEventListener('focusin', e => {
-      const card = e.target.closest('.deck-card');
-      if (card) activateCard(card);
-    });
   });
 
   // ── Scroll Reveal ──────────────────────────────────────────
@@ -175,43 +167,3 @@
   updateBackToTop();
 
 })();
-
-// ── Card Deck Interaction (global) ───────────────────────────
-function activateCard(clickedCard) {
-  const deck = clickedCard.closest('[data-deck]');
-  if (!deck) return;
-
-  // If already center, do nothing
-  if (clickedCard.classList.contains('is-center')) return;
-
-  const cards = Array.from(deck.querySelectorAll('.deck-card'));
-  const centerIdx = cards.findIndex(c => c.classList.contains('is-center'));
-  const clickedIdx = cards.indexOf(clickedCard);
-
-  if (centerIdx === -1 || clickedIdx === -1) return;
-
-  const total = cards.length;
-  
-  // Remove all position classes
-  cards.forEach(c => c.classList.remove('is-left', 'is-center', 'is-right', 'is-hidden'));
-
-  // Calculate new indices (circular array)
-  // The clicked card becomes center.
-  // The card before it (circular) becomes left.
-  // The card after it (circular) becomes right.
-  // All others become hidden.
-  const prevIdx = (clickedIdx - 1 + total) % total;
-  const nextIdx = (clickedIdx + 1) % total;
-
-  cards.forEach((c, idx) => {
-    if (idx === clickedIdx) {
-      c.classList.add('is-center');
-    } else if (idx === prevIdx) {
-      c.classList.add('is-left');
-    } else if (idx === nextIdx) {
-      c.classList.add('is-right');
-    } else {
-      c.classList.add('is-hidden');
-    }
-  });
-}
