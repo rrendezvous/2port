@@ -4,6 +4,8 @@ import CaseSection from '../../components/CaseSection.astro';
 
 const sections = [
   { id: 'my-part', label: 'My part' },
+  { id: 'event', label: 'The event' },
+  { id: 'pitch', label: 'The pitch' },
   { id: 'awarding', label: 'The awarding' },
 ];
 ---
@@ -15,6 +17,37 @@ const sections = [
       <img src="/assets/images/pesolink-cdo/award.webp" alt="Award from the U-IGNITE 2025 competition" width="745" height="1400" loading="lazy">
       <figcaption>The award from U-IGNITE 2025.</figcaption>
     </figure>
+  </CaseSection>
+
+  <CaseSection id="event" title="The event">
+    <p>Reverse Pitching on Research and Innovation was part of the USTP Future Summit: U-IGNITE 2025. Local government offices, including the Public Employment Service Office (PESO), shared problems, and student teams proposed solutions to them.</p>
+    <ul>
+      <li><strong>Day 1, November 24:</strong> the reverse pitching at the USTP System Boardroom, where teams started their proposals.</li>
+      <li><strong>November 26, 12 noon:</strong> the deadline to submit.</li>
+      <li><strong>Day 2, November 28:</strong> the showcase and announcement of the winners at the Event Hall, SM Downtown Premier.</li>
+    </ul>
+    <div slot="media" class="cs-phones cs-phones--2" style="max-width: 34rem">
+      <figure>
+        <img src="/assets/images/pesolink-cdo/boardroom.webp" alt="Students seated at tables in the USTP System Boardroom, with the U-IGNITE slide on the screens" width="900" height="1200" loading="lazy">
+        <figcaption>Day 1: the USTP System Boardroom.</figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/images/pesolink-cdo/event-hall.webp" alt="The audience in the event hall, with the U-IGNITE screen and a speaker on the stage" width="900" height="1200" loading="lazy">
+        <figcaption>Day 2: the event hall.</figcaption>
+      </figure>
+    </div>
+  </CaseSection>
+
+  <CaseSection id="pitch" title="The pitch">
+    <p>The pitch video for the reverse pitching. It explains two gaps at PESO Cagayan de Oro, in how employment data is collected and in how walk-in applicants are handled. It then walks through PESO-Link CDO as a wireframe prototype for PESO staff, employers and job seekers. The data shown is made up.</p>
+    <div slot="media" class="cs-videos cs-videos--one">
+      <figure>
+        <video controls playsinline preload="none" poster="/assets/images/pesolink-cdo/pitch-poster.webp" width="1280" height="720" aria-label="Video: the PESO-Link CDO reverse pitching video, about three and a half minutes">
+          <source src="/assets/videos/pesolink-cdo-reverse-pitch.mp4" type="video/mp4">
+        </video>
+        <figcaption>The pitch video, about three and a half minutes.</figcaption>
+      </figure>
+    </div>
   </CaseSection>
 
   <CaseSection id="awarding" title="The awarding">
