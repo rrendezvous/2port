@@ -441,12 +441,22 @@ html.dark .halftone-white {
   display: block;
   user-select: none;
   filter: grayscale(1) contrast(1.05);
-  border-radius: 0.5rem;
 }
+/* Light mode: a faint outline so the light hoodie keeps its shape */
+html:not(.dark) .hero-photo-container img {
+  filter: grayscale(1) contrast(1.05) drop-shadow(0 0 1px rgb(0 0 0 / 0.28));
+}
+/* The dots follow the cut-out shape and thicken towards the bottom */
 .hero-photo-halftone {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  -webkit-mask-image: url(/assets/images/rendi-cutout.webp), linear-gradient(to top, #000, transparent 80%);
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-composite: source-in;
+  mask-image: url(/assets/images/rendi-cutout.webp), linear-gradient(to top, #000, transparent 80%);
+  mask-size: 100% 100%;
+  mask-composite: intersect;
 }
 
 /* Hero text */
