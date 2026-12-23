@@ -185,7 +185,7 @@ export const projects = [
     slug: 'laundry-shop',
     title: 'Laundry Shop System',
     kind: 'UI/UX design',
-    year: '',
+    year: '2025',
     line: 'A shop dashboard and customer order tracking, designed in Figma.',
     lead: 'A UI/UX design for a laundry shop: an admin dashboard for bookings and sales, and a customer view for tracking orders.',
     role: 'Led the UI/UX design',
