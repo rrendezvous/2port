@@ -23,11 +23,10 @@ import Detail from '../../layouts/Detail.astro';
     <section class="detail-section">
       <h2 class="detail-section-title">Project Highlights</h2>
       <div class="detail-gallery">
-        <!-- Placeholder for screenshot -->
         <div class="gallery-item gallery-item--lg">
-          <span class="gallery-label">01. Main Interface</span>
-          <div class="gallery-img-wrap" style="background:var(--g100);display:flex;align-items:center;justify-content:center;height:350px;border-radius:1rem">
-            <i class="fas fa-image fa-4x" style="color:var(--g300)"></i>
+          <span class="gallery-label">01. Home</span>
+          <div class="gallery-img-wrap">
+            <img src="/assets/images/pre-hispanic/home.webp" alt="Home page of the website" width="1440" height="900" loading="lazy">
           </div>
         </div>
 
@@ -51,6 +50,13 @@ import Detail from '../../layouts/Detail.astro';
             </div>
           </div>
           <p class="feature-description">Built without a framework.</p>
+        </div>
+
+        <div class="gallery-item gallery-item--lg">
+          <span class="gallery-label">02. Collection</span>
+          <div class="gallery-img-wrap">
+            <img src="/assets/images/pre-hispanic/collection.webp" alt="Featured articles and search" width="1440" height="900" loading="lazy">
+          </div>
         </div>
       </div>
     </section>

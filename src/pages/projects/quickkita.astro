@@ -76,6 +76,25 @@ import Detail from '../../layouts/Detail.astro';
       <p class="gallery-note">Screens show made-up test data.</p>
     </section>
 
+    <section class="detail-section">
+      <h2 class="detail-section-title">Screen Recordings</h2>
+      <div class="video-grid">
+        <figure class="video-item">
+          <video controls muted playsinline preload="none" poster="/assets/images/quickkita/08-job-details.webp" width="1440" height="900" aria-label="Screen recording: A worker applies for a gig">
+            <source src="/assets/videos/quickkita-1-worker-applies.mp4" type="video/mp4">
+          </video>
+          <figcaption>A worker applies for a gig</figcaption>
+        </figure>
+        <figure class="video-item">
+          <video controls muted playsinline preload="none" poster="/assets/images/quickkita/05-applicants.webp" width="1440" height="945" aria-label="Screen recording: The employer hires the worker">
+            <source src="/assets/videos/quickkita-2-employer-hires.mp4" type="video/mp4">
+          </video>
+          <figcaption>The employer hires the worker</figcaption>
+        </figure>
+      </div>
+      <p class="gallery-note">No sound. Recorded with made-up test data.</p>
+    </section>
+
     <section class="detail-info-grid reveal d3">
       <div class="info-block">
         <div class="info-label">Role</div>

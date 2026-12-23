@@ -35,7 +35,7 @@ import Detail from '../../layouts/Detail.astro';
         <div class="gallery-item gallery-item--lg">
           <span class="gallery-label">01. Visual Identity</span>
           <div class="gallery-img-wrap" style="background:#304674">
-            <img src="/assets/images/arctic.webp" alt="Arctic Shakes | Home" width="1340" height="771">
+            <img src="/assets/images/arctic-shakes/01-home.webp" alt="Arctic Shakes | Home" width="1440" height="900">
           </div>
         </div>
 
@@ -67,7 +67,7 @@ import Detail from '../../layouts/Detail.astro';
         <div class="gallery-item gallery-item--md">
           <span class="gallery-label">02. Product Menu</span>
           <div class="gallery-img-wrap">
-            <img src="/assets/images/arc2.png" alt="Shopping Experience" width="1824" height="967">
+            <img src="/assets/images/arctic-shakes/02-add-to-cart.webp" alt="Shopping Experience" width="1440" height="900">
           </div>
         </div>
 
@@ -75,11 +75,24 @@ import Detail from '../../layouts/Detail.astro';
         <div class="gallery-item gallery-item--narrow">
           <span class="gallery-label">03. Mobile View</span>
           <div class="gallery-img-wrap gallery-img-wrap--cover">
-            <img src="/assets/images/arcmob.webp" alt="Arctic Shakes | Mobile Experience" width="1600" height="1149">
+            <img src="/assets/images/arctic-shakes/phone-01-home.webp" alt="Arctic Shakes | Mobile Experience" width="390" height="844">
           </div>
         </div>
 
       </div>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="detail-section-title">Screen Recording</h2>
+      <div class="video-grid">
+        <figure class="video-item">
+          <video controls muted playsinline preload="none" poster="/assets/images/arctic-shakes/01-home.webp" width="1440" height="900" aria-label="Screen recording: Sign-up, log-in and cart">
+            <source src="/assets/videos/arctic-shakes.mp4" type="video/mp4">
+          </video>
+          <figcaption>Sign-up, log-in and cart</figcaption>
+        </figure>
+      </div>
+      <p class="gallery-note">No sound. Recorded with made-up test data.</p>
     </section>
 
     <section class="detail-info-grid reveal d3">
