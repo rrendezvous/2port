@@ -476,6 +476,27 @@ html:not(.dark) .hero-photo-container img {
   .hero-photo-halftone { display: none; }
 }
 
+/* Each photo is a layer with its own dots. The formal photo sits on top,
+   hidden, and fades in when a mouse hovers the photo. */
+.hero-layer { position: relative; transition: opacity .6s ease; }
+.hero-layer--formal {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.hero-layer--formal .hero-photo-halftone {
+  -webkit-mask-image: url(/assets/images/rendi-formal.webp), linear-gradient(to top, rgb(0 0 0 / 0.6), transparent 80%);
+  mask-image: url(/assets/images/rendi-formal.webp), linear-gradient(to top, rgb(0 0 0 / 0.6), transparent 80%);
+}
+@media (hover: hover) {
+  .hero-photo-container:hover .hero-layer--main { opacity: 0; }
+  .hero-photo-container:hover .hero-layer--formal { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-layer { transition: none; }
+}
+
 /* Hero text */
 .hero-name {
   font-family: 'Geist Mono', ui-monospace, monospace;
