@@ -12,16 +12,27 @@
   const mobileCloseBtn = document.getElementById('mobile-menu-close');
   const mobileNavLinks = mobileOverlay ? mobileOverlay.querySelectorAll('.mobile-nav-link') : [];
 
+  // While the menu is open, the page behind it cannot be reached
+  function setPageInert(isInert) {
+    Array.from(document.body.children).forEach(el => {
+      if (el !== mobileOverlay) el.inert = isInert;
+    });
+  }
+
   function openMobileNav() {
     if (!mobileOverlay) return;
     mobileOverlay.classList.add('is-open');
     document.body.style.overflow = 'hidden';
+    setPageInert(true);
+    if (mobileCloseBtn) mobileCloseBtn.focus();
   }
 
   function closeMobileNav() {
-    if (!mobileOverlay) return;
+    if (!mobileOverlay || !mobileOverlay.classList.contains('is-open')) return;
     mobileOverlay.classList.remove('is-open');
     document.body.style.overflow = '';
+    setPageInert(false);
+    if (mobileOpenBtn) mobileOpenBtn.focus({ preventScroll: true });
   }
 
   if (mobileOpenBtn) mobileOpenBtn.addEventListener('click', openMobileNav);
@@ -36,6 +47,14 @@
   // Close on Escape key
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') closeMobileNav();
+  });
+
+  // ── Card Deck: tabbing to a card's link brings that card forward
+  document.querySelectorAll('[data-deck]').forEach(deck => {
+    deck.addEventListener('focusin', e => {
+      const card = e.target.closest('.deck-card');
+      if (card) activateCard(card);
+    });
   });
 
   // ── Scroll Reveal ──────────────────────────────────────────

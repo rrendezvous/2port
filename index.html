@@ -55,6 +55,7 @@
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
 
   <!-- ── Page-wide Halftone Background ── -->
   <div class="page-halftone-bg" aria-hidden="true">
@@ -69,7 +70,7 @@
     <a href="#hero" class="sidebar-logo">Rendezvous</a>
 
     <!-- Theme toggle -->
-    <div class="theme-switch" role="radiogroup" aria-label="Theme preference" style="margin-top:1.25rem">
+    <div class="theme-switch" role="group" aria-label="Theme preference" style="margin-top:1.25rem">
       <button class="theme-opt" data-theme="system" aria-label="System theme" title="System">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
           stroke-linejoin="round">
@@ -262,7 +263,7 @@
       </nav>
     </div>
     <div class="mobile-nav-bottom">
-      <div class="theme-switch" role="radiogroup" aria-label="Theme preference">
+      <div class="theme-switch" role="group" aria-label="Theme preference">
         <button class="theme-opt" data-theme="system" aria-label="System theme" title="System">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round">
@@ -422,9 +423,7 @@
         <div class="deck reveal d1" data-deck>
 
           <!-- Card 1: Arctic Shakes (center) -->
-          <article class="deck-card is-center" role="button" tabindex="0" aria-label="Show Arctic Shakes"
-            onclick="activateCard(this)"
-            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();activateCard(this);}">
+          <article class="deck-card is-center" onclick="activateCard(this)">
             <div class="card-tags">
               <span class="card-tag card-tag-primary">Web App</span>
               <span class="card-tag">School Project</span>
@@ -435,13 +434,11 @@
               <h3 class="card-title">Arctic Shakes</h3>
             </div>
             <p class="card-desc">A website for a milkshake business, made as a senior high school group project.</p>
-            <a href="projects/arctic-shakes.html" class="card-link">View project →</a>
+            <a href="projects/arctic-shakes.html" class="card-link" aria-label="View project: Arctic Shakes">View project →</a>
           </article>
 
           <!-- Card 2: Wizards (left) -->
-          <article class="deck-card is-left" role="button" tabindex="0" aria-label="Show Wizards"
-            onclick="activateCard(this)"
-            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();activateCard(this);}">
+          <article class="deck-card is-left" onclick="activateCard(this)">
             <div class="card-tags">
               <span class="card-tag card-tag-primary">Web App</span>
               <span class="card-tag">School Website</span>
@@ -451,13 +448,11 @@
               <h3 class="card-title">Wizards</h3>
             </div>
             <p class="card-desc">A website for senior high school students with announcements, clubs and a gallery.</p>
-            <a href="projects/wizards.html" class="card-link">View project →</a>
+            <a href="projects/wizards.html" class="card-link" aria-label="View project: Wizards">View project →</a>
           </article>
 
           <!-- Card 3: Laundry System (right) -->
-          <article class="deck-card is-right" role="button" tabindex="0" aria-label="Show Laundry Shop System"
-            onclick="activateCard(this)"
-            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();activateCard(this);}">
+          <article class="deck-card is-right" onclick="activateCard(this)">
             <div class="card-tags">
               <span class="card-tag card-tag-primary">UI/UX Design</span>
               <span class="card-tag">Figma</span>
@@ -468,13 +463,11 @@
               <h3 class="card-title">Laundry Shop System</h3>
             </div>
             <p class="card-desc">UI/UX design for a laundry shop: a dashboard for bookings and sales, and order tracking for customers.</p>
-            <a href="projects/laundry-shop.html" class="card-link">View project →</a>
+            <a href="projects/laundry-shop.html" class="card-link" aria-label="View project: Laundry Shop System">View project →</a>
           </article>
 
           <!-- Card 4: Pre-Hispanic Filipinos (hidden) -->
-          <article class="deck-card is-hidden" role="button" tabindex="0" aria-label="Show Pre-Hispanic Filipinos"
-            onclick="activateCard(this)"
-            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();activateCard(this);}">
+          <article class="deck-card is-hidden" onclick="activateCard(this)">
             <div class="card-tags">
               <span class="card-tag card-tag-primary">Web Design</span>
               <span class="card-tag">HTML/CSS</span>
@@ -485,13 +478,11 @@
               <h3 class="card-title">Pre-Hispanic Filipinos</h3>
             </div>
             <p class="card-desc">An informational website about Pre-Hispanic Filipino history.</p>
-            <a href="projects/pre-hispanic-filipinos.html" class="card-link">View project →</a>
+            <a href="projects/pre-hispanic-filipinos.html" class="card-link" aria-label="View project: Pre-Hispanic Filipinos">View project →</a>
           </article>
 
           <!-- Card 5: Student Record System (hidden) -->
-          <article class="deck-card is-hidden" role="button" tabindex="0" aria-label="Show Student Record System"
-            onclick="activateCard(this)"
-            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();activateCard(this);}">
+          <article class="deck-card is-hidden" onclick="activateCard(this)">
             <div class="card-tags">
               <span class="card-tag card-tag-primary">Full-Stack</span>
               <span class="card-tag">Node.js</span>
@@ -502,13 +493,11 @@
               <h3 class="card-title">Student Records</h3>
             </div>
             <p class="card-desc">A student records app with add, search, filter, edit and delete.</p>
-            <a href="projects/student-records.html" class="card-link">View project →</a>
+            <a href="projects/student-records.html" class="card-link" aria-label="View project: Student Records">View project →</a>
           </article>
 
           <!-- Card 6: NihoNotes (hidden) -->
-          <article class="deck-card is-hidden" role="button" tabindex="0" aria-label="Show NihoNotes"
-            onclick="activateCard(this)"
-            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();activateCard(this);}">
+          <article class="deck-card is-hidden" onclick="activateCard(this)">
             <div class="card-tags">
               <span class="card-tag card-tag-primary">Web App</span>
               <span class="card-tag">Tailwind</span>
@@ -519,13 +508,11 @@
               <h3 class="card-title">NihoNotes</h3>
             </div>
             <p class="card-desc">A Japanese study app with flashcards, quizzes and dialogues.</p>
-            <a href="projects/nihonotes.html" class="card-link">View project →</a>
+            <a href="projects/nihonotes.html" class="card-link" aria-label="View project: NihoNotes">View project →</a>
           </article>
 
           <!-- Card 7: QuickKita (hidden) -->
-          <article class="deck-card is-hidden" role="button" tabindex="0" aria-label="Show QuickKita"
-            onclick="activateCard(this)"
-            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();activateCard(this);}">
+          <article class="deck-card is-hidden" onclick="activateCard(this)">
             <div class="card-tags">
               <span class="card-tag card-tag-primary">Web App</span>
               <span class="card-tag">React</span>
@@ -537,13 +524,11 @@
               <h3 class="card-title">QuickKita</h3>
             </div>
             <p class="card-desc">A local gig platform: post a job, apply, hire, confirm payment and report problems.</p>
-            <a href="projects/quickkita.html" class="card-link">View project →</a>
+            <a href="projects/quickkita.html" class="card-link" aria-label="View project: QuickKita">View project →</a>
           </article>
 
           <!-- Card 8: PESO-Link MisOr (hidden) -->
-          <article class="deck-card is-hidden" role="button" tabindex="0" aria-label="Show PESO-Link MisOr"
-            onclick="activateCard(this)"
-            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();activateCard(this);}">
+          <article class="deck-card is-hidden" onclick="activateCard(this)">
             <div class="card-tags">
               <span class="card-tag card-tag-primary">Mobile App</span>
               <span class="card-tag">React Native</span>
@@ -555,13 +540,11 @@
               <h3 class="card-title">PESO-Link MisOr</h3>
             </div>
             <p class="card-desc">Capstone employment app and admin website for PESO Misamis Oriental.</p>
-            <a href="projects/pesolink-misor.html" class="card-link">View project →</a>
+            <a href="projects/pesolink-misor.html" class="card-link" aria-label="View project: PESO-Link MisOr">View project →</a>
           </article>
 
           <!-- Card 9: Vermel (hidden) -->
-          <article class="deck-card is-hidden" role="button" tabindex="0" aria-label="Show Vermel"
-            onclick="activateCard(this)"
-            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();activateCard(this);}">
+          <article class="deck-card is-hidden" onclick="activateCard(this)">
             <div class="card-tags">
               <span class="card-tag card-tag-primary">Freelance</span>
               <span class="card-tag">Front End</span>
@@ -571,13 +554,11 @@
               <h3 class="card-title">Vermel</h3>
             </div>
             <p class="card-desc">Contributed to the front end of a freelance project.</p>
-            <a href="projects/vermel.html" class="card-link">View project →</a>
+            <a href="projects/vermel.html" class="card-link" aria-label="View project: Vermel">View project →</a>
           </article>
 
           <!-- Card 10: Job Posting Service (hidden) -->
-          <article class="deck-card is-hidden" role="button" tabindex="0" aria-label="Show Job Posting Service"
-            onclick="activateCard(this)"
-            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();activateCard(this);}">
+          <article class="deck-card is-hidden" onclick="activateCard(this)">
             <div class="card-tags">
               <span class="card-tag card-tag-primary">Full-Stack</span>
               <span class="card-tag">Laravel</span>
@@ -588,7 +569,7 @@
               <h3 class="card-title">Job Posting Service</h3>
             </div>
             <p class="card-desc">A web and mobile job application project with a shared MySQL database.</p>
-            <a href="projects/job-posting-service.html" class="card-link">View project →</a>
+            <a href="projects/job-posting-service.html" class="card-link" aria-label="View project: Job Posting Service">View project →</a>
           </article>
 
         </div>
