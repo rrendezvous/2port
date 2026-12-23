@@ -130,6 +130,9 @@
       <h2>Project Overview</h2>
       <p>QuickKita puts short local jobs in one place, with accounts, ratings and a way to report problems.</p>
 
+      <h2>The Problem</h2>
+      <p>Short jobs in a barangay are usually found through Facebook groups, word of mouth or barangay postings. That can take time, and there is little to show whether the other person can be trusted.</p>
+
       <h2>How It Works</h2>
       <p>An employer posts a gig and workers apply. The worker marks the job done, the employer uploads proof of payment and the worker confirms it. Both can rate each other, and an admin reviews reported problems.</p>
 
@@ -139,6 +142,15 @@
         <li><strong>Backend:</strong> A PHP router and controllers serving the API.</li>
         <li><strong>Database:</strong> MySQL, queried with prepared statements. Passwords are hashed.</li>
       </ul>
+
+      <h2>A Design Decision</h2>
+      <p>Payment happens outside the app, so the app records proof of payment and asks the worker to confirm it. A gig counts as completed only after that.</p>
+
+      <h2>Improvements Made Later</h2>
+      <p>Uploads are now limited to JPG, PNG and WebP images of up to 5 MB, and saved under random names.</p>
+
+      <h2>What I Would Change Next</h2>
+      <p>Add a real review step for ID verification, calculate ratings from actual reviews and add a build step for the frontend.</p>
     </section>
   </main>
 

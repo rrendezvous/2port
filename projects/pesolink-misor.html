@@ -131,6 +131,9 @@
       <h2>The Problem</h2>
       <p>PESO Misamis Oriental handled employment through separate channels: Facebook posts, email, manual coordination and encoding paper registration (NSRP) forms by hand.</p>
 
+      <h2>Research</h2>
+      <p>We interviewed PESO staff and a partner employer, observed the office workflow and surveyed residents of the province. One finding shaped the design: PESO refers people by preferred occupation and treats skills as extra information, so skill matching shows matches and gaps without blocking anyone.</p>
+
       <h2>What It Does</h2>
       <ul>
         <li><strong>Job seekers:</strong> fill a profile laid out like the NSRP form, optionally by scanning the paper form, then browse jobs, apply with PESO referral and track status.</li>
@@ -141,11 +144,25 @@
       <h2>My Part</h2>
       <p>I led a team of four. I handled interviews and requirements, contributed to the UI/UX, mobile development and API integration, led the documentation and coordinated testing.</p>
 
+      <h2>Design Decisions</h2>
+      <ul>
+        <li><strong>Scanning assists, people decide:</strong> handwriting is often misread, so every scanned field is reviewed before it is saved.</li>
+        <li><strong>No automated hiring decisions:</strong> there are no scores or rankings. PESO verifies the profile and the employer decides.</li>
+        <li><strong>Verify once:</strong> a profile is checked one time and checked again only if it changes.</li>
+      </ul>
+
+      <h2>A Problem I Fixed</h2>
+      <p>Tapping a single alert did nothing because the check on its ID was wrong, and only "Mark all as read" worked. I fixed it, fixed the same check for removing a skill and added regression checks.</p>
+
       <h2>Technical Architecture</h2>
       <p>A React Native (Expo) app connects to a Node.js and Express REST API with a MySQL database, tested on a Microsoft Azure server. OCR uses Tesseract.js and PaddleOCR, and every scanned field is reviewed before it is saved.</p>
 
       <h2>Testing</h2>
       <p>All 390 participant test case runs that were carried out passed; the optional form scan was not used in those sessions. Job seekers (45) rated usability 94.8 on the System Usability Scale. It is a tested prototype, not a system in daily use.</p>
+      <p>Scanning was measured separately on 18 handwritten forms: checkboxes were read correctly 95.8% of the time and written fields exactly 69.8% of the time. Long fields such as addresses often needed correction.</p>
+
+      <h2>What I Would Change Next</h2>
+      <p>Improve the reading of long fields, add password change and reset with login limits, add a first-use guide for PESO admins and run a longer pilot after privacy and security work.</p>
     </section>
   </main>
 
