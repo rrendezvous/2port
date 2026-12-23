@@ -27,6 +27,7 @@
     // Update active state on all theme toggles
     themeButtons.forEach(btn => {
       btn.classList.toggle('is-active', btn.dataset.theme === mode);
+      btn.setAttribute('aria-pressed', btn.dataset.theme === mode);
     });
 
     // Remove animation class after transition
