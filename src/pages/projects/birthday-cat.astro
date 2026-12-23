@@ -1,0 +1,78 @@
+---
+import Detail from '../../layouts/Detail.astro';
+---
+<Detail
+  title="Birthday Cat Surprise | Rendezvous"
+  description="Birthday Cat Surprise: an animated greeting card with original SVG illustrations, built with React and Vite."
+  path="projects/birthday-cat.html"
+  back="/projects.html"
+  fontAwesome={false}
+  mainStyles={false}
+>
+  <main class="detail-content">
+    <section class="detail-hero">
+      <h1>Birthday Cat Surprise</h1>
+      <p>An interactive birthday greeting card with original cat illustrations.</p>
+      <div class="detail-tags reveal">
+        <span class="skill-pill">React</span>
+        <span class="skill-pill">Vite</span>
+        <span class="skill-pill">SVG</span>
+        <span class="skill-pill">CSS</span>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="detail-section-title">Project Highlights</h2>
+      <div class="detail-gallery">
+        <div class="gallery-item gallery-item--half">
+          <span class="gallery-label">01. Start</span>
+          <div class="gallery-img-wrap">
+            <img src="/assets/images/birthday-cat/01-start.webp" alt="Opening screen of the card" width="1440" height="900" loading="lazy">
+          </div>
+        </div>
+        <div class="gallery-item gallery-item--half">
+          <span class="gallery-label">02. Surprise</span>
+          <div class="gallery-img-wrap">
+            <img src="/assets/images/birthday-cat/02-surprise.webp" alt="Birthday scene with illustrated cats" width="1440" height="900" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="detail-section-title">Screen Recording</h2>
+      <div class="video-grid">
+        <figure class="video-item">
+          <video controls muted playsinline preload="none" poster="/assets/images/birthday-cat/02-surprise.webp" width="1440" height="900" aria-label="Screen recording: Opening the card">
+            <source src="/assets/videos/birthday-cat.mp4" type="video/mp4">
+          </video>
+          <figcaption>Opening the card</figcaption>
+        </figure>
+      </div>
+      <p class="gallery-note">No sound. Recorded with made-up test data.</p>
+    </section>
+
+    <section class="detail-info-grid reveal d3">
+      <div class="info-block">
+        <div class="info-label">Role</div>
+        <div class="info-val">Developer</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Context</div>
+        <div class="info-val">Personal project</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Timeline</div>
+        <div class="info-val">July 2026</div>
+      </div>
+    </section>
+
+    <section class="detail-text reveal">
+      <h2>What I Did</h2>
+      <p>I made the greeting card with original SVG illustrations, animation, responsive layouts and support for reduced motion.</p>
+
+      <h2>Code</h2>
+      <p><a href="https://github.com/rrendezvous/bdm" target="_blank" rel="noopener noreferrer">github.com/rrendezvous/bdm</a></p>
+    </section>
+  </main>
+</Detail>
