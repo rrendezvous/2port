@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Student Records System | Rendezvous</title>
-  <meta name="description" content="A comprehensive student record management system with CRUD operations.">
+  <meta name="description" content="Student Records: a group project built with Node.js, Express and MySQL.">
   <link rel="icon" href="../assets/images/favicon2.ico" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,12 +42,12 @@
   <main class="detail-content">
     <section class="detail-hero">
       <h1>Student Records</h1>
-      <p>A comprehensive student record management system with full CRUD operations, advanced search, and dynamic filtering. Built following a strict three-tier architecture with a RESTful API bridging the front-end to a scalable database layer.</p>
+      <p>A student record management app where records can be added, searched, filtered, edited and deleted.</p>
       <div class="detail-tags reveal">
-        <span class="skill-pill">Full-Stack</span>
         <span class="skill-pill">Node.js</span>
         <span class="skill-pill">Express</span>
         <span class="skill-pill">MySQL</span>
+        <span class="skill-pill">HTML/CSS/JS</span>
       </div>
     </section>
 
@@ -65,22 +65,22 @@
           <div class="feature-header">
             <div class="feature-icon"><i class="fas fa-server"></i></div>
             <div class="feature-title">
-              <h3>RESTful Architecture</h3>
-              <div class="feature-subtitle">Robust Backend</div>
+              <h3>REST API</h3>
+              <div class="feature-subtitle">Express</div>
             </div>
           </div>
-          <p class="feature-description">A secure Express.js REST API providing strict validation and structured JSON responses for seamless data exchange.</p>
+          <p class="feature-description">Routes for adding, reading, updating and deleting records.</p>
         </div>
 
         <div class="feature-card">
           <div class="feature-header">
             <div class="feature-icon"><i class="fas fa-database"></i></div>
             <div class="feature-title">
-              <h3>Relational Design</h3>
-              <div class="feature-subtitle">MySQL Database</div>
+              <h3>Database</h3>
+              <div class="feature-subtitle">MySQL</div>
             </div>
           </div>
-          <p class="feature-description">Optimized parameterized SQL queries preventing injection and ensuring data integrity across large datasets.</p>
+          <p class="feature-description">Stores the records, with search and filtering.</p>
         </div>
       </div>
     </section>
@@ -88,31 +88,27 @@
     <section class="detail-info-grid reveal d3">
       <div class="info-block">
         <div class="info-label">Role</div>
-        <div class="info-val">Full-Stack Developer</div>
+        <div class="info-val">Primary contributor</div>
       </div>
       <div class="info-block">
         <div class="info-label">Context</div>
-        <div class="info-val">Academic / Midterm PIT</div>
+        <div class="info-val">Academic group project</div>
       </div>
       <div class="info-block">
         <div class="info-label">Timeline</div>
-        <div class="info-val">2024</div>
+        <div class="info-val">AY 2025–2026</div>
       </div>
     </section>
 
     <section class="detail-text reveal">
       <h2>Project Overview</h2>
-      <p>A comprehensive student record management system engineered with full CRUD (Create, Read, Update, Delete) capabilities. It replaces manual spreadsheet tracking with a dynamic, centralized portal featuring advanced search and filtering mechanics.</p>
-      
-      <h2>The Challenge & Solution</h2>
-      <p>Managing large sets of student data manually leads to lost files and extreme inefficiency. I solved this by building a dedicated dashboard where administrators can quickly search, add, or update student files in milliseconds through a streamlined interface.</p>
+      <p>A three-tier app for keeping student records, with a web page, a REST API and a database.</p>
 
       <h2>Technical Architecture</h2>
-      <p>This project was built following a strict three-tier architecture, emphasizing backend stability:</p>
       <ul>
-        <li><strong>API Layer:</strong> A robust RESTful API built with Node.js and Express, utilizing the `dotenv` and `cors` packages for secure cross-origin requests.</li>
-        <li><strong>Database Layer:</strong> Connected to a MySQL database via the `mysql2` driver, ensuring fast queries and data integrity for student records.</li>
-        <li><strong>Frontend:</strong> A responsive, JavaScript-driven interface that asynchronously fetches data from the Express backend.</li>
+        <li><strong>API:</strong> Node.js and Express.</li>
+        <li><strong>Database:</strong> MySQL through the mysql2 driver.</li>
+        <li><strong>Frontend:</strong> HTML, CSS and JavaScript that fetches data from the API.</li>
       </ul>
     </section>
   </main>
